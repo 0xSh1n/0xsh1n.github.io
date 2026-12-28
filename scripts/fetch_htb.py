@@ -54,8 +54,11 @@ sections.append(s := sec("BOXES", htb(f"user/profile/progress/machines/{HTB_USER
 sections = [x for x in sections if x]
 sections += [x for x in [sec("CHALLS", htb(f"user/profile/progress/challenges/{HTB_USER_ID}"),
                              lambda d: _rows_flags(d, "challenge_categories") or _rows_flags(d, "categories"))] if x]
+def _rows_challdiff(d):
+    return [{"label": m["name"].lower(), "done": m["owned_challenges"], "total": m["total_challenges"], "hot": m["owned_challenges"] > 0}
+            for m in (d.get("challenge_difficulties") or []) if m.get("total_challenges")]
 sections += [x for x in [sec("SHERLOCKS", htb(f"user/profile/progress/sherlocks/{HTB_USER_ID}"),
-                             lambda d: _rows_flags(d, "sherlock_categories") or _rows_flags(d, "sherlocks_categories") or _rows_flags(d, "categories"))] if x]
+                             lambda d: _rows_challdiff(d, ))] if x]
 
 out = {"sections": sections}
 os.makedirs("data", exist_ok=True)
