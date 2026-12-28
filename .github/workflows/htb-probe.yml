@@ -1,0 +1,26 @@
+name: htb-probe
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: hit endpoints
+        env:
+          HTB_TOKEN: ${{ secrets.HTB_TOKEN }}
+        run: |
+          for ep in \
+            "users/profile/summary/1365506" \
+            "users/summary/1365506" \
+            "users/1365506" \
+            "profile/summary/1365506" \
+            "users/me" \
+            "me" ; do
+            echo "== $ep"
+            code=$(curl -s -o /tmp/out.json -w "%{http_code}" \
+              -H "Authorization: Bearer $HTB_TOKEN" \
+              -H "Accept: application/json" \
+              -H "User-Agent: sh1n-chronicles" \
+              "https://www.hackthebox.com/api/v4/$ep")
+            echo "HTTP $code"
+            head -c 300 /tmp/out.json; echo
+          done
