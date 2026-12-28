@@ -135,6 +135,41 @@
      "hot": false
     }
    ]
+  },
+  {
+   "label": "SHERLOCKS",
+   "rows": [
+    {
+     "label": "very easy",
+     "done": 15,
+     "total": 38,
+     "hot": true
+    },
+    {
+     "label": "easy",
+     "done": 14,
+     "total": 100,
+     "hot": true
+    },
+    {
+     "label": "medium",
+     "done": 3,
+     "total": 118,
+     "hot": true
+    },
+    {
+     "label": "hard",
+     "done": 2,
+     "total": 80,
+     "hot": true
+    },
+    {
+     "label": "insane",
+     "done": 0,
+     "total": 8,
+     "hot": false
+    }
+   ]
   }
  ]
 }
