@@ -5,7 +5,7 @@
 .stat{display:inline-flex;align-items:center;gap:9px;font-family:var(--fm);font-size:11px;color:var(--gold2);
   border:1px solid rgba(217,166,33,.35);background:rgba(217,166,33,.09);padding:7px 13px;border-radius:6px}
 .stat i{width:7px;height:7px;border-radius:50%;background:var(--gold2)}
-.novacorner{position:absolute;right:-40px;bottom:-40px;width:440px;height:auto;z-index:-1;pointer-events:none;
+.novacorner{position:absolute;left:-50px;bottom:-30px;width:430px;height:auto;z-index:-1;pointer-events:none;transform:scaleX(-1);
   -webkit-mask-image:radial-gradient(ellipse 50% 55% at 50% 50%, #000 34%, transparent 72%);
   mask-image:radial-gradient(ellipse 50% 55% at 50% 50%, #000 34%, transparent 72%);
   animation:novadrift 18s ease-in-out infinite alternate}
@@ -28,18 +28,14 @@
 .casestrip .t{font-family:var(--fd);font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.35}
 .casestrip a:hover .t{color:var(--gold2)}
 @media(max-width:740px){
-  .novacorner{width:280px;right:-30%}
+  .novacorner{width:270px;left:-25%}
   .casestrip{grid-template-columns:1fr}
   .casestrip a{border-right:none;border-bottom:1px solid var(--line)}
 }
 </style>
 <div class="wrap" style="padding-top:26px;position:relative">
   <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:20px">
-    <div>
-      <span class="kn">INVESTIGATIONS</span>
-      <h1 style="font-family:var(--fd);font-weight:700;font-size:clamp(22px,2.8vw,30px);color:#e9e5d7;letter-spacing:-.015em">Le board d'enquête.</h1>
-    </div>
-    <span class="stat"><i></i>{{ len .Pages }}/10 cases actifs</span>
+    <span class="kn" style="margin-bottom:0">◆ INVESTIGATIONS — THE CASE BOARD</span>
   </div>
 
   <div class="boardrow" style="margin-top:4px">
