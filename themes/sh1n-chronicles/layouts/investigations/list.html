@@ -1,24 +1,16 @@
 {{- define "main" }}
 <style>
 /* investigations page skin */
-.invhero{position:relative;padding:46px 0 30px;overflow:hidden}
-.invhero .bgimg{position:absolute;inset:0;z-index:0}
-.invhero .bgimg img{position:absolute;right:-8%;top:50%;width:520px;height:auto;max-width:none;
-  mix-blend-mode:screen;filter:brightness(.8) saturate(1.1) contrast(1.05);
-  -webkit-mask-image:radial-gradient(ellipse 52% 72% at 55% 50%, #000 30%, transparent 74%);
-  mask-image:radial-gradient(ellipse 52% 72% at 55% 50%, #000 30%, transparent 74%);
-  animation:novadrift 16s ease-in-out infinite alternate}
-@keyframes novadrift{from{transform:translateY(-50%) scale(1)}to{transform:translateY(-51.5%) scale(1.05)}}
-.invhero::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:linear-gradient(90deg, rgba(5,7,12,.75) 0%, rgba(5,7,12,.25) 45%, transparent 72%)}
-.invhero .in{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:22px;flex-wrap:wrap}
-.invhero .kn{font-family:var(--type);font-size:12px;letter-spacing:.16em;color:var(--gold2);margin-bottom:10px;display:inline-flex;align-items:center;gap:10px}
-.invhero .kn::before{content:"// ";color:var(--gold)}
-.invhero h1{font-family:var(--fd);font-weight:700;font-size:clamp(28px,3.8vw,42px);color:#e9e5d7;letter-spacing:-.015em;text-wrap:balance;
-  text-shadow:0 2px 22px rgba(4,6,10,.85)}
-.invhero .stat{display:inline-flex;align-items:center;gap:9px;font-family:var(--fm);font-size:11px;color:var(--gold2);
+
+.stat{display:inline-flex;align-items:center;gap:9px;font-family:var(--fm);font-size:11px;color:var(--gold2);
   border:1px solid rgba(217,166,33,.35);background:rgba(217,166,33,.09);padding:7px 13px;border-radius:6px}
-.invhero .stat i{width:7px;height:7px;border-radius:50%;background:var(--gold2)}
+.stat i{width:7px;height:7px;border-radius:50%;background:var(--gold2)}
+.novacorner{position:absolute;right:-40px;bottom:-40px;width:440px;height:auto;z-index:-1;pointer-events:none;
+  -webkit-mask-image:radial-gradient(ellipse 50% 55% at 50% 50%, #000 34%, transparent 72%);
+  mask-image:radial-gradient(ellipse 50% 55% at 50% 50%, #000 34%, transparent 72%);
+  animation:novadrift 18s ease-in-out infinite alternate}
+.novacorner img{width:100%;height:auto;mix-blend-mode:screen;filter:brightness(.72) saturate(1.05)}
+@keyframes novadrift{from{transform:translateY(0) scale(1)}to{transform:translateY(-24px) scale(1.04)}}
 /* board polish: larger items area, richer shadows */
 .board{min-height:640px;box-shadow:inset 0 0 0 1px var(--line), inset 0 4px 44px rgba(0,0,0,.55), 0 24px 60px -30px rgba(0,0,0,.7)}
 /* side archive: highlights */
@@ -36,24 +28,21 @@
 .casestrip .t{font-family:var(--fd);font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.35}
 .casestrip a:hover .t{color:var(--gold2)}
 @media(max-width:740px){
-  .invhero .bgimg img{width:340px;right:-30%}
+  .novacorner{width:280px;right:-30%}
   .casestrip{grid-template-columns:1fr}
   .casestrip a{border-right:none;border-bottom:1px solid var(--line)}
 }
 </style>
-<div class="invhero">
-  <div class="bgimg" aria-hidden="true"><img src="/nova.jpg" alt=""></div>
-  <div class="in">
+<div class="wrap" style="padding-top:26px;position:relative">
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:20px">
     <div>
-      <span class="kn">INVESTIGATIONS — THE CASE BOARD</span>
-      <h1>Le board d'enquête.</h1>
+      <span class="kn">INVESTIGATIONS</span>
+      <h1 style="font-family:var(--fd);font-weight:700;font-size:clamp(22px,2.8vw,30px);color:#e9e5d7;letter-spacing:-.015em">Le board d'enquête.</h1>
     </div>
     <span class="stat"><i></i>{{ len .Pages }}/10 cases actifs</span>
   </div>
-</div>
-<div class="wrap" style="padding-top:6px">
 
-  <div class="boardrow" style="margin-top:26px">
+  <div class="boardrow" style="margin-top:4px">
     <section class="board" id="board" aria-label="Mur d'enquête des investigations">
       <canvas id="stringCv" aria-hidden="true"></canvas>
       <div style="position:relative;z-index:3;display:flex;gap:10px;font-family:var(--type);font-size:9px;letter-spacing:.22em;color:rgba(220,215,240,.5);margin-bottom:14px">
@@ -76,6 +65,9 @@
       <a class="sidelink" href="{{ "archives/" | relURL }}">voir tout le dossier →</a>
     </aside>
   </div>
+
+  <!-- nova corner ambience -->
+  <div class="novacorner" aria-hidden="true"><img src="/nova.jpg" alt=""></div>
 
   {{ with after 10 .Pages }}
   <section style="margin-top:26px">
