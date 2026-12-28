@@ -1,0 +1,340 @@
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sh1n Chronicles — accueil</title>
+<style>
+:root{
+  color-scheme:dark;
+  --amber:#5ea2ef; --amber2:#8fc1f7; --coral:#ff5a3c; --green:#45c07a; --red:#e5484d;
+  --bg:#0b1220; --bg2:#101a2c; --card:#15203a; --line:#1f2c4a; --line2:#2a3a60;
+  --ink:#e2e9f4; --muted:#92a3bd; --faint:#63708a;
+  --fd:'Space Grotesk',sans-serif; --fb:Inter,system-ui,sans-serif;
+  --fm:'JetBrains Mono',monospace; --hand:'Caveat',cursive; --type:'Special Elite',monospace;
+  --c-inv:#ff5a3c; --c-lab:#5ea2ef; --c-int:#45c07a;
+  --b-crit:#e5484d; --b-high:#ff5a3c; --b-med:#5ea2ef; --b-res:#45c07a;
+}
+*{margin:0;padding:0;box-sizing:border-box} html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(900px 500px at 85% -60px, rgba(94,162,239,.11), transparent 60%),
+    radial-gradient(700px 420px at 2% 90%, rgba(255,90,60,.07), transparent 55%),
+    #0b1220;
+  color:var(--ink); font-family:var(--fb); line-height:1.5; overflow-x:clip; min-height:100svh;
+  padding-left:max(12px,env(safe-area-inset-left,0px));
+  padding-right:max(12px,env(safe-area-inset-right,0px));
+}
+a{color:inherit;text-decoration:none} button{font:inherit;background:none;border:none;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px} ::selection{background:var(--coral);color:#fff}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.22;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+
+.topbar{position:sticky;top:0;z-index:50;box-shadow:0 1px 0 rgba(147,161,190,.10);background:rgba(10,15,27,.92);backdrop-filter:blur(10px);
+  padding-top:env(safe-area-inset-top,0px)}
+.topbar .in{display:flex;align-items:center;height:52px;gap:14px;max-width:1280px;margin:0 auto}
+.logo{font-family:var(--fm);font-weight:700;font-size:14px;color:var(--ink)}
+.logo .lp{font-style:normal;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+.logo em{font-style:normal;color:var(--amber)}
+.topbar .nav{margin-left:auto;display:flex;gap:6px;align-items:center;font-family:var(--fm);font-size:11.5px}
+.topbar .nav a{color:var(--muted);padding:5px 11px;border-radius:5px;border:1px solid transparent}
+.topbar .nav a:hover{color:var(--amber)}
+.topbar .nav a.board{color:#0a1830;background:var(--amber);border-color:var(--amber);font-weight:600}
+.topbar .nav a.board:hover{background:var(--amber2)}
+
+.layout{position:relative;max-width:1280px;margin:0 auto;padding:18px 0 50px;display:grid;
+  grid-template-columns:280px 1fr;gap:16px;align-items:start;z-index:2}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.chead{display:flex;align-items:center;gap:8px;padding:9px 13px;border-bottom:1px solid var(--line);
+  font-family:var(--type);font-size:10px;letter-spacing:.18em;color:var(--amber)}
+.chead .more{margin-left:auto;font-family:var(--fm);font-size:10px;letter-spacing:.06em;color:var(--faint)}
+.chead .more:hover{color:var(--coral)}
+
+/* ===== col gauche ===== */
+.col-left{display:flex;flex-direction:column;gap:16px}
+
+.profile{padding:14px}
+.avatar{width:100%;aspect-ratio:1/1;border-radius:6px;display:grid;place-items:center;position:relative;overflow:hidden;
+  background:radial-gradient(120% 120% at 20% 0%, rgba(94,162,239,.42), rgba(255,90,60,.14) 55%, transparent),
+    linear-gradient(160deg,#122544,#0b1220 72%)}
+.avatar .mono{font-family:var(--fm);font-weight:700;font-size:46px;letter-spacing:-.04em;color:#efeaf8}
+.avatar .mono .dot{color:var(--amber)}
+.avatar .glitch{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;opacity:.7}
+.avatar .glitch span{position:absolute;font-family:var(--fm);font-weight:700;font-size:46px;letter-spacing:-.04em}
+.avatar .glitch .g1{color:var(--amber);transform:translate(-2px,1px);mix-blend-mode:screen;animation:g1 2.4s steps(1) infinite}
+.avatar .glitch .g2{color:var(--coral);transform:translate(2px,-1px);mix-blend-mode:screen;animation:g2 3.1s steps(1) infinite}
+@keyframes g1{0%,92%,100%{opacity:0}93%{opacity:.9}96%{opacity:.3}}
+@keyframes g2{0%,88%,100%{opacity:0}89%{opacity:.8}94%{opacity:.2}}
+.profile .name{font-family:var(--fd);font-weight:700;font-size:18px;margin-top:11px;color:#efeaf8}
+.profile .role{margin-top:5px;font-size:12.5px;color:var(--muted);line-height:1.5}
+.profile .role b{color:var(--amber);font-weight:600}
+.profile .certs{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+.profile .certs span{display:inline-flex;align-items:center;gap:6px;font-family:var(--fm);font-size:10.5px;color:var(--ink);
+  border:1px solid var(--line2);border-radius:6px;padding:5px 9px;background:var(--card)}
+.profile .certs .ck{color:var(--green);font-weight:700}
+.profile .sig{margin-top:11px;padding-top:9px;border-top:1px dashed var(--line);font-family:var(--type);
+  font-size:11px;letter-spacing:.04em;color:var(--muted)}
+.desc{margin-top:10px;font-size:12.5px;color:var(--muted);line-height:1.7}
+.more-link{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-family:var(--fm);font-size:10.5px;
+  letter-spacing:.1em;color:var(--amber);border-bottom:1px solid rgba(94,162,239,.35);padding-bottom:2px;transition:.15s}
+.more-link:hover{color:var(--coral);border-bottom-color:var(--coral)}
+.more-link::after{content:'→';transition:transform .15s}
+.more-link:hover::after{transform:translateX(3px)}
+
+.sounds{padding:0}
+.sounds .snote{font-family:var(--hand);font-size:15px;color:var(--muted);padding:8px 13px 2px}
+.spot{padding:2px 13px 13px}
+.spot iframe{width:100%;display:block}
+
+/* ===== widget HTB ===== */
+.htb{padding:0}
+.htb .hsec{padding:8px 13px 4px;font-family:var(--fm);font-size:9px;letter-spacing:.14em;color:var(--faint)}
+.hrow{display:flex;align-items:center;gap:9px;padding:6px 13px}
+.hrow .hl{font-family:var(--fm);font-size:10.5px;color:var(--ink);width:62px;flex-shrink:0}
+.hrow .hc{font-family:var(--fm);font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums;flex-shrink:0}
+.hbar{flex:1;height:4px;background:var(--line);border-radius:2px;overflow:hidden}
+.hbar i{display:block;height:100%;border-radius:2px;background:var(--amber)}
+.hrow.coral .hbar i{background:var(--coral)}
+.htb .hfoot{padding:8px 13px 12px;font-family:var(--fm);font-size:9px;color:var(--faint)}
+.htb .hfoot a{color:var(--amber)}
+.htb .hfoot a:hover{color:var(--coral)}
+
+/* ===== col principale ===== */
+.col-main{display:flex;flex-direction:column;gap:16px;min-width:0}
+
+/* hero : image pleine largeur, sans cadre visible */
+.hero{position:relative;border:none;border-radius:0;overflow:hidden;
+  padding:64px 40px 58px;
+  background:transparent}   /* fuses with the page background — no panel */
+.hero .bgimg{position:absolute;inset:0;z-index:0}
+.hero .bgimg img{position:absolute;right:-160px;top:50%;transform:translateY(-50%);
+  width:680px;height:auto;max-width:none;
+  mix-blend-mode:screen;
+  filter:brightness(.85) contrast(1.05) saturate(1.1);
+  -webkit-mask-image:radial-gradient(ellipse 55% 66% at 52% 50%, #000 30%, transparent 72%);
+  mask-image:radial-gradient(ellipse 55% 66% at 52% 50%, #000 30%, transparent 72%);
+  animation:holo-drift 14s ease-in-out infinite alternate}
+@keyframes holo-drift{from{transform:translateY(-50%) scale(1)}to{transform:translateY(-52%) scale(1.045)}}
+/* fine scanlines over the image only */
+.hero .bgimg::before{content:'';position:absolute;inset:0;z-index:2;opacity:.28;
+  -webkit-mask-image:radial-gradient(ellipse 55% 66% at 52% 50%, #000 30%, transparent 72%);
+  mask-image:radial-gradient(ellipse 55% 66% at 52% 50%, #000 30%, transparent 72%);
+  background:repeating-linear-gradient(0deg, rgba(0,0,0,.10) 0 1px, transparent 1px 3px)}
+.hero .kick{position:relative;z-index:2;display:flex;align-items:center;gap:10px;
+  font-family:var(--type);font-size:12px;letter-spacing:.22em;color:var(--amber)}
+.hero .kick::before{content:'';width:20px;height:2px;background:var(--amber)}
+.hero h1{position:relative;z-index:2;font-family:var(--fd);font-weight:700;font-size:clamp(26px,3.4vw,40px);
+  line-height:1.08;color:#efeaf8;margin-top:12px;letter-spacing:-.015em;max-width:560px;text-wrap:balance;
+  text-shadow:0 2px 22px rgba(6,10,20,.8)}
+.hero h1 .grad{background:linear-gradient(92deg,var(--amber) 0%,var(--coral) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{position:relative;z-index:2;margin-top:12px;color:var(--muted);font-size:14.5px;max-width:520px;line-height:1.6;
+  text-shadow:0 1px 14px rgba(6,10,20,.9)}
+.hero .statusline{position:relative;z-index:2;margin-top:16px;display:inline-flex;align-items:center;gap:9px;
+  font-family:var(--fm);font-size:11.5px;color:#8fc1f7;border:1px solid rgba(94,162,239,.35);
+  background:rgba(94,162,239,.10);padding:7px 13px;border-radius:6px;
+  text-shadow:0 1px 10px rgba(6,10,20,.8)}
+.hero .statusline .sdot{width:7px;height:7px;border-radius:50%;background:#8fc1f7;box-shadow:0 0 10px rgba(94,162,239,.65);
+  animation:sdpulse 2.2s ease-out infinite}
+@keyframes sdpulse{0%{box-shadow:0 0 0 0 rgba(94,162,239,.5)}70%{box-shadow:0 0 0 6px rgba(94,162,239,0)}100%{box-shadow:0 0 0 0 rgba(94,162,239,0)}}
+.hero .statusline b{color:var(--ink);font-weight:500}
+
+.prow{display:flex;gap:16px;align-items:flex-start;padding:14px;border-top:1px solid var(--line);transition:.15s}
+.prow:first-of-type{border-top:none}
+.prow:hover{background:var(--card)}
+ .pcover{width:240px;aspect-ratio:16/7;border-radius:6px;flex-shrink:0;overflow:hidden;position:relative;
+  border:1px solid var(--line2);background:var(--card)}
+.pcover::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--sec,#5ea2ef);z-index:2}
+.pcover img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.82) saturate(.92);transition:transform .3s ease,filter .3s ease}
+.prow:hover .pcover img{transform:scale(1.05);filter:brightness(.95) saturate(1)}
+.pcover .termfb{position:absolute;inset:0;padding:11px 11px 11px 15px;font-family:var(--fm);font-size:9px;line-height:1.85;
+  color:rgba(226,233,244,.5);overflow:hidden;background:linear-gradient(170deg,#12213a,#0d1522)}
+.pcover .termfb .t1{color:rgba(143,193,247,.82)}
+.pcover .termfb .t2{color:rgba(69,192,122,.7)}
+.pcover .termfb .t3{color:rgba(255,90,60,.7)}
+.pcover .termfb .cur{display:inline-block;width:5px;height:9px;background:var(--amber);vertical-align:-1px;animation:blinkfb 1.1s steps(1) infinite}
+@keyframes blinkfb{50%{opacity:0}}
+@media(max-width:640px){
+  .prow{gap:12px}
+  .pcover{width:140px}
+}
+.pbody{min-width:0;flex:1}
+.pbody .meta{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.badge{font-weight:700;letter-spacing:.1em;padding:2px 6px;border-radius:3px;color:#fff;font-family:var(--fm);font-size:9px}
+.b-crit{background:var(--b-crit)} .b-high{background:var(--b-high)} .b-med{background:var(--b-med);color:#182a4c} .b-res{background:var(--b-res);color:#06281a}
+.cat{letter-spacing:.1em;font-weight:600;font-family:var(--fm);font-size:9.5px}
+.c-inv{color:var(--c-inv)} .c-lab{color:var(--c-lab)} .c-int{color:var(--c-int)}
+.prow .pd{font-family:var(--fm);font-size:10px;color:var(--faint);font-variant-numeric:tabular-nums;white-space:nowrap;margin-left:auto}
+.prow .pt{font-family:var(--fd);font-weight:600;font-size:14.5px;color:var(--ink);line-height:1.35;min-width:0;margin-top:4px}
+.prow:hover .pt{color:var(--amber)}
+.prow .pdesc{font-size:12px;color:var(--muted);margin-top:3px}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+
+.cats{padding:10px 13px;display:flex;flex-direction:column;gap:8px}
+.cat-row{display:flex;align-items:center;gap:10px;font-family:var(--fm);font-size:11.5px}
+.cat-row .cdot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.cat-row .cn{color:var(--ink)}
+.cat-row .cx{margin-left:auto;color:var(--faint);font-size:10px}
+.cat-row:hover .cn{color:var(--amber)}
+
+.tags{padding:10px 13px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
+.tag{font-family:var(--fm);font-size:10px;letter-spacing:.04em;color:var(--muted);border:1px solid var(--line2);
+  border-radius:3px;padding:3px 8px}
+.tag:hover{color:var(--ink);border-color:var(--amber)}
+
+.foot{position:relative;padding:20px 0 40px;font-family:var(--fm);font-size:11px;color:var(--faint)}
+.foot::before{content:"";position:absolute;top:0;left:5%;right:5%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(147,161,190,.18) 30%,rgba(147,161,190,.18) 70%,transparent);}
+.foot .in{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.foot .sig{font-family:var(--type);font-size:11px;letter-spacing:.1em;color:var(--muted)}
+.foot .ok{color:var(--green)}
+.foot .links{display:flex;gap:14px}
+.foot .links a{color:var(--muted)} .foot .links a:hover{color:var(--amber)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .avatar .glitch{display:none}
+}
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&family=Caveat:wght@500;700&family=Special+Elite&family=Space+Grotesk:wght@600;700&display=swap">
+
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="in">
+    <a class="logo" href="#">sh1n<em>/</em>chronicles<em class="lp">_</em></a>
+    <nav class="nav">
+      <a href="#">archive</a>
+      <a href="#">about</a>
+      <a class="board" href="board.html">board →</a>
+    </nav>
+  </div>
+</header>
+
+<div class="layout">
+
+  <!-- ===== col gauche ===== -->
+  <aside class="col-left">
+    <section class="card profile">
+      <div class="avatar">
+        <span class="mono">Sh1n<span class="dot">.</span></span>
+        <span class="glitch" aria-hidden="true"><span class="g1">Sh1n.</span><span class="g2">Sh1n.</span></span>
+      </div>
+      <div class="name">Sh1n Chronicles</div>
+      <div class="role">DFIR Analyst · Security Researcher · <span style="color:var(--amber)">23</span></div>
+      <p class="desc">DFIR analyst in training. I break things in labs so I can put them back together in real cases. Welcome to the mess — writeups, pcap, real cases & windows internals.</p>
+      <a class="more-link" href="#">more about me</a>
+    </section>
+
+    <section class="card sounds">
+      <div class="chead"><span>DERNIERS SONS</span><span class="more">via Spotify</span></div>
+      <div class="snote">ce que j'écoute en remontant des pcap.</div>
+      <!-- placeholder : remplace l'ID par ta track ou ta playlist -->
+      <div class="spot">
+        <iframe style="border-radius:8px" src="https://open.spotify.com/embed/track/4cOdK2wGLETKBW3PvgPWqT?utm_source=generator&theme=0" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      </div>
+    </section>
+
+    <section class="card htb">
+      <div class="chead"><span>HTB PROGRESSION</span></div>
+
+      <div class="hsec">BOXES</div>
+      <div class="hrow coral"><span class="hl">easy</span><span class="hc">12/24</span><span class="hbar"><i style="width:50%"></i></span></div>
+      <div class="hrow coral"><span class="hl">medium</span><span class="hc">5/30</span><span class="hbar"><i style="width:17%"></i></span></div>
+      <div class="hrow coral"><span class="hl">hard</span><span class="hc">1/18</span><span class="hbar"><i style="width:6%"></i></span></div>
+
+      <div class="hsec" style="margin-top:4px">SHERLOCKS</div>
+      <div class="hrow"><span class="hl">very easy</span><span class="hc">4/10</span><span class="hbar"><i style="width:40%"></i></span></div>
+      <div class="hrow"><span class="hl">easy</span><span class="hc">6/14</span><span class="hbar"><i style="width:43%"></i></span></div>
+      <div class="hrow"><span class="hl">medium</span><span class="hc">2/12</span><span class="hbar"><i style="width:17%"></i></span></div>
+
+      <div class="hsec" style="margin-top:4px">CHALLS</div>
+      <div class="hrow coral"><span class="hl">reversing</span><span class="hc">3/25</span><span class="hbar"><i style="width:12%"></i></span></div>
+      <div class="hrow coral"><span class="hl">forensics</span><span class="hc">7/30</span><span class="hbar"><i style="width:23%"></i></span></div>
+      <div class="hrow coral"><span class="hl">dfir</span><span class="hc">5/12</span><span class="hbar"><i style="width:42%"></i></span></div>
+      <div class="hrow coral"><span class="hl">crypto</span><span class="hc">1/25</span><span class="hbar"><i style="width:4%"></i></span></div>
+      <div class="hrow coral"><span class="hl">pwn</span><span class="hc">0/20</span><span class="hbar"><i style="width:0%"></i></span></div>
+
+      <div class="hfoot">données placeholder · <a href="#">brancher sur le profil HTB</a></div>
+    </section>
+  </aside>
+
+  <!-- ===== col principale ===== -->
+  <main class="col-main">
+    <div class="hero">
+      <div class="bgimg" aria-hidden="true"><img src="assets/scene.jpg" alt=""></div>
+      <div class="kick">DFIR · CTF · FUN</div>
+      <h1>Yet Another <span class="grad">Cybersecurity Blog</span>.</h1>
+      <p class="sub">Writeups, DFIR notes and broken experiments — Windows internals, malware analysis, memory forensics.</p>
+      <div class="statusline"><span class="sdot"></span>currently: <b>reverse engineering malware samples</b> & chewing through the event log <span style="color:var(--amber)">▌</span></div>
+    </div>
+
+    <section class="card">
+      <div class="chead"><span>DERNIERS POSTS</span><a class="more" href="board.html">tout → board</a></div>
+
+      <a class="prow" href="#">
+        <div class="pcover" style="--sec:#5ea2ef"><div class="termfb"><span class="t1">$ objdump -d loader.bin</span><br><span class="t2">; walk PEB → LDR</span><br><span class="t3">x64: payload @ 0x401000</span><br>reloc: 12 entries OK<br>entry: <span class="cur"></span></div></div>
+        <div class="pbody">
+          <div class="meta"><span class="badge b-crit">CRITICAL</span><span class="cat c-lab">LABS</span><span class="pd">JUL 02</span></div>
+          <div class="pt">Reflective PE Loaders: Same Trick, Five Disguises</div>
+          <div class="pdesc">Four droppers, one shellcode stager, the same PEB-walking trick wearing different clothes.</div>
+        </div>
+      </a>
+      <a class="prow" href="#">
+        <div class="pcover" style="--sec:#ff5a3c"><div class="termfb"><span class="t1">$ vol3 -f mem.dmp pslist</span><br>PID 908 powershell.exe *<br>PID 412 svchost.exe <span class="t3">(?)</span><br>handles: 0x3fa8 → file<br>AMSI patch <span class="cur"></span></div></div>
+        <div class="pbody">
+          <div class="meta"><span class="badge b-high">HIGH</span><span class="cat c-inv">INVEST</span><span class="pd">JUL 01</span></div>
+          <div class="pt">Memory Forensics: Kernel Object Tracking</div>
+          <div class="pdesc">Handle tables, process structures, and what persists after a process dies.</div>
+        </div>
+      </a>
+      <a class="prow" href="#">
+        <div class="pcover" style="--sec:#45c07a"><div class="termfb"><span class="t1">TTP map · ATT&amp;CK</span><br>ctx: T1071 · T1059<br>ioc decay <span class="t2">→</span> ttps<br>rotate: 7d C2 cycle<br>update: <span class="cur"></span></div></div>
+        <div class="pbody">
+          <div class="meta"><span class="badge b-high">HIGH</span><span class="cat c-int">INTEL</span><span class="pd">JUN 26</span></div>
+          <div class="pt">Threat Intelligence: TTPs vs Indicators</div>
+          <div class="pdesc">Structuring intel that survives evasion and pays off in detection.</div>
+        </div>
+      </a>
+                      </section>
+
+    <div class="grid2">
+      <section class="card">
+        <div class="chead"><span>CATÉGORIES</span></div>
+        <div class="cats">
+          <a class="cat-row" href="#"><span class="cdot" style="background:var(--c-inv)"></span><span class="cn">investigations</span><span class="cx">1</span></a>
+          <a class="cat-row" href="#"><span class="cdot" style="background:var(--c-lab)"></span><span class="cn">labs</span><span class="cx">4</span></a>
+          <a class="cat-row" href="#"><span class="cdot" style="background:var(--c-int)"></span><span class="cn">intel</span><span class="cx">1</span></a>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="chead"><span>TAGS</span></div>
+        <div class="tags">
+          <a class="tag" href="#">dfir</a><a class="tag" href="#">memory</a><a class="tag" href="#">windows</a>
+          <a class="tag" href="#">active-directory</a><a class="tag" href="#">adcs</a><a class="tag" href="#">malware</a>
+          <a class="tag" href="#">loader</a><a class="tag" href="#">c2</a><a class="tag" href="#">network</a>
+          <a class="tag" href="#">intel</a><a class="tag" href="#">threat</a><a class="tag" href="#">ctf</a>
+          <a class="tag" href="#">writeup</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+</div>
+
+<footer class="foot">
+  <div class="in">
+    <span class="sig"><span class="ok">●</span> probably mid-pcap right now.</span>
+    <span class="links"><a href="#">rss</a><a href="#">github</a><a href="#">mail</a></span>
+  </div>
+</footer>
+
+
+</body>

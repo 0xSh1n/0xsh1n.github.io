@@ -1,0 +1,187 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Opt 4 — La Serviette</title>
+<style>
+:root{color-scheme:dark;--bg:#131321;--ink:#ecebf5;--muted:#a49fc0;--faint:#6d6788;
+  --vio:#8b5cf6;--vio2:#a78bfa;--cyan:#22d3ee;--coral:#ff5a3c;--lime:#a3e635;
+  --fm:'JetBrains Mono',monospace;--fd:'Space Grotesk',sans-serif;--type:'Special Elite',monospace;--hand:'Caveat',cursive}
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:560px;font-family:var(--fm);color:var(--ink);overflow:hidden;
+  background:
+    radial-gradient(500px 300px at 50% 0%,rgba(139,92,246,.12),transparent 65%),
+    var(--bg);
+  padding:0}
+/* clothesline */
+.clothes{position:relative;height:70px;border-bottom:2px solid rgba(139,92,246,.25);
+  background:linear-gradient(180deg,rgba(139,92,246,.04),transparent);display:flex;justify-content:center}
+.rope{position:absolute;left:0;right:0;top:38px;height:2px;background:
+  linear-gradient(90deg, transparent, rgba(164,159,192,.4) 8%, rgba(164,159,192,.4) 92%, transparent)}
+.rope::before,.rope::after{content:'';position:absolute;top:-1px;width:6px;height:4px;background:rgba(164,159,192,.5);border-radius:2px}
+.rope::before{left:4%}.rope::after{right:4%}
+/* THE TOWEL */
+.towel{position:absolute;top:16px;left:50%;margin-left:-90px;width:180px;height:110px;cursor:grab;user-select:none;touch-action:none;
+  background:
+    repeating-linear-gradient(90deg, rgba(139,92,246,.14) 0 12px, transparent 12px 24px),
+    repeating-linear-gradient(0deg, rgba(255,255,255,.05) 0 1px, transparent 1px 7px),
+    linear-gradient(180deg,#7c5cf6,#5b3fd0);
+  border-radius:4px 4px 10px 10px;
+  box-shadow:0 18px 40px -10px rgba(0,0,0,.6), 0 0 0 1px rgba(139,92,246,.3), 0 0 30px rgba(139,92,246,.2);
+  transform:translateX(var(--tx,0px));transition:transform .12s ease-out;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.towel:active{cursor:grabbing}
+.towel::after{content:'';position:absolute;bottom:-8px;left:8%;right:8%;height:8px;
+  background:repeating-linear-gradient(90deg,#5b3fd0 0 4px,transparent 4px 8px);border-radius:0 0 4px 4px}
+.towel .tw-title{font-family:var(--fd);font-weight:700;font-size:15px;color:#fff;letter-spacing:.02em;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+.towel .tw-sub{font-family:var(--fm);font-size:9px;letter-spacing:.16em;color:rgba(255,255,255,.75)}
+.towel .grab-hint{position:absolute;bottom:-26px;font-family:var(--fm);font-size:9.5px;letter-spacing:.12em;color:var(--faint);
+  animation:pulse 2.6s ease-in-out infinite;white-space:nowrap}
+@keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
+/* pins on the rope mark the sections */
+.pinline{position:absolute;top:30px;left:8%;right:8%;height:20px;pointer-events:none}
+.pinspot{position:absolute;top:0;transform:translateX(-50%);text-align:center}
+.pinspot .pn{width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c4b5fd,#7c5cf6);margin:0 auto 4px;
+  box-shadow:0 2px 4px rgba(0,0,0,.5)}
+.pinspot.on .pn{box-shadow:0 0 12px rgba(139,92,246,.7);transform:scale(1.25)}
+.pinspot span{font-family:var(--fm);font-size:8.5px;letter-spacing:.14em;color:var(--faint)}
+.pinspot.on span{color:var(--vio2)}
+/* content stage */
+.stage{position:relative;height:calc(100% - 70px);overflow:hidden}
+.secview{position:absolute;inset:0;padding:40px 48px;opacity:0;transform:translateY(16px);transition:opacity .4s,transform .4s;pointer-events:none}
+.secview.on{opacity:1;transform:none;pointer-events:auto}
+.secview h3{font-family:var(--fd);font-weight:700;font-size:clamp(20px,2.8vw,28px);color:#fff;margin-bottom:6px;letter-spacing:-.015em}
+.secview .kick{font-family:var(--type);font-size:11px;letter-spacing:.18em;margin-bottom:14px}
+.secview .desc{color:var(--muted);font-size:13px;max-width:420px;line-height:1.7}
+.secview ul{list-style:none;margin-top:20px;max-width:440px}
+.secview li{display:flex;gap:12px;align-items:baseline;padding:9px 0;border-bottom:1px dashed rgba(109,103,136,.2);
+  font-family:var(--fm);font-size:12.5px;cursor:pointer;transition:.15s}
+.secview li:hover{padding-left:8px}
+.secview li:hover .t{color:var(--vio2)}
+.secview .sec{font-size:8.5px;letter-spacing:.14em;width:46px;flex-shrink:0}
+.secview .d{margin-left:auto;color:var(--faint);font-size:10px}
+/* per-section accent */
+[data-s="investigations"] .kick{color:#f472b6} [data-s="labs"] .kick{color:var(--coral)}
+[data-s="intel"] .kick{color:var(--cyan)} [data-s="off-duty"] .kick{color:var(--lime)}
+[data-s="off-duty"] h3{font-family:var(--hand);font-weight:600;color:var(--lime)}
+/* footer */
+.foot{position:fixed;bottom:14px;left:0;right:0;text-align:center;font-family:var(--fm);font-size:9.5px;color:var(--faint);letter-spacing:.1em}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Caveat:wght@700&family=Special+Elite&family=Space+Grotesk:wght@600;700&display=swap">
+
+<body>
+<div class="clothes">
+  <div class="rope"></div>
+  <div class="pinline">
+    <div class="pinspot on" data-s="all" style="left:4%"><div class="pn"></div><span>HOME</span></div>
+    <div class="pinspot" data-s="investigations" style="left:26%"><div class="pn"></div><span>INVESTIGATIONS</span></div>
+    <div class="pinspot" data-s="labs" style="left:48%"><div class="pn"></div><span>LABS</span></div>
+    <div class="pinspot" data-s="intel" style="left:70%"><div class="pn"></div><span>INTEL</span></div>
+    <div class="pinspot" data-s="off-duty" style="left:92%"><div class="pn"></div><span>OFF-DUTY</span></div>
+  </div>
+</div>
+
+<div class="stage">
+  <section class="secview on" data-s="all">
+    <h3>Yet another Cybersecurity Blog<span style="color:var(--vio2)">.</span></h3>
+    <div class="kick">◆ DFIR · CTF · FUN</div>
+    <p class="desc">Toute la navigation du site tient dans la serviette. Tire-la vers une épingle, lâche — la section se dévoile.</p>
+    <ul>
+      <li onclick="parent.postMessage({go:'post'},'*')"><span class="sec" style="color:#f472b6">INVEST</span><span class="t">Memory Forensics: Kernel Objects</span><span class="d">JUL 01</span></li>
+      <li onclick="parent.postMessage({go:'post'},'*')"><span class="sec" style="color:var(--coral)">LABS</span><span class="t">ESC15: ADCS to Domain Admin</span><span class="d">JUN 24</span></li>
+      <li onclick="parent.postMessage({go:'post'},'*')"><span class="sec" style="color:var(--cyan)">INTEL</span><span class="t">TTPs vs Indicators</span><span class="d">JUN 09</span></li>
+    </ul>
+  </section>
+  <section class="secview" data-s="investigations">
+    <h3>Investigations</h3>
+    <div class="kick">◆ LIVE INCIDENT WORK</div>
+    <ul>
+      <li onclick="parent.postMessage({go:'post'},'*')"><span class="sec" style="color:#f472b6">INVEST</span><span class="t">Memory Forensics: Kernel Object Tracking</span><span class="d">JUL 01</span></li>
+    </ul>
+  </section>
+  <section class="secview" data-s="labs">
+    <h3>Labs</h3>
+    <div class="kick">◆ OFFENSIVE EXPERIMENTS</div>
+    <ul>
+      <li onclick="parent.postMessage({go:'post'},'*')"><span class="sec" style="color:var(--coral)">LABS</span><span class="t">ESC15: ADCS to Domain Admin</span><span class="d">JUN 24</span></li>
+      <li onclick="parent.postMessage({go:'post'},'*')"><span class="sec" style="color:var(--coral)">LABS</span><span class="t">Reflective PE Loaders</span><span class="d">JUN 18</span></li>
+    </ul>
+  </section>
+  <section class="secview" data-s="intel">
+    <h3>Intel</h3>
+    <div class="kick">◆ THREAT INTELLIGENCE</div>
+    <ul>
+      <li onclick="parent.postMessage({go:'post'},'*')"><span class="sec" style="color:var(--cyan)">INTEL</span><span class="t">TTPs vs Indicators</span><span class="d">JUN 09</span></li>
+    </ul>
+  </section>
+  <section class="secview" data-s="off-duty">
+    <h3>Off-duty</h3>
+    <div class="kick">◆ CONTROLLED CHAOS</div>
+    <ul>
+      <li onclick="parent.postMessage({go:'post'},'*')"><span class="sec" style="color:var(--lime)">OFF</span><span class="t">One Piece Retrospective</span><span class="d">MAY 12</span></li>
+    </ul>
+  </section>
+</div>
+
+<div class="towel" id="towel">
+  <span class="tw-title">sh1n</span>
+  <span class="tw-sub">CHRONICLES</span>
+  <span class="grab-hint">← tire la serviette, câlins (drop on a pin) →</span>
+</div>
+
+<div class="foot">toweling is the new scrolling · inspiration: protowel.com</div>
+
+<script>
+(function(){
+  'use strict';
+  var towel = document.getElementById('towel');
+  var svAll = document.querySelectorAll('.pinspot');
+  var views = document.querySelectorAll('.secview');
+  var spots = Array.prototype.slice.call(svAll);
+  var ropeL = .04, ropeR = .96; // pin positions as fraction of window width
+  function pctX(el){ return parseFloat(el.style.left)/100; }
+  var dragging=false, tx=.5, vx=0, lastX=0;
+  var FILT = ['all','investigations','labs','intel','off-duty'];
+
+  function setTowelByFrac(f, snap){
+    tx = Math.max(.02, Math.min(.98, f));
+    towel.style.setProperty('--tx', ((tx - .5) * innerWidth) + 'px');
+    /* highlight nearest pin */
+    var best=null, bd=1e9;
+    FILT.forEach(function(s,i){
+      var el = spots[i]; var px = pctX(el);
+      var d = Math.abs(px - tx);
+      if (d < bd){ bd=d; best=i; }
+    });
+    spots.forEach(function(sp,i){ sp.classList.toggle('on', i===best); });
+    views.forEach(function(v,i){ v.classList.toggle('on', i===best); });
+  }
+  function down(e){
+    e.preventDefault();
+    dragging = true; towel.style.transition='none';
+    window.addEventListener('mousemove', move);
+    window.addEventListener('mouseup', up);
+    window.addEventListener('touchmove', move, {passive:false});
+    window.addEventListener('touchend', up);
+  }
+  function move(e){
+    var x = e.touches ? e.touches[0].clientX : e.clientX;
+    setTowelByFrac(x / innerWidth);
+    if (e.preventDefault) e.preventDefault();
+  }
+  function up(){
+    dragging=false; towel.style.transition='';
+    /* snap to nearest pin */
+    var best=0, bd=1e9;
+    FILT.forEach(function(s,i){
+      var px = pctX(spots[i]);
+      var d = Math.abs(px - tx);
+      if (d<bd){ bd=d; best=i; }
+    });
+    setTowelByFrac(pctX(spots[best]));
+  }
+  towel.addEventListener('mousedown', down);
+  towel.addEventListener('touchstart', down, {passive:false});
+  setTowelByFrac(.5);
+  window.addEventListener('resize', function(){ setTowelByFrac(tx); });
+})();
+</script>
+</body>

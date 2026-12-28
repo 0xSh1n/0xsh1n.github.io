@@ -1,0 +1,124 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Opt 2 — View Source Exposed</title>
+<style>
+:root{color-scheme:dark;--bg:#060708;--ink:#d8dfd8;--faint:#5a6a5c;
+  --grn:#00ff66;--grn2:#7dffae;--vio:#8b5cf6;--cyan:#22d3ee;--coral:#ff5a3c;
+  --fm:'JetBrains Mono',monospace;--fd:'Space Grotesk',sans-serif;--type:'Special Elite',monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:560px;font-family:var(--fm);color:var(--ink);background:var(--bg);position:relative;overflow:hidden;
+  padding:44px 44px}
+/* ---- the "normal" layer ---- */
+.norm{transition:opacity .35s, transform .35s;max-width:640px}
+.norm .kick{font-family:var(--type);font-size:12px;letter-spacing:.18em;color:var(--vio);margin-bottom:12px}
+.norm h1{font-family:var(--fd);font-weight:700;font-size:clamp(24px,3.2vw,36px);color:#fff;letter-spacing:-.02em}
+.norm h1 b{background:linear-gradient(92deg,#a78bfa,#22d3ee);-webkit-background-clip:text;color:transparent}
+.norm .sub{color:var(--muted,#a49fc0);color:#a49fc0;font-size:13.5px;margin-top:12px;max-width:420px}
+.norm .ctas{display:flex;gap:9px;margin-top:22px}
+.btn{font-family:var(--fm);font-size:11px;padding:9px 16px;border-radius:6px;display:inline-block}
+.btn-p{background:var(--vio);color:#fff;font-weight:600}
+.btn-g{border:1px solid #332a4a;color:var(--ink)}
+.norm .posts{margin-top:34px;border-top:1px dashed #332a5c;padding-top:18px}
+.norm .pic{display:flex;gap:12px;align-items:baseline;padding:7px 0;font-family:var(--fm);font-size:12px;color:#c9c4e0;
+  cursor:pointer}
+.norm .pic:hover{color:#a78bfa}
+.norm .sec{font-size:8.5px;letter-spacing:.14em;color:var(--faint)}
+/* ---- exposed layer ---- */
+.exposed{position:absolute;inset:0;background:#030503;color:var(--grn);font-family:var(--fm);
+  font-size:clamp(9px,1.2vw,12px);line-height:1.65;padding:34px 30px;overflow:hidden;
+  opacity:0;transform:rotateX(90deg);transform-origin:top;transition:opacity .3s, transform .45s;pointer-events:none}
+body.xray .exposed{opacity:1;transform:none;pointer-events:auto}
+body.xray .norm{opacity:.04;transform:scale(.98)}
+.exposed pre{white-space:pre-wrap;word-break:break-all;filter:drop-shadow(0 0 8px rgba(0,255,102,.25))}
+.exposed .tag{color:#7dffae}
+.exposed .err{color:var(--coral);text-shadow:0 0 10px rgba(255,90,60,.5)}
+.exposed .cmt{color:#3fae6e;opacity:.65}
+.exposed .str{color:var(--cyan)}
+.exposed .sel{color:var(--vio)}
+/* toggle */
+.toggle{position:fixed;right:26px;bottom:24px;font-family:var(--fm);font-size:11px;letter-spacing:.12em;
+  padding:10px 18px;border-radius:6px;cursor:pointer;border:1px solid #332a4a;color:var(--ink);background:#181226;transition:.2s;z-index:9}
+.toggle:hover{border-color:var(--grn);color:var(--grn);box-shadow:0 0 20px rgba(0,255,102,.2)}
+body.xray .toggle{border-color:var(--grn);color:var(--grn)}
+.hint{position:fixed;left:44px;bottom:26px;font-family:var(--fm);font-size:10px;color:var(--faint);letter-spacing:.1em}
+/* scanline on exposed */
+body.xray::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:8;
+  background:repeating-linear-gradient(0deg, rgba(0,255,102,.03) 0 1px, transparent 1px 3px)}
+/* glitch keys */
+.glitchkey{color:var(--coral);font-family:var(--fm);animation:glitch 3.4s steps(1) infinite}
+@keyframes glitch{0%,94%,100%{opacity:1}95%{transform:translateX(2px);opacity:.8}96%{transform:translateX(-2px)}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Special+Elite&family=Space+Grotesk:wght@600;700&display=swap">
+
+<body>
+<div class="norm">
+  <span class="kick">◆ DFIR · CTF · FUN</span>
+  <h1>Yet another <b>Cybersecurity Blog</b>.</h1>
+  <p class="sub">Writeups, DFIR notes, broken experiments. Le site assume son HTML et te le montre si tu demandes.</p>
+  <div class="ctas">
+    <a class="btn btn-p" href="#" onclick="parent.postMessage({go:'board'},'*');return false;">Open board →</a>
+    <a class="btn btn-g" href="#">$ whoami</a>
+  </div>
+  <div class="posts">
+    <a class="pic" href="#" onclick="parent.postMessage({go:'post'},'*');return false;"><span class="sec">INVEST</span> Memory Forensics: Kernel Object Tracking <span style="color:var(--faint)">·</span> JUL 01</a>
+    <a class="pic" href="#" onclick="parent.postMessage({go:'post'},'*');return false;"><span class="sec">LABS</span> ESC15: ADCS to Domain Admin <span style="color:var(--faint)">·</span> JUN 24</a>
+    <a class="pic" href="#" onclick="parent.postMessage({go:'post'},'*');return false;"><span class="sec">LABS</span> Reflective PE Loaders, From Scratch <span style="color:var(--faint)">·</span> JUN 18</a>
+  </div>
+</div>
+
+<div class="exposed"><pre id="x"></pre></div>
+
+<div class="toggle" id="tgl">▸ VIEW SOURCE</div>
+<div class="hint">inspiration: jodi.org — le site se regarde et se trouve moche</div>
+
+<script>
+(function(){
+  'use strict';
+  var pre = document.getElementById('x');
+  var SRC = [
+'<span class="tag">&lt;!DOCTYPE html&gt;</span>',
+'<span class="tag">&lt;html</span> <span class="sel">lang</span>=<span class="str">"en"</span><span class="tag">&gt;</span>  <span class="cmt">&lt;!-- yeah, it begins like this --&gt;</span>',
+'',
+'<span class="cmt">&lt;!-- todo: make this look good. someday. it never happened. --&gt;</span>',
+'<span class="err">&lt;!-- WARNING: div soup below. i gave up --&gt;</span>',
+'<span class="tag">&lt;body</span> <span class="sel">class</span>=<span class="str">"mid-pcap probably"</span><span class="tag">&gt;</span>',
+'',
+'  <span class="tag">&lt;div</span> <span class="sel">id</span>=<span class="str">"hero-that-nobody-reads"</span><span class="tag">&gt;</span>',
+'    <span class="tag">&lt;h1&gt;</span>Yet another Cybersecurity Blog.<span class="tag">&lt;/h1&gt;</span>',
+'    <span class="cmt">&lt;!-- yes, "yet another". it&rsquo;s self-deprecating, it&rsquo;s on brand --&gt;</span>',
+'    <span class="tag">&lt;p</span> <span class="sel">class</span>=<span class="str">"sub"</span><span class="tag">&gt;</span>Writeups, DFIR notes, broken experiments.<span class="tag">&lt;/p&gt;</span>',
+'  <span class="tag">&lt;/div&gt;</span>',
+'',
+'  <span class="tag">&lt;ul</span> <span class="sel">class</span>=<span class="str">"posts"</span><span class="tag">&gt;</span>',
+'    <span class="tag">&lt;li&gt;</span><span class="str">memory-forensics-kernel-objects</span> <span class="cmt">[jul 01]</span><span class="tag">&lt;/li&gt;</span>',
+'    <span class="tag">&lt;li&gt;</span><span class="str">esc15-adcs-domain-admin</span>      <span class="cmt">[jun 24]</span><span class="tag">&lt;/li&gt;</span>',
+'    <span class="tag">&lt;li&gt;</span>reflective-pe-loaders            <span class="cmt">[jun 18]</span><span class="tag">&lt;/li&gt;</span>',
+'    <span class="tag">&lt;li&gt;</span><span class="err">TODO: actually write this one</span> <span class="cmt">[—]</span><span class="tag">&lt;/li&gt;</span>',
+'  <span class="tag">&lt;/ul&gt;</span>',
+'',
+'  <span class="glitchkey">&lt;!-- dead-ends/ 4 files, 3 broken, 2 unreadable, 1 cursed --&gt;</span>',
+'  <span class="cmt">&lt;!-- if you&rsquo;re reading the source: hi. respect. --&gt;</span>',
+'<span class="tag">&lt;/body&gt;</span>',
+'<span class="err">&lt;/html&gt;</span> <span class="cmt">&lt;!-- extra tag. wouldn&rsquo;t be me without it --&gt;</span>'
+  ].join('\n');
+
+  var tgl = document.getElementById('tgl');
+  tgl.addEventListener('click', function(){
+    var on = document.body.classList.toggle('xray');
+    tgl.textContent = on ? '◂ VIEW NORMAL' : '▸ VIEW SOURCE';
+    if (on && !pre.textContent) typeIn();
+  });
+  /* typewriter dump on first xray */
+  var typed = false;
+  function typeIn(){
+    if (typed) return; typed = true;
+    var i = 0;
+    var t = setInterval(function(){
+      i += Math.floor(Math.random()*3)+1;
+      pre.innerHTML = SRC.slice(0, i);
+      if (i >= SRC.length){ clearInterval(t); pre.innerHTML = SRC; }
+    }, 24);
+  }
+})();
+</script>
+</body>

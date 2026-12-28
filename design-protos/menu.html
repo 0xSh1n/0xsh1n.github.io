@@ -1,0 +1,152 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Folie Réelle — Sh1n Chronicles</title>
+<meta name="claude:search" content="Sélecteur de 5 accueil 'weird web' pour le blog Sh1n Chronicles, inspirés de vrais sites expérimentaux : curseur-accusé (Pointer Pointer/Karenyrene), view-source exposé (JODI), boot log (terminal boot), serviette à linge (Protowel), ver excitable (Staggering Beauty). Chaque aperçu est un prototype interactif réel.">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#120f1c; --card:#1c1730; --card2:#241d3d; --line:#332a4a; --line2:#3d3358;
+  --ink:#ecebf5; --strong:#fff; --muted:#a49fc0; --faint:#6d6788;
+  --vio:#8b5cf6; --vio2:#a78bfa; --cyan:#22d3ee; --coral:#ff5a3c; --lime:#a3e635;
+  --fd:'Space Grotesk',sans-serif; --fb:Inter,system-ui,sans-serif;
+  --fm:'JetBrains Mono',monospace; --type:'Special Elite',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box} html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(700px 380px at 85% -10%, rgba(139,92,246,.13), transparent 60%),
+    var(--bg);
+  color:var(--ink); font-family:var(--fb); line-height:1.6;
+  padding-left:max(14px,env(safe-area-inset-left,0px));
+  padding-right:max(14px,env(safe-area-inset-right,0px));
+}
+a{color:inherit;text-decoration:none} [hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--vio);outline-offset:2px}
+::selection{background:var(--vio);color:#fff}
+.wrap{max-width:1100px;margin:0 auto;padding:40px 0 80px}
+
+h1{font-family:var(--fd);font-weight:700;font-size:clamp(26px,3.4vw,36px);color:var(--strong);letter-spacing:-.015em}
+.sub{color:var(--muted);margin-top:8px;font-size:14.5px;max-width:620px}
+.sub b{color:var(--lime);font-weight:600}
+.sub a{color:var(--cyan);border-bottom:1px dotted rgba(34,211,238,.4)}
+
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:30px 0 34px}
+@media(max-width:680px){.opts{grid-template-columns:1fr}}
+.opt{
+  position:relative;display:block;text-align:left;background:var(--card);border:1px solid var(--line);
+  border-radius:10px;padding:16px 18px;cursor:pointer;transition:border-color .15s, background .15s, transform .15s;
+  font-family:var(--fb);width:100%;
+}
+.opt:hover{border-color:var(--line2);background:var(--card2);transform:translateY(-2px)}
+.opt[aria-pressed="true"]{border-color:var(--vio);background:rgba(139,92,246,.1)}
+.opt .tag{font-family:var(--fm);font-size:10px;letter-spacing:.14em;color:var(--vio2);margin-bottom:7px}
+.opt h3{font-family:var(--fd);font-size:15.5px;font-weight:600;color:var(--strong);line-height:1.3}
+.opt p{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.55}
+.opt .src{font-size:10px;color:var(--faint);margin-top:8px;font-family:var(--fm)}
+.opt .src a{color:var(--cyan);border-bottom:1px dotted rgba(34,211,238,.4)}
+
+.stage-wrap{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0d0a16}
+.stage-head{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);
+  font-family:var(--fm);font-size:10.5px;color:var(--faint);letter-spacing:.1em;background:var(--card)}
+.stage-head b{color:var(--vio2);font-weight:600}
+.stage{position:relative;min-height:620px;background:#120f1c}
+.stage iframe{position:absolute;inset:0;width:100%;height:100%;border:none;background:transparent}
+.stagenote{padding:12px 16px;border-top:1px solid var(--line);font-family:var(--fm);font-size:11px;color:var(--faint);background:var(--card)}
+.stagenote b{color:var(--muted)}
+.proto{position:fixed;top:env(safe-area-inset-top,0px);right:14px;z-index:99;display:flex;gap:6px;font-family:var(--fm);font-size:10.5px}
+.proto .cur{color:#fff;background:rgba(139,92,246,.3);border:1px solid rgba(139,92,246,.5);padding:5px 10px;border-radius:5px}
+.proto a{color:var(--muted);background:rgba(18,15,28,.92);border:1px solid var(--line);padding:5px 10px;border-radius:5px}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&family=Special+Elite&family=Space+Grotesk:wght@600;700&display=swap">
+
+<body>
+<div class="proto"><a href="home.html">home</a><a href="board.html">board</a><span class="cur">FOLIE</span></div>
+
+<div class="wrap">
+  <span style="font-family:var(--type);font-size:12px;color:var(--vio2);letter-spacing:.16em">◆ WEIRD WEB, ÉDITION RÉELLE</span>
+  <h1 style="margin-top:8px">Cinq folies tirées du vrai web bizarre.</h1>
+  <p class="sub">Chaque option est inspirée d'un <b>site réel</b> qui existe — listées sous chaque carte. L'aperçu est un prototype <b>interactif</b> : bouge ta souris, clique, tape. Le contenu du blog est le même partout.</p>
+
+  <div class="opts" role="group" aria-label="Choix du concept">
+    <button class="opt" data-k="1" aria-pressed="false">
+      <span class="tag">OPTION 1</span>
+      <h3>Le curseur est accusé</h3>
+      <p>Le blog suit ton curseur : loupe, post-its qui se collent, mots attirés. <b>Dessine un "B"</b> avec ta souris pour ouvrir le board.</p>
+      <span class="src">inspiration: <a href="https://www.pointerpointer.com" target="_blank">Pointer Pointer</a> · <a href="https://karenyrene.com" target="_blank">Karenyrene</a></span>
+    </button>
+    <button class="opt" data-k="2" aria-pressed="false">
+      <span class="tag">OPTION 2</span>
+      <h3>View-Source exposé</h3>
+      <p>Un toggle <b>VIEW SOURCE</b> retourne la page en dump ASCII vert sur noir, avec commentaires de code auto-dérisoires ("todo: fix this. someday.").</p>
+      <span class="src">inspiration: <a href="https://wwwwwwwww.jodi.org" target="_blank">JODI</a></span>
+    </button>
+    <button class="opt" data-k="3" aria-pressed="false">
+      <span class="tag">OPTION 3</span>
+      <h3>Boot log</h3>
+      <p>Le site <b>boote</b> : kernel log qui défile, fails humoristiques (ego module not found), puis un vrai shell — <b>ls</b>, <b>cat about</b>, <b>open</b> marchent.</p>
+      <span class="src">inspiration: terminal-boot portfolios</span>
+    </button>
+    <button class="opt" data-k="4" aria-pressed="false">
+      <span class="tag">OPTION 4</span>
+      <h3>La serviette</h3>
+      <p>La nav est une <b>serviette sur une corde à linge</b> — deux boutons de navigation. Tire-la, elle suit avec inertie, la section se dévoile.</p>
+      <span class="src">inspiration: <a href="https://protowel.com" target="_blank">Protowel</a></span>
+    </button>
+    <button class="opt" data-k="5" aria-pressed="false">
+      <span class="tag">OPTION 5</span>
+      <h3>Le ver excitable</h3>
+      <p>Un <b>ver segmenté suit ton curseur</b> avec une physique molle. Plus tu bouges vite, plus il s'excite. Trop vite = il te mange (board).</p>
+      <span class="src">inspiration: <a href="http://www.staggeringbeauty.com" target="_blank">Staggering Beauty</a></span>
+    </button>
+  </div>
+
+  <div class="stage-wrap">
+    <div class="stage-head">PREVIEW :&nbsp;<b id="stageName">— choisis une option —</b></div>
+    <div class="stage" id="stage"></div>
+    <div class="stagenote" id="stageNote">Aucune option chargée. Chaque preview est un vrai prototype interactif (drag, hover, keyboard, physique).</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var NOTES = {
+    '1':'Bouge la souris : la loupe suit, des post-its se collent au trajet, les mots d\u0027accueil viennent à ton curseur. Dessine un "B" → board. Clique un mot flottant → navigue.',
+    '2':'Clique VIEW SOURCE en bas à droite : la page se retourne en source ASCII qui se tape toute seule, avec commentaires auto-dérisoires (JODI-style).',
+    '3':'Le boot se joue à l\u0027ouverture (fails rigolos : ego module not found). Puis tape : ls · cat about · open esc15 · uptime · dmesg · clear · reboot.',
+    '4':'Attrape la serviette violette en haut et tire-la de pin en pin : HOME · INVESTIGATIONS · LABS · INTEL · OFF-DUTY. Elle snap sur la punaise la plus proche.',
+    '5':'Bouge la souris doucement : le ver suit sagement. Bouge vite : il s\u0027excite (barre d\u0027excitation corail). À 60% il te mange → board. Survole un segment lumineux → clic pour lire.'
+  };
+  var stage = document.getElementById('stage');
+  var noteEl = document.getElementById('stageNote');
+  var nameEl = document.getElementById('stageName');
+  var current = null;
+
+  document.querySelectorAll('.opt').forEach(function(b){
+    b.addEventListener('click', function(){
+      var k = b.dataset.k;
+      document.querySelectorAll('.opt').forEach(function(x){ x.setAttribute('aria-pressed', String(x===b)); });
+      nameEl.textContent = 'OPTION ' + k + ' — ' + b.querySelector('h3').textContent;
+      noteEl.textContent = NOTES[k] || '';
+      loadPreview(k);
+    });
+  });
+  function loadPreview(k){
+    if (current){ try{ current.remove(); }catch(e){} current = null; }
+    var f = document.createElement('iframe');
+    f.src = 'opt' + k + '.html';
+    f.title = 'Preview option ' + k;
+    f.setAttribute('loading','lazy');
+    stage.appendChild(f);
+    current = f;
+  }
+  var qs = new URLSearchParams(location.search);
+  if (qs.get('k')){
+    var btn = document.querySelector('.opt[data-k="' + qs.get('k') + '"]');
+    if (btn) btn.click();
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Opt 3 — Boot Log</title>
+<style>
+:root{color-scheme:dark;--bg:#020403;--ink:#c8e6c8;--faint:#4a6a55;
+  --grn:#4ade80;--grn2:#86efac;--ok:#4ade80;--warn:#fbbf24;--err:#f87171;--vio:#8b5cf6;--cyan:#22d3ee;
+  --fm:'JetBrains Mono',monospace;--fd:'Space Grotesk',sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:560px;font-family:var(--fm);background:var(--bg);color:var(--ink);padding:26px 30px;overflow:hidden;
+  font-size:clamp(10px,1.3vw,13px);line-height:1.75;cursor:text}
+.boot{white-space:pre-wrap;word-break:break-word;filter:drop-shadow(0 0 6px rgba(74,222,128,.2))}
+.b-ok{color:var(--ok)} .b-warn{color:var(--warn)} .b-err{color:var(--err)} .b-dim{color:var(--faint)} .b-hl{color:var(--cyan)}
+.ready{opacity:0;transition:opacity .5s}
+body.ready .ready{opacity:1}
+/* prompt line */
+.pline{display:flex;gap:8px;align-items:baseline;margin-top:14px}
+.pline .ps{color:var(--ok);white-space:nowrap}
+.pline input{flex:1;min-width:0;background:transparent;border:none;outline:none;color:var(--ink);
+  font-family:var(--fm);font-size:inherit;caret-color:var(--ok)}
+.pline input::placeholder{color:var(--faint)}
+.cmds{margin-top:14px;font-size:10px;color:var(--faint);letter-spacing:.06em;line-height:2}
+.cmds b{color:var(--grn2);font-weight:400}
+.postrow{display:flex;gap:12px;padding:3px 0;font-family:var(--fm);font-size:inherit;cursor:pointer}
+.postrow:hover{background:rgba(74,222,128,.09)}
+.postrow .sec{color:var(--faint);width:44px;flex-shrink:0}
+.postrow .t{color:var(--ink)}
+.postrow:hover .t{color:var(--grn2)}
+.postrow .d{margin-left:auto;color:var(--faint)}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap">
+
+<body>
+<div class="boot" id="b" aria-live="polite"></div>
+
+<div class="ready" id="ready">
+  <div class="pline" style="display:none" id="pl">
+    <span class="ps">sh1n@chronicles:~$</span>
+    <input id="ci" placeholder="tape un truc. ls marche." autocomplete="off" spellcheck="false">
+  </div>
+  <div class="cmds">commands: <b>ls</b> · <b>cat about</b> · <b>open esc15</b> · <b>uptime</b> · <b>dmesg</b> · <b>clear</b> · <b>reboot</b></div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var b = document.getElementById('b');
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var LINES = [
+    {t:'[    0.000000] sh1n-chronicles BIOS v2.6 — welcome to yet another cybersec blog', c:''},
+    {t:'[    0.081233] CPU: 1 × coffee-deprived analyst @ 2.4GHz (turbo: unreliable)', c:'b-dim'},
+    {t:'[    0.242001] mounting /content ............ <span class="b-ok">[ OK ]</span>', c:''},
+    {t:'[    0.247112] mounting /investigations ... <span class="b-ok">[ OK ]</span>', c:''},
+    {t:'[    0.251998] mounting /labs ............. <span class="b-ok">[ OK ]</span>', c:''},
+    {t:'[    0.260034] mounting /intel ............ <span class="b-ok">[ OK ]</span>', c:''},
+    {t:'[    0.272891] mounting /off-duty ......... <span class="b-ok">[ OK ]</span>', c:''},
+    {t:'[    0.405772] scanning /dead-ends ........ <span class="b-warn">[ WARN ] 3 found, quarantined</span>', c:''},
+    {t:'[    0.517630] loading ego module ......... <span class="b-err">[ FAIL ] not installed</span>', c:''},
+    {t:'[    0.613204] loading curiosity module ... <span class="b-ok">[ OK ] (size: ∞, still grows)</span>', c:''},
+    {t:'[    0.744910] starting writeupd.service .. <span class="b-ok">[ OK ]</span>', c:''},
+    {t:'[    0.901225] welcome.', c:'b-hl'}
+  ];
+  var i = 0;
+  function step(){
+    if (i >= LINES.length){
+      document.body.classList.add('ready');
+      var pl = document.getElementById('pl');
+      pl.style.display = 'flex';
+      document.getElementById('ci').focus({preventScroll:true});
+      return;
+    }
+    var L = LINES[i];
+    var d = document.createElement('div');
+    d.className = L.c;
+    d.innerHTML = L.t;
+    b.appendChild(d);
+    i++;
+    setTimeout(step, reduced ? 0 : 140 + Math.random()*180);
+  }
+  step();
+
+  /* mini shell */
+  var POSTS = [
+    {sec:'INVEST', t:'memory-forensics-kernel-objects', d:'JUL 01'},
+    {sec:'LABS',   t:'esc15-adcs-domain-admin',        d:'JUN 24'},
+    {sec:'LABS',   t:'reflective-pe-loaders',          d:'JUN 18'},
+    {sec:'INTEL',  t:'ttps-vs-indicators',             d:'JUN 09'},
+    {sec:'OFF',    t:'one-piece-retrospective',        d:'MAY 12'}
+  ];
+  var out = function(html){
+    var d = document.createElement('div'); d.innerHTML = html; b.appendChild(d);
+  };
+  var esc = function(s){ return s.replace(/[&<>]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]; }); };
+  document.getElementById('ci').addEventListener('keydown', function(e){
+    if (e.key !== 'Enter') return;
+    var raw = e.target.value.trim(); e.target.value = '';
+    out('<span class="b-ok">sh1n@chronicles:~$</span> ' + esc(raw));
+    var cmd = raw.toLowerCase();
+    if (cmd === 'clear'){ b.innerHTML=''; return; }
+    if (cmd === 'reboot'){ b.innerHTML=''; i=0; document.getElementById('pl').style.display='none'; step(); return; }
+    if (cmd === 'ls'){
+      POSTS.forEach(function(p){
+        var r = document.createElement('div');
+        r.className='postrow';
+        r.innerHTML = '<span class="sec">'+p.sec+'</span><span class="t">'+p.t+'</span><span class="d">'+p.d+'</span>';
+        r.addEventListener('click', function(){ parent.postMessage({go:'post'},'*'); });
+        b.appendChild(r);
+      });
+      return;
+    }
+    if (cmd === 'cat about' || cmd === 'cat about.md'){
+      out('sh1n. 23. DFIR analyst.<br>breaking things, writing it down.<br><span class="b-dim">certs: OSCP · PJPT · HTB-CDSA · HTB-CWES</span>');
+      return;
+    }
+    if (cmd === 'uptime'){
+      var s = Math.floor(performance.now()/1000);
+      out('up ' + s + 's, 1 user (you), load average: mid-pcap');
+      return;
+    }
+    if (cmd === 'dmesg'){
+      out('<span class="b-warn">[ WARN ]</span> 3 dead-ends in /dead-ends — quarantined');
+      out('<span class="b-err">[ FAIL ]</span> ego module not found');
+      return;
+    }
+    if (cmd.startsWith('open ')){
+      var q = cmd.slice(5);
+      var hit = POSTS.find(function(p){ return p.t.includes(q); });
+      if (hit){ out('opening <span class="b-hl">' + hit.t + '</span> …'); setTimeout(function(){ parent.postMessage({go:'post'},'*'); }, 500); }
+      else out('<span class="b-err">open:</span> no such post: ' + esc(q));
+      return;
+    }
+    if (cmd === '') return;
+    out('<span class="b-err">sh:</span> ' + esc(raw) + ': not a command. <span class="b-dim">try: ls, cat about, open esc15</span>');
+  });
+})();
+</script>
+</body>

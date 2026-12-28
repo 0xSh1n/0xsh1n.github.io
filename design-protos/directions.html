@@ -1,0 +1,396 @@
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sh1n Chronicles — 3 directions</title>
+<style>
+:root{
+  color-scheme:dark;
+  --vio:#8b5cf6; --vio2:#a78bfa; --cyan:#22d3ee; --coral:#ff5a3c; --string:#c22e22;
+  --bg:#120f1c; --card:#221c33; --line:#332a4a; --ink:#ecebf5; --muted:#a49fc0; --faint:#6d6788;
+  --paper:#ece3cd; --paper-ink:#241f17; --paper-mut:#6b604f;
+  --fd:'Space Grotesk',sans-serif; --fb:Inter,system-ui,sans-serif;
+  --fm:'JetBrains Mono',monospace; --hand:'Caveat',cursive; --type:'Special Elite',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box} html{scroll-behavior:smooth}
+body{
+  background:
+    radial-gradient(800px 420px at 82% -80px, rgba(139,92,246,.14), transparent 60%),
+    radial-gradient(600px 340px at 5% 30%, rgba(34,211,238,.07), transparent 55%),
+    #120f1c;
+  color:#ecebf5; font-family:var(--fb); line-height:1.6; overflow-x:clip;
+  padding-left:max(14px,env(safe-area-inset-left,0px));
+  padding-right:max(14px,env(safe-area-inset-right,0px));
+}
+a{color:inherit;text-decoration:none} button{font:inherit;background:none;border:none;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--coral);outline-offset:2px} ::selection{background:var(--coral);color:#fff}
+.wrap{max-width:920px;margin:0 auto;position:relative;z-index:2}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.28;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+
+/* ============ framing bar ============ */
+.frame{position:sticky;top:0;z-index:60;background:rgba(18,15,28,.92);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);padding:12px 0;font-family:var(--fm);font-size:11px;color:var(--muted)}
+.frame .in{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.frame b{color:var(--ink);font-weight:600}
+.frame .tag{font-family:var(--type);font-size:10px;letter-spacing:.14em;color:var(--coral)}
+.frame .tabs{display:flex;gap:6px;margin-left:auto}
+.frame .tabs a{font-family:var(--fm);font-size:10.5px;color:var(--muted);border:1px solid var(--line);
+  padding:4px 10px;border-radius:5px;transition:.15s}
+.frame .tabs a:hover{color:var(--cyan);border-color:var(--cyan)}
+
+/* ============ section shells ============ */
+.dir{padding:40px 0 56px}
+.dir + .dir{border-top:1px solid var(--line);margin-top:24px}
+.dhead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.dhead .num{font-family:var(--type);font-size:11px;letter-spacing:.2em;color:var(--vio2)}
+.dhead .name{font-family:var(--fd);font-weight:700;font-size:15px;letter-spacing:.02em;color:var(--ink)}
+.dhead .pitch{font-family:var(--fm);font-size:11px;color:var(--faint)}
+.dhead .pitch em{font-style:normal;color:var(--muted)}
+
+.micro{font-family:var(--type);font-size:12px;letter-spacing:.16em;color:var(--vio2)}
+h2.dir-title{font-family:var(--fd);font-weight:700;font-size:clamp(26px,4vw,38px);line-height:1.08;letter-spacing:-.014em;
+  color:#f2ecdf;margin-top:10px;text-wrap:balance}
+.lede{margin-top:10px;color:var(--muted);max-width:520px;font-size:14px}
+.lede .hl{color:var(--cyan)}
+
+/* ============ D1 — LE BUREAU ============ */
+.desk{position:relative;margin-top:30px}
+.sheet{position:relative;background:var(--paper);border-radius:3px;padding:26px 26px 22px;color:var(--paper-ink);
+  box-shadow:0 1px 2px rgba(0,0,0,.45),0 24px 40px -18px rgba(0,0,0,.7);
+  transform:rotate(-.4deg)}
+.sheet::before{content:'';position:absolute;inset:0;pointer-events:none;border-radius:3px;
+  background:repeating-linear-gradient(0deg,transparent 0 28px,rgba(80,65,40,.10) 28px 29px)}
+.sheet .sheeth{font-family:var(--type);font-size:10px;letter-spacing:.18em;color:#8b7f68;margin-bottom:14px}
+.rature{cursor:pointer;display:block;max-width:640px}
+.rature .strike{font-family:var(--hand);font-size:clamp(20px,3.2vw,27px);line-height:1.4;font-weight:600;color:#4d4436;
+  text-decoration:line-through;text-decoration-color:#c2401e;text-decoration-thickness:2px;transition:.25s}
+.rature .truth{font-family:var(--hand);font-size:clamp(20px,3.2vw,27px);line-height:1.4;font-weight:600;color:#241f17;
+  display:none;animation:reveal .3s ease}
+.rature .truth .arr{color:#c2401e}
+.rature.open .strike{opacity:.4}
+.rature.open .truth{display:block}
+.hint{display:inline-block;margin-top:14px;font-family:var(--type);font-size:10px;letter-spacing:.18em;color:#a89e8b}
+@keyframes reveal{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+.dossiers{margin-top:26px;display:grid;grid-template-columns:1fr;gap:0}
+.dossier{position:relative;display:block;background:var(--card);border:1px solid var(--line);border-radius:6px;
+  padding:14px 18px;transition:.18s;transform-origin:center}
+.dossier:hover{border-color:var(--vio);background:#251e39;transform:rotate(.2deg)}
+.dossier .cat{font-family:var(--fm);font-size:9.5px;letter-spacing:.14em;font-weight:700}
+.dossier[data-s="investigations"] .cat{color:#e0526d}
+.dossier[data-s="labs"] .cat{color:#ff5233}
+.dossier[data-s="intel"] .cat{color:#6ea3d8}
+.dossier[data-s="off-duty"] .cat{color:#58d98b}
+.dossier h3{font-family:var(--fd);font-size:16px;font-weight:600;color:var(--ink);margin-top:3px}
+.dossier .scratch{font-family:var(--hand);font-size:14px;color:var(--faint);margin-top:2px}
+.dossier .scratch s{text-decoration-color:var(--coral)}
+.dossier .go{margin-left:8px;color:var(--coral);opacity:0;transition:.18s}
+.dossier:hover .go{opacity:1}
+
+.to-board{margin-top:30px;display:inline-flex;align-items:center;gap:10px;font-family:var(--fm);font-size:12.5px;color:var(--muted)}
+.to-board:hover{color:var(--coral)}
+.to-board .pin{width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#ffdf96,#cf9833 55%,#7a5514);box-shadow:0 2px 4px rgba(0,0,0,.5)}
+
+/* ============ D2 — LE FIL ============ */
+.thread{position:relative;margin-top:34px;padding-left:34px}
+.thread .rail{position:absolute;left:11px;top:4px;bottom:4px;width:2px;background:rgba(194,46,34,.16)}
+.thread .draw{position:absolute;left:11px;top:4px;width:2px;background:var(--string);
+  box-shadow:0 0 8px rgba(194,46,34,.55);height:0}
+.knot{position:relative;padding:0 0 30px}
+.knot .pin{position:absolute;left:-28px;top:16px;width:14px;height:14px;border-radius:50%;
+  background:radial-gradient(circle at 35% 28%,#ff8a80,#c22e22 55%,#5c120d);box-shadow:0 2px 5px rgba(0,0,0,.5)}
+.knot .kcard{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 18px;transition:.18s}
+.knot .kcard:hover{border-color:var(--string);background:#261e33}
+.knot .kcard .cat{font-family:var(--fm);font-size:9.5px;letter-spacing:.14em;font-weight:700}
+.knot[data-s="investigations"] .cat{color:#e0526d}
+.knot[data-s="labs"] .cat{color:#ff5233}
+.knot[data-s="intel"] .cat{color:#6ea3d8}
+.knot[data-s="off-duty"] .cat{color:#58d98b}
+.knot h3{font-family:var(--fd);font-size:16px;font-weight:600;color:var(--ink);margin-top:3px}
+.knot p{font-family:var(--hand);font-size:14px;color:var(--faint);margin-top:2px}
+.thread-end{display:flex;align-items:center;gap:10px;font-family:var(--type);font-size:11px;letter-spacing:.18em;color:var(--coral);
+  margin-left:34px;margin-top:-6px}
+.thread-end .pin{width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#ffdf96,#cf9833 55%,#7a5514)}
+
+/* ============ D3 — LE DIRECT ============ */
+.direct{margin-top:30px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:30px 26px;
+  transition:border-color .4s,background .4s}
+.direct .live-row{display:flex;align-items:center;gap:10px;font-family:var(--type);font-size:11px;letter-spacing:.2em;color:var(--faint)}
+.direct .live-dot{width:8px;height:8px;border-radius:50%;background:var(--coral);box-shadow:0 0 10px rgba(255,90,60,.7);animation:pulse 2.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,90,60,.5)}70%{box-shadow:0 0 0 7px rgba(255,90,60,0)}100%{box-shadow:0 0 0 0 rgba(255,90,60,0)}}
+.status{font-family:var(--type);font-size:clamp(16px,2.6vw,20px);color:#f2ecdf;margin-top:16px;letter-spacing:.04em}
+.status .cur{display:inline-block;width:9px;height:18px;background:var(--coral);vertical-align:-3px;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+.tuner{display:flex;align-items:center;gap:26px;margin-top:26px;flex-wrap:wrap}
+.knob{position:relative;width:88px;height:88px;border-radius:50%;flex-shrink:0;
+  background:radial-gradient(circle at 38% 32%,#2e2743,#171228 70%);
+  border:1px solid var(--line);box-shadow:inset 0 2px 6px rgba(0,0,0,.6),0 6px 18px -6px rgba(0,0,0,.6);
+  cursor:pointer;transition:border-color .3s}
+.knob .needle{position:absolute;left:50%;top:50%;width:2px;height:30px;background:var(--coral);
+  transform-origin:bottom center;transform:translate(-50%,-100%);border-radius:2px;transition:transform .5s cubic-bezier(.3,.8,.4,1.2)}
+.knob .hub{position:absolute;left:50%;top:50%;width:14px;height:14px;border-radius:50%;background:#0f0c18;transform:translate(-50%,-50%);border:1px solid var(--line)}
+.tick{position:absolute;left:50%;top:2px;width:2px;height:8px;background:var(--faint);transform:translateX(-50%);transform-origin:2px 42px;opacity:.6}
+.readout{min-width:0;flex:1}
+.readout .rcat{font-family:var(--type);font-size:11px;letter-spacing:.22em;color:var(--coral);transition:color .4s}
+.readout h3{font-family:var(--fd);font-size:clamp(18px,2.4vw,22px);font-weight:700;color:#f2ecdf;margin-top:4px}
+.readout .rnote{font-family:var(--hand);font-size:15px;color:var(--muted);margin-top:4px}
+.knob-note{margin-top:14px;font-family:var(--fm);font-size:10.5px;color:var(--faint)}
+
+@media(max-width:640px){
+  .frame .tabs{width:100%;margin-left:0;justify-content:flex-start}
+  .sheet{padding:20px 18px 18px}
+  .thread{padding-left:30px}
+  .knot .pin{left:-24px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .knob .needle{transition:none}
+}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&family=Caveat:wght@500;700&family=Special+Elite&family=Space+Grotesk:wght@600;700&display=swap">
+
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="frame">
+  <div class="wrap in">
+    <span class="tag">3 PISTES</span>
+    <span>fais défiler pour comparer. <b>le niveau de fuite perso (A/B/C) se règle après</b>, sur la direction choisie.</span>
+    <span class="tabs">
+      <a href="#d1">1 · bureau</a>
+      <a href="#d2">2 · le fil</a>
+      <a href="#d3">3 · le direct</a>
+      <a href="board.html">→ board</a>
+    </span>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- ============ DIRECTION 1 — LE BUREAU ============ -->
+  <section class="dir" id="d1">
+    <div class="dhead">
+      <span class="num">DIRECTION 01</span>
+      <span class="name">Le bureau</span>
+      <span class="pitch">— la page est <em>le brouillon</em> ; le mur, c'est le propre.</span>
+    </div>
+    <div class="micro">SH1N CHRONICLES · LE BUREAU</div>
+    <h2 class="dir-title">Le mur est propre. Le bureau, non.</h2>
+    <p class="lede">Je débute en Rev. Ici c'est ce qui arrive <em class="hl">avant</em> le mur d'enquête : les trucs que j'ai crus, les ratures, et ce que j'ai appris en les barrant.</p>
+
+    <div class="desk">
+      <div class="sheet">
+        <div class="sheeth">NOTE DE MARGE — CLIQUE LA RATURE</div>
+        <button class="rature" id="rature" aria-label="Révéler ce que j'ai vraiment compris">
+          <span class="strike">je pensais qu'un loader PE, c'était de la magie.</span>
+          <span class="truth"><span class="arr">→</span> c'est des relocations et des imports, alignés à la main. le mien crashe encore sur main().</span>
+        </button>
+        <span class="hint">clic pour corriger la rature</span>
+      </div>
+
+      <div class="dossiers">
+        <a class="dossier" data-s="investigations" href="#">
+          <span class="cat">INVESTIGATIONS</span>
+          <h3>Memory Forensics: Kernel Object Tracking</h3>
+          <span class="scratch"><s>je pensais que la RAM disparaissait.</s> en fait tout survit si tu sais où regarder.</span>
+          <span class="go">→</span>
+        </a>
+        <a class="dossier" data-s="labs" href="#">
+          <span class="cat">LABS</span>
+          <h3>ESC15 in the Wild: ADCS to Domain Admin</h3>
+          <span class="scratch"><s>je pensais que ADCS c'était du réseau.</s> c'est des certifs. 3 jours à m'en remettre.</span>
+          <span class="go">→</span>
+        </a>
+        <a class="dossier" data-s="labs" href="#">
+          <span class="cat">LABS</span>
+          <h3>Reflective PE Loaders, From Scratch</h3>
+          <span class="scratch"><s>« from scratch » et j'ai suivi un tuto.</s> c'est le but : partir d'un tuto.</span>
+          <span class="go">→</span>
+        </a>
+        <a class="dossier" data-s="intel" href="#">
+          <span class="cat">INTEL</span>
+          <h3>TTPs vs Indicators: What Survives a Rotating C2</h3>
+          <span class="scratch"><s>je confondais les deux.</s> un IOC meurt en une semaine, un TTP reste.</span>
+          <span class="go">→</span>
+        </a>
+        <a class="dossier" data-s="off-duty" href="#">
+          <span class="cat">OFF-DUTY</span>
+          <h3>One Piece Retrospective</h3>
+          <span class="scratch"><s>je pensais que c'était un dessin animé.</s> 25 ans plus tard je prends des notes.</span>
+          <span class="go">→</span>
+        </a>
+      </div>
+    </div>
+
+    <a class="to-board" href="board.html"><span class="pin"></span>le propre est par là → le mur d'enquête</a>
+  </section>
+
+  <!-- ============ DIRECTION 2 — LE FIL ============ -->
+  <section class="dir" id="d2">
+    <div class="dhead">
+      <span class="num">DIRECTION 02</span>
+      <span class="name">Le fil</span>
+      <span class="pitch">— une ficelle rouge que je tire, du premier truc pas compris jusqu'au mur.</span>
+    </div>
+    <div class="micro">SH1N CHRONICLES · LE FIL</div>
+    <h2 class="dir-title">Une ficelle que je tire depuis le premier truc que j'ai pas compris.</h2>
+    <p class="lede">Chaque article est un nœud. La ficelle continue hors de la page, <em class="hl">vers le mur où tout est épinglé</em>. Descends, elle se déroule.</p>
+
+    <div class="thread" id="thread">
+      <div class="rail"></div>
+      <div class="draw" id="draw"></div>
+
+      <div class="knot" data-s="investigations">
+        <span class="pin"></span>
+        <div class="kcard">
+          <span class="cat">INVESTIGATIONS · JUL 01</span>
+          <h3>Memory Forensics: Kernel Object Tracking</h3>
+          <p>— nœud : je comprends ~60 %, et je le dis.</p>
+        </div>
+      </div>
+      <div class="knot" data-s="labs">
+        <span class="pin"></span>
+        <div class="kcard">
+          <span class="cat">LABS · JUN 24</span>
+          <h3>ESC15 in the Wild: ADCS to Domain Admin</h3>
+          <p>— nœud : reproduit en lab. le lab a pris feu deux fois.</p>
+        </div>
+      </div>
+      <div class="knot" data-s="labs">
+        <span class="pin"></span>
+        <div class="kcard">
+          <span class="cat">LABS · JUN 18</span>
+          <h3>Reflective PE Loaders, From Scratch</h3>
+          <p>— nœud : premier vrai truc de Rev.</p>
+        </div>
+      </div>
+      <div class="knot" data-s="intel">
+        <span class="pin"></span>
+        <div class="kcard">
+          <span class="cat">INTEL · JUN 09</span>
+          <h3>TTPs vs Indicators</h3>
+          <p>— nœud : écrit parce que je confondais les deux.</p>
+        </div>
+      </div>
+      <div class="knot" data-s="off-duty">
+        <span class="pin"></span>
+        <div class="kcard">
+          <span class="cat">OFF-DUTY · MAY 12</span>
+          <h3>One Piece Retrospective</h3>
+          <p>— nœud : off-duty, mais ça compte.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="thread-end"><span class="pin"></span>LE FIL CONTINUE → LE MUR</div>
+  </section>
+
+  <!-- ============ DIRECTION 3 — LE DIRECT ============ -->
+  <section class="dir" id="d3">
+    <div class="dhead">
+      <span class="num">DIRECTION 03</span>
+      <span class="name">Le direct</span>
+      <span class="pitch">— ce que je capte <em>en ce moment</em>, pas ce que j'ai terminé.</span>
+    </div>
+    <div class="micro">SH1N CHRONICLES · LE DIRECT</div>
+    <h2 class="dir-title">Ce que je capte en ce moment, pas ce que j'ai fini.</h2>
+    <p class="lede">Un seul bouton. Tu le tournes, la page se re-accorde sur une catégorie. Tout le reste bouge pas.</p>
+
+    <div class="direct" id="direct">
+      <div class="live-row"><span class="live-dot"></span>LIVE — NOW</div>
+      <div class="status" id="status">probably mid-pcap right now<span class="cur"></span></div>
+
+      <div class="tuner">
+        <div class="knob" id="knob" role="button" tabindex="0" aria-label="Tourner pour changer de catégorie">
+          <span class="tick" style="transform:rotate(0deg) translateX(-50%)"></span>
+          <span class="tick" style="transform:rotate(90deg) translateX(-50%)"></span>
+          <span class="tick" style="transform:rotate(180deg) translateX(-50%)"></span>
+          <span class="tick" style="transform:rotate(270deg) translateX(-50%)"></span>
+          <span class="needle" id="needle"></span>
+          <span class="hub"></span>
+        </div>
+        <div class="readout">
+          <div class="rcat" id="rcat">INVESTIGATIONS</div>
+          <h3 id="rtitle">Memory Forensics: Kernel Object Tracking</h3>
+          <div class="rnote" id="rnote">je piste des objets kernel. je comprends ~60 %.</div>
+        </div>
+      </div>
+      <div class="knob-note">clic sur le bouton — un réglage, quatre stations.</div>
+    </div>
+
+    <a class="to-board" href="board.html" style="margin-top:24px"><span class="pin"></span>l'archive complète → le mur d'enquête</a>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ===== D1 : la rature qui se corrige ===== */
+  var rature = document.getElementById('rature');
+  if (rature){
+    rature.addEventListener('click', function(){ rature.classList.toggle('open'); });
+    if (reduced){ rature.classList.add('open'); }
+  }
+
+  /* ===== D2 : la ficelle qui se déroule au scroll ===== */
+  var draw = document.getElementById('draw');
+  var thread = document.getElementById('thread');
+  function updateThread(){
+    if (!draw || !thread) return;
+    var r = thread.getBoundingClientRect();
+    var vh = innerHeight || document.documentElement.clientHeight;
+    var total = r.height - vh * 0.55;
+    var p = total <= 0 ? 1 : Math.min(1, Math.max(0, (vh * 0.75 - r.top) / total));
+    draw.style.height = (p * 100) + '%';
+  }
+  if (reduced){ if (draw) draw.style.height = '100%'; }
+  else { addEventListener('scroll', updateThread, {passive:true}); addEventListener('resize', updateThread); updateThread(); }
+
+  /* ===== D3 : le bouton ===== */
+  var CATS = [
+    { key:'investigations', acc:'#ff5a3c', cat:'INVESTIGATIONS',
+      title:'Memory Forensics: Kernel Object Tracking',
+      note:'je piste des objets kernel. je comprends ~60 %.' },
+    { key:'labs', acc:'#22d3ee', cat:'LABS',
+      title:'Reflective PE Loaders, From Scratch',
+      note:'mon loader crashe encore sur main(). c\'est normal.' },
+    { key:'intel', acc:'#8b5cf6', cat:'INTEL',
+      title:'TTPs vs Indicators',
+      note:'j\'essaie d\'arrêter de confondre les deux.' },
+    { key:'off-duty', acc:'#58d98b', cat:'OFF-DUTY',
+      title:'One Piece Retrospective',
+      note:'parfois je regarde One Piece. ça compte.' }
+  ];
+  var knob = document.getElementById('knob');
+  var needle = document.getElementById('needle');
+  var direct = document.getElementById('direct');
+  var rcat = document.getElementById('rcat');
+  var rtitle = document.getElementById('rtitle');
+  var rnote = document.getElementById('rnote');
+  var idx = 0;
+
+  function apply(i){
+    var c = CATS[i];
+    needle.style.transform = 'translate(-50%,-100%) rotate(' + (i*90) + 'deg)';
+    rcat.textContent = c.cat;
+    rcat.style.color = c.acc;
+    rtitle.textContent = c.title;
+    rnote.textContent = c.note;
+    direct.style.borderColor = c.acc + '66';
+    knob.style.borderColor = c.acc;
+    needle.style.background = c.acc;
+    document.querySelector('.direct .live-dot').style.background = c.acc;
+  }
+  if (knob){
+    knob.addEventListener('click', function(){ idx = (idx + 1) % CATS.length; apply(idx); });
+    knob.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); idx = (idx + 1) % CATS.length; apply(idx); } });
+    apply(0);
+  }
+})();
+</script>
+</body>

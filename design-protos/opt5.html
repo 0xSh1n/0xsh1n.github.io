@@ -1,0 +1,174 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Opt 5 — Le Ver</title>
+<style>
+:root{color-scheme:dark;--bg:#050607;--ink:#d4e0d8;--faint:#5c6a60;
+  --grn:#4ade80;--lime:#a3e635;--cyan:#22d3ee;--vio:#8b5cf6;--warn:#fbbf24;--coral:#ff5a3c;
+  --fm:'JetBrains Mono',monospace;--fd:'Space Grotesk',sans-serif;--type:'Special Elite',monospace}
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:560px;overflow:hidden;font-family:var(--fm);color:var(--ink);background:var(--bg);
+  padding:40px 44px}
+.kick{font-family:var(--type);font-size:12px;color:var(--grn);letter-spacing:.18em;margin-bottom:10px;text-shadow:0 0 14px rgba(74,222,128,.4)}
+h1{font-family:var(--fd);font-weight:700;font-size:clamp(22px,3vw,32px);color:#fff;letter-spacing:-.02em}
+h1 b{color:var(--lime)}
+.sub{color:var(--faint);font-size:12.5px;margin-top:10px;max-width:420px;line-height:1.7}
+.excite-meter{margin-top:16px;font-size:10px;color:var(--faint);letter-spacing:.1em}
+.excite-meter b{color:var(--warn)}
+.bar{display:inline-block;width:110px;height:5px;background:#1a231d;border-radius:3px;vertical-align:middle;margin:0 8px;overflow:hidden}
+.bar i{display:block;height:100%;width:8%;background:linear-gradient(90deg,var(--grn),var(--warn),var(--coral));transition:width .3s}
+#cv{position:absolute;inset:0;pointer-events:none}
+.postpeek{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);text-align:center;z-index:5;max-width:min(480px,90%)}
+.peek{font-family:var(--fm);font-size:11px;color:var(--grn2);letter-spacing:.06em;transition:opacity .2s}
+.peek small{display:block;color:var(--faint);font-size:9px;letter-spacing:.1em;margin-top:4px}
+.hint{position:fixed;top:20px;right:24px;font-family:var(--fm);font-size:9.5px;color:var(--faint);letter-spacing:.1em;text-align:right;line-height:1.9}
+.hint b{color:var(--warn)}
+.warningwrap{position:fixed;bottom:70px;left:50%;transform:translateX(-50%);font-family:var(--fm);font-size:8px;letter-spacing:.16em;color:var(--faint);opacity:.5}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Special+Elite&family=Space+Grotesk:wght@600;700&display=swap">
+
+<body>
+<span class="kick">◆ DFIR · CTF · FUN</span>
+<h1>Yet another <b>Cybersecurity Blog</b>, worm edition.</h1>
+<p class="sub">Le ver contient le blog. Segments = posts. Bouge ta souris : lent = calme, vite = il s'excite. Trop vite = il te mange (board).</p>
+<div class="excite-meter">excitation: <span class="bar"><i id="exbar"></i></span> <b id="exval">0%</b> <span style="color:var(--faint);font-size:9px">(seuil: 60%)</span></div>
+
+<canvas id="cv"></canvas>
+
+<div class="postpeek"><div class="peek" id="peek">← nuage le ver sur un segment — hover = lecture</div></div>
+<div class="hint">segments = posts<br><b>shake</b> = feed the worm</div>
+<div class="warningwrap">⚠ warning: flashing worm, inspiré par staggeringbeauty.com</div>
+
+<script>
+(function(){
+  'use strict';
+  var cv = document.getElementById('cv');
+  var ctx = cv.getContext('2d');
+  var W,H;
+  function rs(){ W=cv.width=innerWidth; H=cv.height=innerHeight; }
+  rs(); addEventListener('resize', rs);
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var POSTS = [
+    'Memory Forensics: Kernel Objects',
+    'ESC15: ADCS to Domain Admin',
+    'Reflective PE Loaders',
+    'TTPs vs Indicators',
+    'One Piece Retrospective'
+  ];
+
+  /* worm: chain of segments following cursor, spring physics */
+  var N = 18;
+  var segs = [];
+  var mx = innerWidth/2, my = innerHeight/2;
+  var excite = 0;
+  var eaten = false;
+  for (var i=0;i<N;i++) segs.push({x:mx, y:my});
+
+  var speedAcc = 0;
+  var pmx=mx, pmy=my;
+  document.addEventListener('mousemove', function(e){
+    var dx = e.clientX - pmx, dy = e.clientY - pmy;
+    speedAcc = Math.min(1, speedAcc + (Math.hypot(dx,dy) / 90));
+    pmx = mx = e.clientX; pmy = my = e.clientY;
+  },{passive:true});
+
+  var peekEl = document.getElementById('peek');
+  var exbar = document.getElementById('exbar');
+  var exval = document.getElementById('exval');
+
+  var t = 0;
+  function frame(){
+    t += .016;
+    /* decay / recover */
+    excite = Math.max(0, excite - .006);
+    speedAcc = Math.max(0, speedAcc - .05);
+    excite = Math.min(1, excite + speedAcc*.012);
+
+    ctx.clearRect(0,0,W,H);
+    /* worm follows cursor: each segment follows previous */
+    segs[0].x += (mx - segs[0].x)*.22;
+    segs[0].y += (my - segs[0].y)*.22;
+    var jitter = excite*5;
+    for (var i=1;i<N;i++){
+      var tx = segs[i-1].x, ty = segs[i-1].y;
+      var dx = tx - segs[i].x, dy = ty - segs[i].y;
+      var d = Math.hypot(dx,dy) || 1;
+      var target = 16;
+      segs[i].x += (tx - dx/d*target - segs[i].x)*.4;
+      segs[i].y += (ty - dy/d*target - segs[i].y)*.4;
+      segs[i].x += (Math.random()-.5)*jitter;
+      segs[i].y += (Math.random()-.5)*jitter;
+    }
+    /* draw segments; alternate colors; big wiggle when excited */
+    var baseR = 8 + excite*5;
+    for (var i=N-1;i>=0;i--){
+      var w = Math.max(.5, baseR * (1 - i/N*.55) + Math.sin(t*6 + i*.7)*excite*3);
+      /* header segment */
+      var col;
+      if (i === 0){ col = '#a3e635'; }
+      else {
+        /* alternate posts on every 3rd segment */
+        col = (i%3===1) ? 'rgba(74,222,128,.85)' : (i%3===2) ? 'rgba(34,211,238,.75)' : 'rgba(164,240,180,.5)';
+      }
+      if (i>0 && (i-1)%3===0 && i-1 < POSTS.length*3){
+        var idx = Math.floor((i-1)/3);
+        ctx.beginPath(); ctx.arc(segs[i].x, segs[i].y, w+4, 0, 7);
+        ctx.strokeStyle='rgba(163,230,53,'+(0.4+excite*.4)+')'; ctx.lineWidth=1; ctx.stroke();
+      }
+      ctx.beginPath();
+      ctx.arc(segs[i].x, segs[i].y, w, 0, 7);
+      ctx.fillStyle = col;
+      if (i===0){ ctx.shadowColor='rgba(163,230,53,.8)'; ctx.shadowBlur=16+excite*20; }
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      /* post label on segments (1 per 3) */
+      if (i>0 && i%3===1 && i<POSTS.length*3){
+        var idx = Math.floor(i/3);
+        if (idx < POSTS.length){
+          ctx.font = '9px "JetBrains Mono",monospace';
+          ctx.fillStyle = 'rgba(213,228,216,.75)';
+          ctx.fillText(POSTS[idx], segs[i].x + w + 6, segs[i].y + 3);
+        }
+      }
+      /* eyes on head */
+      if (i===0){
+        ctx.beginPath(); ctx.arc(segs[0].x+4, segs[0].y-4, 2, 0, 7); ctx.fillStyle='#050607'; ctx.fill();
+        ctx.beginPath(); ctx.arc(segs[0].x+9, segs[0].y-2, 2, 0, 7); ctx.fill();
+      }
+    }
+    /* peek */
+    postHoverCheck();
+    /* meter */
+    exbar.style.width = Math.round(excite*100) + '%';
+    exval.textContent = Math.round(excite*100) + '%';
+    if (excite > .6 && !eaten){
+      eaten = true;
+      peekEl.innerHTML = 'EMPÊCHER la souris... trop excité. le ver te mange → board.';
+      setTimeout(function(){
+        parent.postMessage({go:'board'},'*');
+        eaten = false;
+        excite = 0;
+      }, 1400);
+    }
+    requestAnimationFrame(frame);
+  }
+  function postHoverCheck(){
+    var found = null;
+    for (var i=3;i<POSTS.length*3+1;i+=3){
+      var s = segs[i];
+      if (Math.hypot(s.x-mx, s.y-my) < 26){ found = POSTS[Math.floor(i/3)]; break; }
+    }
+    if (found){
+      peekEl.innerHTML = found + ' — CLICK to open';
+      peekEl.style.cursor = 'pointer';
+      peekEl.onclick = function(){ parent.postMessage({go:'post'},'*'); };
+    } else {
+      peekEl.innerHTML = '← survole un segment lumineux — click pour lire';
+      peekEl.style.cursor = 'default';
+      peekEl.onclick = null;
+    }
+  }
+  if (!reduced){ requestAnimationFrame(frame); }
+})();
+</script>
+</body>

@@ -1,0 +1,164 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Opt 1 — Cursor Accusé</title>
+<style>
+:root{color-scheme:dark;--bg:#0e0a18;--ink:#ecebf5;--muted:#a49fc0;--faint:#6d6788;
+  --vio:#8b5cf6;--vio2:#a78bfa;--cyan:#22d3ee;--coral:#ff5a3c;--lime:#a3e635;
+  --fm:'JetBrains Mono',monospace;--type:'Special Elite',monospace;--fd:'Space Grotesk',sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{overflow:hidden;background:
+  radial-gradient(700px 400px at 60% 20%,rgba(139,92,246,.1),transparent 60%),
+  var(--bg);color:var(--ink);font-family:var(--fm);cursor:crosshair}
+/* center ghost */
+.center{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);text-align:center;z-index:2;pointer-events:none}
+.kick{font-family:var(--type);font-size:12px;color:var(--vio2);letter-spacing:.2em;margin-bottom:12px;text-shadow:0 0 16px rgba(139,92,246,.5)}
+h1{font-family:var(--fd);font-weight:700;font-size:clamp(24px,3.4vw,40px);color:#fff;letter-spacing:-.02em;text-shadow:0 2px 30px rgba(14,10,24,.9)}
+h1 b{color:var(--vio2)}
+.sub{color:var(--muted);font-size:13px;margin-top:12px;line-height:1.7}
+.hintmove{font-size:10px;color:var(--faint);letter-spacing:.1em;margin-top:24px;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
+/* floating vocab words pulled by cursor */
+.w{position:absolute;font-family:var(--fm);font-size:10.5px;letter-spacing:.1em;color:var(--faint);
+  padding:4px 10px;border:1px solid rgba(109,103,136,.3);border-radius:14px;transition:transform .12s ease-out, opacity .3s;
+  pointer-events:none;user-select:none;white-space:nowrap}
+.w:hover{color:var(--cyan);border-color:var(--cyan);pointer-events:auto;cursor:pointer;z-index:9}
+/* sticky trail */
+.trail{position:absolute;width:46px;height:40px;border-radius:2px;pointer-events:none;z-index:1;
+  font-family:var(--hand);font-size:11px;color:#463504;display:flex;align-items:center;justify-content:center;
+  animation:stickfade 2s ease-out forwards;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
+@keyframes stickfade{0%{opacity:.9;transform:scale(1) rotate(var(--tr,0deg))}70%{opacity:.6}100%{opacity:0;transform:scale(.7) rotate(calc(var(--tr,0deg) * 2))}}
+/* drawn gesture ghost */
+.gesture{position:absolute;width:3px;height:3px;border-radius:50%;background:rgba(139,92,246,.7);pointer-events:none;z-index:1}
+.gest-panel{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);text-align:center;z-index:3}
+.gest-panel .g{font-family:var(--fm);font-size:10.5px;color:var(--muted);letter-spacing:.08em}
+.gest-panel .g b{color:var(--lime)}
+.gest-ok{color:var(--lime);letter-spacing:.14em;font-family:var(--fm);font-size:12px;animation:blink .5s steps(1) 6}
+@keyframes blink{50%{opacity:0}}
+/* lens zoom circle */
+#lens{position:absolute;width:120px;height:120px;border-radius:50%;pointer-events:none;z-index:50;
+  border:1.5px solid rgba(139,92,246,.5);box-shadow:0 0 24px rgba(139,92,246,.25), inset 0 0 24px rgba(139,92,246,.12);
+  backdrop-filter:blur(1px);display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-size:9px;color:var(--vio2);
+  letter-spacing:.08em;transition:none;text-align:center}
+/* cursor followers: orbiting tags */
+.orb{position:absolute;pointer-events:none;z-index:40;font-family:var(--fm);font-size:8.5px;letter-spacing:.14em;color:rgba(164,159,192,.6);
+  transition:none;white-space:nowrap}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Caveat:wght@700&family=Special+Elite&family=Space+Grotesk:wght@600;700&display=swap">
+
+<body>
+<div class="center">
+  <span class="kick">◆ DFIR · CTF · FUN</span>
+  <h1>Yet another <b>Cybersecurity Blog</b>.</h1>
+  <p class="sub">Le blog suit ton curseur. Bouge — les mots viennent à toi. Clique-les pour naviguer.</p>
+  <div class="hintmove">▲ bouge la souris, tout suit</div>
+</div>
+
+<div id="lens">lens zoom</div>
+<div class="gest-panel"><span class="g">dessine un <b>B</b> avec la souris pour ouvrir le board</span></div>
+
+<script>
+(function(){
+  'use strict';
+  /* === 1. lens that magnifies context (shows real text below cursor) === */
+  var lens = document.getElementById('lens');
+  var mx=0,my=0;
+  document.addEventListener('mousemove', function(e){
+    mx=e.clientX; my=e.clientY;
+    lens.style.left=(mx-60)+'px'; lens.style.top=(my-60)+'px';
+    lens.textContent = 'peer: ' + Math.round(mx)+',' + Math.round(my);
+  },{passive:true});
+
+  /* === 2. floating target words orbiting cursor slowly (drift) === */
+  var WORDS=[
+    {t:'investigations',go:'post',x:.18,y:.3},
+    {t:'labs',go:'post',x:.8,y:.2},
+    {t:'intel',go:'post',x:.74,y:.72},
+    {t:'off-duty',go:'post',x:.22,y:.76},
+    {t:'now-studying',go:'post',x:.5,y:.24},
+    {t:'whoami',go:'about',x:.12,y:.55},
+    {t:'rss.xml',go:'rss',x:.9,y:.5}
+  ];
+  var t0=performance.now();
+  function drift(now){
+    var t=(now-t0)/3000;
+    WORDS.forEach(function(w,i){
+      var el=w.el; if(!el) return;
+      var bx=w.x*innerWidth, by=w.y*innerHeight;
+      var dx=bx-tx(w), dy=by-ty(w);
+      // gently pulled toward cursor when within 180px
+      var d=Math.hypot(mx-(bx+Math.sin(t+i)*14), my-(by+Math.cos(t*.8+i)*10));
+      var attract = d<180 ? (180-d)/180*.35 : 0;
+      var px=bx+Math.sin(t*.9+i)*16, py=by+Math.cos(t*.7+i)*12;
+      el.style.left=(px+(mx-px)*attract)+'px';
+      el.style.top=(py+(my-py)*attract)+'px';
+      el.style.opacity = 0.45+attract*1.2;
+    });
+    requestAnimationFrame(drift);
+  }
+  function tx(w){ return w.x*innerWidth; } function ty(w){ return w.y*innerHeight; }
+  WORDS.forEach(function(w,i){
+    var el=document.createElement('button');
+    el.className='w'; el.textContent=w.t;
+    el.style.left=w.x*innerWidth+'px'; el.style.top=w.y*innerHeight+'px';
+    el.addEventListener('click',function(){ parent.postMessage({go:w.go},'*'); });
+    document.body.appendChild(el);
+    w.el=el;
+  });
+  requestAnimationFrame(drift);
+
+  /* === 3. sticky trail (post-its that stick and fade) === */
+  var stickWords=['ping','tl;dr','wip','hmm','evidence','⟳','+1','req-ack',' Seeking'];
+  var lastStick=0;
+  document.addEventListener('mousemove', function(e){
+    var now=Date.now();
+    if (now-lastStick < 160) return;
+    var dx=Math.abs(e.movementX)+Math.abs(e.movementY);
+    if (dx<12) return;
+    lastStick=now;
+    var s=document.createElement('div');
+    s.className='trail';
+    var col=['#ffdb4d','#ff8fb7','#8fe4ff'][Math.floor(Math.random()*3)];
+    var ink=['#463504','#55102e','#0a3a54'][Math.floor(Math.random()*3)];
+    s.style.background=col; s.style.color=ink;
+    s.style.setProperty('--tr',(Math.random()*30-15)+'deg');
+    s.style.left=(e.clientX-23+Math.random()*20)+'px';
+    s.style.top=(e.clientY-20+Math.random()*20)+'px';
+    s.textContent=stickWords[Math.floor(Math.random()*stickWords.length)];
+    document.body.appendChild(s);
+    setTimeout(function(){ s.remove(); }, 2100);
+  },{passive:true});
+
+  /* === 4. gesture detector: draw a B (2 bumps on the right) === */
+  var pts=[]; var down=false;
+  var gestEl=document.querySelector('.gest-panel .g');
+  function isB(){
+    if (pts.length < 60) return false;
+    var minX=Math.min.apply(null,pts.map(p=>p[0])), maxX=Math.max.apply(null,pts.map(p=>p[0]));
+    var minY=Math.min.apply(null,pts.map(p=>p[1])), maxY=Math.max.apply(null,pts.map(p=>p[1]));
+    var w=maxX-minX, h=maxY-minY;
+    if (h<70 || w<30 || w>h*1.1) return false;
+    // two horizontal extremes on right side
+    var midY=(minY+maxY)/2; var bumps=0; var lastRight=false;
+    pts.forEach(function(p){
+      var isRight = p[0] > maxX - w*.25;
+      if (isRight && !lastRight && p[1] < maxY && p[1] > minY) bumps++;
+      lastRight = isRight;
+    });
+    return bumps >= 4;
+  }
+  document.addEventListener('mousemove', function(e){
+    pts.push([e.clientX,e.clientY]);
+    if (pts.length > 300) pts.shift();
+    if (pts.length >= 60 && isB()){
+      var ok=document.createElement('div');
+      ok.className='gest-ok'; ok.textContent='B DETECTED — BOARD OPENING…';
+      ok.style.position='absolute'; ok.style.left=e.clientX+'px'; ok.style.top=(e.clientY-40)+'px';
+      document.body.appendChild(ok);
+      pts=[];
+      setTimeout(function(){ parent.postMessage({go:'board'},'*'); ok.remove(); }, 1400);
+    }
+  },{passive:true});
+})();
+</script>
+</body>
