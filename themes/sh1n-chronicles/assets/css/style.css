@@ -68,8 +68,8 @@ header{position:sticky;top:0;z-index:40;background:rgba(6,8,14,.94);backdrop-fil
   mask-image:radial-gradient(ellipse 55% 66% at 52% 50%, #000 30%, transparent 72%);
   background:repeating-linear-gradient(0deg, rgba(0,0,0,.10) 0 1px, transparent 1px 3px)}
 .hero .kick{position:relative;z-index:2;display:flex;align-items:center;gap:10px;
-  font-family:var(--type);font-size:12px;letter-spacing:.22em;color:var(--amber)}
-.hero .kick::before{content:'';width:20px;height:2px;background:var(--amber)}
+  font-family:var(--type);font-size:12px;letter-spacing:.22em;color:var(--gold)}
+.hero .kick::before{content:'';width:20px;height:2px;background:var(--gold)}
 .hero h1{position:relative;z-index:2;font-family:var(--fd);font-weight:700;font-size:clamp(26px,3.4vw,40px);
   line-height:1.08;color:#e9e5d7;margin-top:12px;letter-spacing:-.015em;max-width:560px;text-wrap:balance;
   text-shadow:0 2px 22px rgba(6,10,20,.8)}
