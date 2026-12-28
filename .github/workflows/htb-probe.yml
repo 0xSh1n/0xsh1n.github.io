@@ -20,7 +20,7 @@ jobs:
               -H "Authorization: Bearer $HTB_TOKEN" \
               -H "Accept: application/json" \
               -H "User-Agent: sh1n-chronicles" \
-              "https://www.hackthebox.com/api/v4/$ep")
+              "https://app.hackthebox.com/api/v4/$ep")
             echo "HTTP $code"
             head -c 300 /tmp/out.json; echo
           done
