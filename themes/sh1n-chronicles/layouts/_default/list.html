@@ -1,36 +1,21 @@
 {{- define "main" }}
-
-<section class="section">
-  <div class="wrap">
-    <div class="section__head">
-      <div>
-        <div class="section__label">ARCHIVE</div>
-        <h2>{{ .Title }}</h2>
+<div class="wrap" style="padding:44px 0 60px">
+  <span style="font-family:var(--type);font-size:11px;letter-spacing:.16em;color:var(--gold2)">◆ {{ .Title | upper }}</span>
+  <h1 style="font-family:var(--fd);font-weight:700;font-size:clamp(26px,3.4vw,36px);color:#e9e5d7;margin-top:8px;text-wrap:balance">{{ .Title }}</h1>
+  <div style="display:flex;flex-direction:column;margin-top:26px;border:1px solid var(--line);border-radius:10px;overflow:hidden">
+    {{- range .Pages }}
+    <a class="prow" href="{{ .Permalink }}">
+      <div></div>
+      <div class="pbody">
+        <div class="meta">
+          {{- if .Params.badge }}<span class="badge b-{{ .Params.badge }}">{{ .Params.badge | upper }}</span>{{ end }}
+          <span class="pd">{{ .Date.Format "JAN 02 2006" }}</span>
+        </div>
+        <div class="pt">{{ .Title }}</div>
+        <p class="pdesc">{{ with .Description }}{{ . }}{{ else }}{{ .Summary | truncate 130 }}{{ end }}</p>
       </div>
-      <div class="section__count">{{ len .Pages }} posts</div>
-    </div>
-
-    <div class="cases">
-      {{- range .Pages }}
-      <a href="{{ .Permalink }}" class="case">
-        <div class="case__meta">
-          <span class="case__id">{{ .Title | truncate 12 }}</span>
-          <span>{{ .Date.Format "JAN 02" }}</span>
-        </div>
-        <div>
-          <h3 class="case__title">{{ .Title }}</h3>
-          <p class="case__excerpt">{{ .Summary | truncate 150 }}</p>
-          <div class="case__tags">
-            {{- range .Params.tags }}
-            <span class="tag">{{ . | upper }}</span>
-            {{- end }}
-          </div>
-        </div>
-        <span class="badge badge--high">POST</span>
-      </a>
-      {{- end }}
-    </div>
+    </a>
+    {{- end }}
   </div>
-</section>
-
+</div>
 {{- end }}

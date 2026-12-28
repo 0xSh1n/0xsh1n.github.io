@@ -1,25 +1,15 @@
 {{- define "main" }}
-
-<article class="post-single">
-  <div class="wrap" style="max-width: 760px; padding: 64px 28px;">
-    <header class="post-header">
-      <h1 class="post-title">{{ .Title }}</h1>
-      <div class="post-meta">
-        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
-        {{- if .Params.tags }}
-        <div class="post-tags">
-          {{- range .Params.tags }}
-          <span class="tag">{{ . | upper }}</span>
-          {{- end }}
-        </div>
-        {{- end }}
-      </div>
-    </header>
-
-    <div class="post-content">
-      {{ .Content }}
-    </div>
+<article class="post">
+  <div class="crumb"><a href="{{ .Section | safeHTML | printf "%s/" | relURL }}">{{ .Section }}</a> / {{ .File.BaseFileName }}</div>
+  <h1>{{ .Title }}</h1>
+  <div class="pmeta">
+    <span>{{ .Date.Format "JAN 02 2006" }}</span><span style="color:var(--faint)">·</span>
+    {{ if .Params.badge }}<span class="badge b-{{ .Params.badge }}">{{ .Params.badge | upper }}</span>{{ end }}
+    {{ if .Params.tags }}<span style="color:var(--faint)">·</span><span>{{ delimit .Params.tags " · " }}</span>{{ end }}
+    <span style="margin-left:auto;color:var(--faint)">{{ .ReadingTime }} min</span>
+  </div>
+  <div class="post-content">
+    {{ .Content }}
   </div>
 </article>
-
 {{- end }}

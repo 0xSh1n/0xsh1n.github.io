@@ -1,111 +1,81 @@
 {{- define "main" }}
-
-<section class="hero">
-  <div class="wrap">
-    <span class="eyebrow">INCIDENT LOG // ACTIVE</span>
-    <h1>Reverse-engineering what <span>everyone else skips</span>.</h1>
-    <p class="hero__sub">Malware internals, live incident analysis, and CTF writeups that show the dead ends and the wrong turns — not just the flag.</p>
-    <p class="hero__fr">Security research, DFIR, and forensic deep-dives from the field.</p>
-    <div class="hero__ctas">
-      <a href="#cases" class="btn btn--primary">Browse the activity log</a>
-      <a href="/about" class="btn btn--ghost">Who's behind this</a>
-    </div>
-
-    <div class="terminal">
-      <div class="terminal__bar">
-        <span></span><span></span><span></span>
-        <span class="terminal__title">sh1n@chronicles:~</span>
-      </div>
-      <div class="terminal__body" id="termBody"></div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="cases">
-  <div class="wrap">
-    <div class="section__head">
-      <div>
-        <div class="section__label">ACTIVITY LOG</div>
-        <h2>Latest entries</h2>
-      </div>
-      <div class="section__count">Recent posts</div>
-    </div>
-
-    <div class="cases">
-      {{- range first 4 (where site.RegularPages "Kind" "page") }}
-      <a href="{{ .Permalink }}" class="case">
-        <div class="case__meta">
-          <span class="case__id">{{ .Title | truncate 12 }}</span>
-          <span>{{ .Date.Format "JAN 02" }}</span>
+<div class="wrap" style="padding-top:28px">
+  <div style="display:grid;grid-template-columns:280px minmax(0,1fr);gap:16px;align-items:start" class="homelayout">
+    <!-- left rail -->
+    <aside style="display:flex;flex-direction:column;gap:16px">
+      <section class="card profile">
+        <div class="avatar">
+          <span class="mono">Sh1n<span class="dot">.</span></span>
+          <span class="glitch" aria-hidden="true"><span class="g1">Sh1n.</span><span class="g2">Sh1n.</span></span>
         </div>
-        <div>
-          <h3 class="case__title">{{ .Title }}</h3>
-          <p class="case__excerpt">{{ .Summary | truncate 150 }}</p>
-          <div class="case__tags">
-            {{- range .Params.tags }}
-            <span class="tag">{{ . | upper }}</span>
+        <div class="name">{{ .Site.Params.author }}</div>
+        <div class="role">{{ .Site.Params.profiletagline }}</div>
+        <p class="desc">{{ .Site.Params.profiledesc }}</p>
+        <a class="more-link" href="{{ "/about/" | relURL }}">more about me</a>
+      </section>
+
+      {{ with .Site.Params.spotifytrack }}
+      <section class="card">
+        <div class="chead"><span>DERNIERS SONS</span><span class="more">via Spotify</span></div>
+        <div style="padding:10px 13px 13px">
+          <iframe style="border-radius:8px" src="https://open.spotify.com/embed/{{ . }}" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        </div>
+      </section>
+      {{ end }}
+
+      {{ if .Site.Params.htb }}
+      <section class="card">
+        <div class="chead"><span>HTB PROGRESSION</span></div>
+        {{ range .Site.Params.htb }}
+        <div class="hsec">{{ .label }}</div>
+        {{ range .rows }}
+        <div class="hrow{{ if .hot }} hot{{ end }}"><span class="hl">{{ .label }}</span><span class="hc">{{ .done }}/{{ .total }}</span><span class="hbar"><i style="width:{{ div (mul .done 100) .total }}%"></i></span></div>
+        {{ end }}
+        {{ end }}
+      </section>
+      {{ end }}
+    </aside>
+
+    <!-- main col -->
+    <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+      <div class="hero">
+        <div class="bgimg" aria-hidden="true"><img src="{{ .Site.Params.heroimage | relURL }}" alt=""></div>
+        <div class="welcome">// {{ .Site.Params.herosub | upper }}</div>
+        <span class="kick">DFIR · CTF · FUN</span>
+        <h1 style="margin-top:8px">{{ .Site.Params.herotitle | safeHTML }}</h1>
+        <p class="sub">{{ .Site.Params.herodescription }}</p>
+        <div class="statusline"><span class="sdot"></span>currently: <b>{{ .Site.Params.currentstatus }}</b> <span style="color:var(--gold)">▌</span></div>
+      </div>
+
+      <section class="card">
+        <div class="chead"><span>DERNIERS POSTS</span><a class="more" href="{{ "investigations/" | relURL }}">tout → board</a></div>
+        {{- range first 3 (where site.RegularPages "Kind" "page").ByDate.Reverse }}
+        <a class="prow" href="{{ .Permalink }}">
+          <div class="pcover" style="--sec:{{ with .Params.badge }}var(--b-{{ . }}){{ else }}var(--gold){{ end }}">
+            {{- with .Params.cover }}
+            <img src="{{ . | relURL }}" alt="">
+            {{- else }}
+            <div class="termfb"><span class="t1">$ tail -f {{ .File.BaseFileName }}.log</span><br><span class="t2">;; writeup en cours de relecture</span><br>date: {{ .Date.Format "2006.01.02" }}<br>category: {{ .Section }}<br>read…
+            <span class="cur"></span></div>
             {{- end }}
           </div>
-        </div>
-        {{- if .Params.badge }}
-        <span class="badge badge--{{ .Params.badge }}">{{ .Params.badge | upper }}</span>
-        {{- else }}
-        <span class="badge badge--high">POST</span>
+          <div class="pbody">
+            <div class="meta">
+              {{- if .Params.badge }}<span class="badge b-{{ .Params.badge }}">{{ .Params.badge | upper }}</span>{{ end }}
+              <span class="cat c-inv" style="color:var(--c-lab)">{{ .Section | upper }}</span>
+              <span class="pd">{{ .Date.Format "JAN 02" }}</span>
+            </div>
+            <div class="pt">{{ .Title }}</div>
+            <p class="pdesc">{{ with .Description }}{{ . }}{{ else }}{{ .Summary | truncate 140 }}{{ end }}</p>
+          </div>
+        </a>
         {{- end }}
-      </a>
-      {{- end }}
+      </section>
     </div>
   </div>
-</section>
-
-<script>
-  const lines = [
-    { p: '$ whoami', r: 'sh1n // DFIR analyst, red+blue, CTF player' },
-    { p: '$ cat clearance.txt', r: 'OSCP · PJPT · HTB-CDSA · HTB-CWES' },
-    { p: '$ ./chronicles --status', r: 'listening for the next incident...' }
-  ];
-
-  const el = document.getElementById('termBody');
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  function renderStatic(){
-    el.innerHTML = lines.map(l =>
-      `<span class="prompt">${l.p}</span>\n<span class="result">${l.r}</span>\n`
-    ).join('\n');
-  }
-
-  async function typeLine(text, cls){
-    return new Promise(resolve => {
-      let i = 0;
-      const span = document.createElement('span');
-      span.className = cls;
-      el.appendChild(span);
-      const interval = setInterval(() => {
-        span.textContent += text[i];
-        i++;
-        if(i >= text.length){
-          clearInterval(interval);
-          el.appendChild(document.createTextNode('\n'));
-          resolve();
-        }
-      }, 22);
-    });
-  }
-
-  async function boot(){
-    el.innerHTML = '';
-    for(const line of lines){
-      await typeLine(line.p, 'prompt');
-      await new Promise(r => setTimeout(r, 150));
-      await typeLine(line.r, 'result');
-      await new Promise(r => setTimeout(r, 250));
-    }
-    const cursor = document.createElement('span');
-    cursor.className = 'cursor';
-    el.appendChild(cursor);
-  }
-
-  if(reduced){ renderStatic(); } else { boot(); }
-</script>
-
+</div>
+<style>
+/* home-specific responsive */
+@media(max-width:900px){.homelayout{grid-template-columns:1fr!important}}
+</style>
 {{- end }}

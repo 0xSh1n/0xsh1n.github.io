@@ -1,20 +1,25 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
-    <meta name="description" content="{{ .Description | default .Site.Params.description }}">
-    <link rel="canonical" href="{{ .Permalink }}">
-    <link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ .Description | default .Site.Params.description }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  {{ with .Site.Params.ogimage }}<meta property="og:image" content="{{ . | absURL }}">{{ end }}
+  <meta name="theme-color" content="#05070c">
+  {{ $css := resources.Get "css/style.css" | minify }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&family=Caveat:wght@500;700&family=Special+Elite&family=Space+Grotesk:wght@600;700&display=swap">
+  {{ with .Site.Params.favicon }}<link rel="icon" href="{{ . | relURL }}">{{ end }}
 </head>
 <body>
-    {{- partial "header.html" . }}
-
-    <main class="main">
-        {{- block "main" . }}{{- end }}
-    </main>
-
-    {{- partial "footer.html" . }}
+  {{- partial "header.html" . }}
+  <main>
+  {{- block "main" . }}{{- end }}
+  </main>
+  {{- partial "footer.html" . }}
 </body>
 </html>

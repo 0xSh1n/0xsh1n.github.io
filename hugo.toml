@@ -1,8 +1,8 @@
 baseURL = "https://0xsh1n.github.io/"
-languageCode = "en-us"
-title = "Sh1n Chronicles"
+locale = "en-us"
 theme = "sh1n-chronicles"
-paginate = 5
+title = "Sh1n Chronicles"
+paginate = 10
 
 enableInlineShortcodes = true
 enableRobotsTXT = true
@@ -10,84 +10,117 @@ enableRobotsTXT = true
 [markup.goldmark.renderer]
 unsafe = true
 
+[markup.highlight]
+style = "monokai"
+lineNos = false
+
 [outputs]
 home = ["HTML", "RSS"]
 
 [params]
 env = "production"
-title = "Sh1n Chronicles"
 description = "Research, Writeups & Incident Chronicles"
 keywords = ["cybersecurity", "forensics", "research", "writeups", "threat intelligence"]
-author = "0xSh1n"
-images = ["og-image.png"]
+author = "Sh1n Chronicles"
+profiletagline = "DFIR Analyst · Security Researcher · 23"
+profiledesc = "DFIR analyst in training. I break things in labs so I can put them back together in real cases. Welcome to the mess — writeups, pcap, real cases & windows internals."
+herotitle = 'Yet Another <span class="grad">Cybersecurity Blog</span>.'
+herosub = "Welcome to my corner of the internet"
+herodescription = "Writeups, DFIR notes and broken experiments — Windows internals, malware analysis, memory forensics."
+currentstatus = "reverse engineering malware samples & chewing through the event log"
+heroimage = "assets/scene.jpg"
+footersig = "probably mid-pcap right now."
+favicon = "favicon.ico"
 
-# Search
-search_hidden = false
+[params.social]
+github = "https://github.com/0xSh1n"
 
-# Archives
-ShowArchives = true
+# Spotify: track or playlist embed id (https://open.spotify.com/embed/<type>/<id>)
+spotifytrack = "track/4cOdK2wGLETKBW3PvgPWqT"
 
-# UI Tweaks
-ShowToc = true
-TocOpen = true
-ShowWordCount = true
-ShowReadingTime = true
-ShowShareButtons = false
-
-# Homepage
-ShowPostsPerSection = true
-
-[params.profileMode]
-enabled = true
-title = "Sh1n Chronicles"
-subtitle = "Deep Research | Incident Analysis | CTF Writeups"
-imageUrl = "profile.png"
-imageTitle = ""
-imageWidth = 150
-imageHeight = 150
-buttons = [
-    {name = "Research", url = "research"},
-    {name = "Writeups", url = "writeups"},
-    {name = "Analysis", url = "analysis"},
-    {name = "Archive", url = "archives"}
-]
-
-[params.homeInfoParams]
-Title = "Welcome"
-Content = "Forensics deep dives, threat intelligence breakdowns, and CTF chronicles. A mix of serious research and controlled chaos."
-
-[[params.socialIcons]]
-name = "github"
-url = "https://github.com/yourusername"
-
-[[params.socialIcons]]
-name = "twitter"
-url = "https://twitter.com/yourusername"
-
-[params.cover]
-hidden = false
-hiddenInList = false
-hiddenInSingle = false
-relative = false
+# HTB progression — update by hand
+[[params.htb]]
+label = "BOXES"
+[[params.htb.rows]]
+label = "easy"
+  done = 12
+total = 24
+hot = true
+[[params.htb.rows]]
+label = "medium"
+ done = 5
+total = 30
+hot = true
+[[params.htb.rows]]
+label = "hard"
+  done = 1
+total = 18
+hot = true
+[[params.htb]]
+label = "SHERLOCKS"
+[[params.htb.rows]]
+label = "very easy"
+ done = 4
+ total = 10
+[[params.htb.rows]]
+label = "easy"
+  done = 6
+ total = 14
+[[params.htb.rows]]
+label = "medium"
+ done = 2
+ total = 12
+[[params.htb]]
+label = "CHALLS"
+[[params.htb.rows]]
+label = "reversing"
+ done = 3
+total = 25
+hot = true
+[[params.htb.rows]]
+label = "forensics"
+ done = 7
+total = 30
+hot = true
+[[params.htb.rows]]
+label = "dfir"
+  done = 5
+total = 12
+hot = true
+[[params.htb.rows]]
+label = "crypto"
+ done = 1
+total = 25
+hot = true
+[[params.htb.rows]]
+label = "pwn"
+  done = 0
+total = 20
+hot = true
 
 [menu]
 [[menu.main]]
-identifier = "research"
-name = "Research"
-url = "/research"
+identifier = "investigations"
+name = "investigations"
+url = "/investigations/"
 weight = 1
 [[menu.main]]
-identifier = "writeups"
-name = "Writeups"
-url = "/writeups"
+identifier = "labs"
+name = "labs"
+url = "/labs/"
 weight = 2
 [[menu.main]]
-identifier = "analysis"
-name = "Analysis"
-url = "/analysis"
+identifier = "intel"
+name = "intel"
+url = "/intel/"
 weight = 3
 [[menu.main]]
-identifier = "about"
-name = "About"
-url = "/about"
+identifier = "off-duty"
+name = "off-duty"
+url = "/off-duty/"
 weight = 4
+[[menu.main]]
+identifier = "about"
+name = "about"
+url = "/about/"
+weight = 5

@@ -1,0 +1,235 @@
+{{- define "main" }}
+<div class="wrap" style="padding-top:16px">
+  <section style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap">
+    <div>
+      <span style="font-family:var(--type);font-size:12px;color:var(--gold2);letter-spacing:.16em;margin-bottom:10px">◆ INVESTIGATIONS — THE CASE BOARD</span>
+      <h1 style="font-family:var(--fd);font-weight:700;font-size:clamp(28px,3.8vw,40px);color:var(--ink);text-wrap:balance">Le board d'enquête.</h1>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;padding-bottom:6px">
+      <span style="display:inline-flex;align-items:center;gap:8px;font-family:var(--fm);font-size:10.5px;letter-spacing:.1em;color:var(--muted)">
+        <span class="pin"></span>INVESTIGATIONS <span style="opacity:.6;font-variant-numeric:tabular-nums">{{ len .Pages }}/10</span>
+      </span>
+    </div>
+  </section>
+
+  <div class="boardrow" style="margin-top:26px">
+    <section class="board" id="board" aria-label="Mur d'enquête des investigations">
+      <canvas id="stringCv" aria-hidden="true"></canvas>
+      <div style="position:relative;z-index:3;display:flex;gap:10px;font-family:var(--type);font-size:9px;letter-spacing:.22em;color:rgba(220,215,240,.5);margin-bottom:14px">
+        <span>CASE BOARD — {{ len (first 10 .Pages) }} FILES</span>
+        <span style="margin-left:auto;color:rgba(232,90,70,.8)">DO NOT REMOVE EVIDENCE</span>
+      </div>
+      <div id="items"></div>
+    </section>
+
+    <aside class="sidearchive" aria-label="Archive des investigations">
+      <div class="slabel">OLDER CASE FILES</div>
+      <div class="stitle">Archive investigations</div>
+      {{- range after 10 .Pages }}
+      <a class="sidebarow" href="{{ .Permalink }}">
+        <span class="d">{{ .Date.Format "JAN 02" }} · {{ .Section | upper }}</span>
+        <span class="t">{{ .Title }}</span>
+      </a>
+      {{- end }}
+      {{ if not (after 10 .Pages) }}<span style="font-family:var(--fm);font-size:10px;color:var(--faint);padding:10px 0">— rien de plus ancien pour l'instant —</span>{{ end }}
+      <a class="sidelink" href="{{ "archives/" | relURL }}">voir tout le dossier →</a>
+    </aside>
+  </div>
+</div>
+
+{{/* board data → JS */}}
+<script id="boardData" type="application/json">
+[
+{{- $posts := first 10 .Pages -}}
+{{- range $i, $p := $posts -}}
+{{ if $i }},{{ end }}
+{{- $desc := $p.Description -}}
+{{- if not $desc -}}{{- $desc = $p.Summary | truncate 110 -}}{{- end -}}
+{{- $badge := "" -}}
+{{- with $p.Params.badge -}}{{- $badge = printf "%s" (upper .) -}}{{- end -}}
+{"title":{{ $p.Title | jsonify }},"desc":{{ $desc | jsonify }},"date":{{ $p.Date.Format "JAN 02" | jsonify }},"badge":{{ $badge | jsonify }},"section":{{ $p.Section | jsonify }},"slug":{{ $p.RelPermalink | jsonify }},"cover":{{ with $p.Params.cover }}{{ . | jsonify }}{{ else }}""{{ end }},"eyebrow":{{ with $p.Params.pinnote }}{{ . | jsonify }}{{ else }}""{{ end }}}
+{{- end }}
+]
+</script>
+
+<script>
+(function(){
+  'use strict';
+  var raw = document.getElementById('boardData');
+  if (!raw) return;
+  var POSTS = [];
+  try { POSTS = JSON.parse(raw.textContent); } catch(e) { return; }
+
+  var host = document.getElementById('items');
+  var TILTS = [-2.2,1.4,1.6,1.8,-1.6,-2.4,2.2,-1.1,2.6,1.2];
+  var POSITIONS = [[2,6],[38,2],[70,8],[3,52],[70,46],[40,26],[6,20],[67,70],[38,70],[3,80]];
+  var NOTECLS = ['y','c','p','y','c','p','y','c','p','y'];
+  var SC = {investigations:'#d9546e'};
+
+  /* fiches + polaroid draws from covers; sticky notes pulled from posts' pinnote fields */
+  var notes = POSTS.filter(function(p){ return p.eyebrow; });
+  var NCOUNT = Math.max(2, Math.min(3, notes.length));
+  var NOTEPOS = [[36,2,175],[22,26,180],[63,2,175]];
+
+  POSTS.forEach(function(p, idx){
+    var box = document.createElement('div');
+    box.className = 'item';
+    box.style.left = POSITIONS[idx % POSITIONS.length][0] + '%';
+    box.style.top = POSITIONS[idx % POSITIONS.length][1] + '%';
+    box.style.width = '272px';
+    var tilt = TILTS[idx % TILTS.length];
+    box.innerHTML =
+      '<span class="pin"></span>' +
+      '<a class="bcard" href="' + p.slug + '" style="rotate:' + tilt + 'deg">' +
+        '<span class="cid">' + (p.badge || '').toUpperCase() + ' · ' + p.date + '</span>' +
+        '<h3>' + p.title + '</h3>' +
+        '<p>' + (p.desc || '') + '</p>' +
+        '<div class="foot"><span>' + p.date + '</span><span style="letter-spacing:.1em">' + (p.badge || '').toUpperCase() + '</span></div>' +
+      '</a>';
+    wireHover(box, tilt);
+    wireDrag(box);
+    host.appendChild(box);
+  });
+
+  /* 1 polaroid if any post has a cover */
+  var withCover = POSTS.filter(function(p){ return p.cover; });
+  if (withCover.length){
+    var p = withCover[Math.floor(Math.random()*withCover.length)];
+    var pb = document.createElement('div');
+    pb.className = 'item';
+    pb.style.left = '40%'; pb.style.top = '54%'; pb.style.width = '195px';
+    pb.innerHTML =
+      '<span class="pin"></span>' +
+      '<a class="bcard" href="' + p.slug + '" style="background:#f8f5ea;rotate:3.2deg;padding:8px 8px 10px">' +
+        '<div class="bpol" style="rotate:0;box-shadow:none;background:none;padding:0">' +
+          '<div class="fr">COVER</div>' +
+          '<div class="cap">' + (p.title || '').slice(0, 40) + '</div>' +
+        '</div>' +
+      '</a>';
+    wireHover(pb, 3.2);
+    wireDrag(pb);
+    host.appendChild(pb);
+  }
+
+  /* sticky notes: posts' pinnote fields, up to 3 */
+  notes.slice(0, NCOUNT).forEach(function(n, i){
+    var nb = document.createElement('div');
+    nb.className = 'item';
+    nb.style.width = NOTEPOS[i][2] + 'px';
+    nb.style.left = NOTEPOS[i][0] + '%';
+    nb.style.top = NOTEPOS[i][1] + '%';
+    nb.innerHTML =
+      '<div class="bnote ' + NOTECLS[i] + '" style="rotate:' + TILTS[(i+3) % TILTS.length] + 'deg">' +
+        '<div class="ntitle">PENSÉE</div>' + n.eyebrow +
+      '</div>';
+    wireHover(nb, TILTS[(i+3) % TILTS.length]);
+    host.appendChild(nb);
+  });
+
+  function wireHover(box, tilt){
+    var face = box.querySelector('.bcard,.bnote');
+    if (!face) return;
+    box.addEventListener('mouseenter', function(){ face.style.rotate = '0deg'; box.style.zIndex = 20; });
+    box.addEventListener('mouseleave', function(){ face.style.rotate = tilt + 'deg'; box.style.zIndex = ''; });
+  }
+  function wireDrag(item){
+    var startX=0, startY=0, ox=0, oy=0, curX=0, curY=0;
+    function down(e){
+      e.preventDefault();
+      var pt = e.touches ? e.touches[0] : e;
+      startX = pt.clientX; startY = pt.clientY;
+      ox = curX; oy = curY;
+      item.classList.add('dragging');
+      window.addEventListener('mousemove', move);
+      window.addEventListener('mouseup', up);
+      window.addEventListener('touchmove', move, {passive:false});
+      window.addEventListener('touchend', up);
+    }
+    function move(e){
+      var pt = e.touches ? e.touches[0] : e;
+      var wantX = pt.clientX - startX + ox;
+      var wantY = pt.clientY - startY + oy;
+      item.style.translate = wantX + 'px ' + wantY + 'px';
+      var ir = item.getBoundingClientRect(), br = document.getElementById('board').getBoundingClientRect();
+      var pad = 8, w = ir.width, h = ir.height;
+      var minTx = (br.left + pad) - ir.left, maxTx = (br.right - pad - w) - ir.left;
+      var minTy = (br.top + pad) - ir.top, maxTy = (br.bottom - pad - h) - ir.top;
+      curX = (minTx <= maxTx) ? Math.max(minTx, Math.min(maxTx, wantX)) : 0;
+      curY = (minTy <= maxTy) ? Math.max(minTy, Math.min(maxTy, wantY)) : 0;
+      item.style.translate = curX + 'px ' + curY + 'px';
+      if (e.preventDefault) e.preventDefault();
+    }
+    function up(){
+      item.classList.remove('dragging');
+      window.removeEventListener('mousemove', move);
+      window.removeEventListener('mouseup', up);
+      window.removeEventListener('touchmove', move);
+      window.removeEventListener('touchend', up);
+    }
+    item.addEventListener('mousedown', down);
+    item.addEventListener('touchstart', down, {passive:false});
+  }
+  /* drop-in */
+  var items = Array.prototype.slice.call(document.querySelectorAll('#items .item'));
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  items.forEach(function(el, i){
+    if (reduced) el.classList.add('landed');
+    else setTimeout(function(){ el.classList.add('landed'); }, 220 + i*120);
+  });
+
+  /* living red string between related posts (data: threads) */
+  var cv = document.getElementById('stringCv');
+  var board = document.getElementById('board');
+  var ctx = cv.getContext('2d');
+  var t = 0, lift = 22, liftTarget = 22;
+  var THREADS = JSON.parse(document.querySelector('[data-threads]') ? document.querySelector('[data-threads]').dataset.threads : 'null') || [];
+
+  function pinOf(box){
+    var r = board.getBoundingClientRect(), b = box.getBoundingClientRect();
+    var pin = box.querySelector('.pin');
+    if (pin){
+      var pr = pin.getBoundingClientRect();
+      return { x: pr.left - r.left + pr.width/2, y: pr.top - r.top + pr.height/2 };
+    }
+    return { x: b.left - r.left + b.width/2, y: b.top - r.top + 8 };
+  }
+  function draw(){
+    var dpr = Math.min(devicePixelRatio||1, 2);
+    var W = board.clientWidth, H = board.clientHeight;
+    if (!W || !H) return;
+    if (cv.width !== W*dpr){ cv.width = W*dpr; cv.height = H*dpr; }
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,W,H);
+    var pinned = Array.prototype.slice.call(document.querySelectorAll('#items .item')).filter(function(b){ return b.querySelector('.pin'); });
+    if (pinned.length < 2 || !THREADS.length) return;
+    var pts = pinned.map(pinOf);
+    ctx.lineWidth = 1.5; ctx.lineCap = 'round';
+    ctx.strokeStyle = 'rgba(194,46,34,.78)';
+    ctx.shadowColor = 'rgba(194,46,34,.35)'; ctx.shadowBlur = 5;
+    THREADS.forEach(function(pair, pi){
+      var a = pts[pair[0]], b = pts[pair[1]];
+      if (!a || !b) return;
+      var sag = lift + Math.sin(t*1.3 + pi)*3;
+      var mx = (a.x+b.x)/2, my = Math.max(a.y,b.y) + sag;
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.quadraticCurveTo(mx, my, b.x, b.y); ctx.stroke();
+      [a,b].forEach(function(p2){
+        ctx.beginPath(); ctx.arc(p2.x, p2.y, 2.6, 0, 7);
+        ctx.fillStyle = '#a81f15'; ctx.fill();
+      });
+    });
+    ctx.shadowBlur = 0;
+  }
+  var reduced2 = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function tick(now){
+    t = now/1000;
+    liftTarget = 22 + Math.sin(Date.now()/1400)*6;
+    lift += (liftTarget - lift) * 0.04;
+    draw();
+    requestAnimationFrame(tick);
+  }
+  if (!reduced2){ requestAnimationFrame(tick); } else { draw(); }
+  addEventListener('resize', draw);
+  setTimeout(draw, 400);
+})();
+</script>
+{{- end }}
