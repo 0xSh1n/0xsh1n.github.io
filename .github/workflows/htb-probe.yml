@@ -21,5 +21,6 @@ jobs:
               -H "User-Agent: sh1n-chronicles" \
               "https://labs.hackthebox.com/api/v4/$ep")
             echo "HTTP $code"
-            head -c 300 /tmp/out.json; echo
+            if [ "$(head -c 15 /tmp/out.json)" = "<!doctype html>" ]; then echo "(SPA HTML — not API)"; else cat /tmp/out.json | python3 -m json.tool 2>/dev/null | head -40 || head -c 400 /tmp/out.json; fi
+            echo
           done
