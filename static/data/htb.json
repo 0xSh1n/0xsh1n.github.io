@@ -4,7 +4,7 @@
    "label": "MACHINES",
    "rows": [
     {
-     "label": "global",
+     "label": "machines",
      "done": 48,
      "total": 567,
      "hot": true
@@ -15,7 +15,7 @@
    "label": "CHALLENGES",
    "rows": [
     {
-     "label": "global",
+     "label": "challenges",
      "done": 103,
      "total": 869,
      "hot": true
@@ -26,7 +26,7 @@
    "label": "SHERLOCKS",
    "rows": [
     {
-     "label": "global",
+     "label": "sherlocks",
      "done": 34,
      "total": 344,
      "hot": true
