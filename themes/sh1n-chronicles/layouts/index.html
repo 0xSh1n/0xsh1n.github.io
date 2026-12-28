@@ -40,9 +40,8 @@
     <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
       <div class="hero">
         <div class="bgimg" aria-hidden="true"><img src="{{ .Site.Params.heroimage | relURL }}" alt=""></div>
-        <div class="welcome">// {{ .Site.Params.herosub | upper }}</div>
-        <span class="kick">DFIR · CTF · FUN</span>
-        <h1 style="margin-top:8px">{{ .Site.Params.herotitle | safeHTML }}</h1>
+        <div class="kick">Welcome to my corner of the internet</div>
+        <h1>{{ .Site.Params.herotitle | safeHTML }}</h1>
         <p class="sub">{{ .Site.Params.herodescription }}</p>
         <div class="statusline"><span class="sdot"></span>currently: <b>{{ .Site.Params.currentstatus }}</b> <span style="color:var(--gold)">▌</span></div>
       </div>
