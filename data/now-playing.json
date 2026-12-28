@@ -1,12 +1,12 @@
 {
- "kind": "last",
- "is_playing": false,
- "title": "Cam\u00e9l\u00e9on",
+ "kind": "now",
+ "is_playing": true,
+ "title": "M\u00e9lo D\u00e9cal\u00e9",
  "artist": "Tiakola",
- "album": "WpointM",
- "url": "https://open.spotify.com/track/2zi3rXvURh2kGUBKC3TBN0",
+ "album": "M\u00e9lo D\u00e9cal\u00e9",
+ "url": "https://open.spotify.com/track/4Olg35ikUrPTvhqwFWveRL",
  "preview_url": null,
- "cover": "https://i.scdn.co/image/ab67616d0000b273df0dc3baa35a92fc787e6e33",
- "track_id": "2zi3rXvURh2kGUBKC3TBN0",
- "spotify_type": "album"
+ "cover": "https://i.scdn.co/image/ab67616d0000b273673fbaf5267f522690e3760a",
+ "track_id": "4Olg35ikUrPTvhqwFWveRL",
+ "spotify_type": "single"
 }
