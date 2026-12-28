@@ -13,17 +13,10 @@
         <p class="desc">{{ .Site.Params.profiledesc }}</p>
         <a class="more-link" href="{{ "/about/" | relURL }}">more about me</a>
       </section>
-
-      <section class="card">
-        <div class="chead"><span>TRACK</span><span class="more">via Spotify</span></div>
-        {{- partial "now-playing.html" . }}
-      </section>
-
       <section class="card">
         <div class="chead"><span>HTB PROGRESSION</span></div>
         {{- if and hugo.Data.htb (gt (len hugo.Data.htb.sections) 0) -}}
         {{- range hugo.Data.htb.sections }}
-        <div class="hsec">{{ .label }}</div>
         {{- range .rows }}
         {{- $pct := math.Round (float (div (mul .done 100.0) .total)) -}}
         <div class="hrow{{ if .hot }} hot{{ end }}"><span class="hl">{{ .label }}</span><span class="hc">{{ .done }}/{{ .total }}</span><span class="hbar"><i style="width:{{ $pct }}%"></i></span></div>
@@ -31,7 +24,6 @@
         {{- end }}
         {{- else -}}
         {{- range .Site.Params.htb }}
-        <div class="hsec">{{ .label }}</div>
         {{- range .rows }}
         {{- $pct := math.Round (float (div (mul .done 100.0) .total)) -}}
         <div class="hrow{{ if .hot }} hot{{ end }}"><span class="hl">{{ .label }}</span><span class="hc">{{ .done }}/{{ .total }}</span><span class="hbar"><i style="width:{{ $pct }}%"></i></span></div>
@@ -39,7 +31,14 @@
         {{- end }}
         {{- end }}
       </section>
-    </aside>
+ 
+      <section class="card">
+        <div class="chead"><span>TRACK</span><span class="more">via Spotify</span></div>
+        {{- partial "now-playing.html" . }}
+      </section>
+
+
+   </aside>
 
     <!-- main col -->
     <div style="display:flex;flex-direction:column;gap:16px;min-width:0">

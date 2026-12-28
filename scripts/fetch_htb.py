@@ -63,17 +63,17 @@ def _fetch_one(scope, done_key, total_key, diff_field, diff_done, diff_total):
 done, total, det = _fetch_one("machines", "solved", "total", "machine_difficulties", "owned_machines", "total_machines")
 details["BOXES"] = det
 if total:
-    sections.append({"label": "MACHINES", "rows": [{"label": "global", "done": done, "total": total, "hot": done > 0}]})
+    sections.append({"label": "MACHINES", "rows": [{"label": "machines", "done": done, "total": total, "hot": done > 0}]})
 
 done, total, det = _fetch_one("challenges", "solved", "total", "challenge_categories", "owned_flags", "total_flags")
 details["CHALLS"] = det
 if total:
-    sections.append({"label": "CHALLENGES", "rows": [{"label": "global", "done": done, "total": total, "hot": done > 0}]})
+    sections.append({"label": "CHALLENGES", "rows": [{"label": "challenges", "done": done, "total": total, "hot": done > 0}]})
 
 done, total, det = _fetch_one("sherlocks", "solved", "total", "challenge_difficulties", "owned_challenges", "total_challenges")
 details["SHERLOCKS"] = det
 if total:
-    sections.append({"label": "SHERLOCKS", "rows": [{"label": "global", "done": done, "total": total, "hot": done > 0}]})
+    sections.append({"label": "SHERLOCKS", "rows": [{"label": "sherlocks", "done": done, "total": total, "hot": done > 0}]})
 
 out = {"sections": sections, "details": details}
 os.makedirs("data", exist_ok=True)
