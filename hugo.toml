@@ -25,18 +25,18 @@ author = "Sh1n Chronicles"
 profiletagline = "DFIR Analyst · Security Researcher · 23"
 profiledesc = "DFIR analyst in training. I break things in labs so I can put them back together in real cases. Welcome to the mess — writeups, pcap, real cases & windows internals."
 herotitle = 'Yet Another <span class="grad">Cybersecurity Blog</span>.'
-herosub = "Welcome to my corner of the internet"
+herosub = "Welcome to my corner of the internet" # (unused now — kicker text lives in the layout)
 herodescription = "Writeups, DFIR notes and broken experiments — Windows internals, malware analysis, memory forensics."
 currentstatus = "reverse engineering malware samples & chewing through the event log"
 heroimage = "scene.jpg"
 footersig = "probably mid-pcap right now."
 favicon = "favicon.ico"
 
-[params.social]
-github = "https://github.com/0xSh1n"
-
 # Spotify: track or playlist embed id (https://open.spotify.com/embed/<type>/<id>)
 spotifytrack = "track/4cOdK2wGLETKBW3PvgPWqT"
+
+[params.social]
+github = "https://github.com/0xSh1n"
 
 # HTB progression — update by hand
 [[params.htb]]
