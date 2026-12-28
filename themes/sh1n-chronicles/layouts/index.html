@@ -50,6 +50,9 @@
         <div class="statusline"><span class="sdot"></span>currently: <b>{{ .Site.Params.currentstatus }}</b> <span style="color:var(--gold)">▌</span></div>
       </div>
 
+      <!-- handover corner ambience -->
+      <div class="handover" aria-hidden="true"><img src="/handover.jpg" alt=""></div>
+
       <section class="card">
         <div class="chead"><span>DERNIERS POSTS</span><a class="more" href="{{ "investigations/" | relURL }}">tout → board</a></div>
         {{- range first 3 (where site.RegularPages "Kind" "page").ByDate.Reverse }}
@@ -79,6 +82,13 @@
 </div>
 <style>
 /* home-specific responsive */
-@media(max-width:900px){.homelayout{grid-template-columns:1fr!important}}
+.handover{position:fixed;left:-50px;bottom:-50px;width:400px;height:auto;pointer-events:none;z-index:0;
+  -webkit-mask-image:radial-gradient(ellipse 48% 52% at 42% 55%, #000 32%, transparent 70%);
+  mask-image:radial-gradient(ellipse 48% 52% at 42% 55%, #000 32%, transparent 70%);
+  animation:handdrift 20s ease-in-out infinite alternate}
+.handover img{width:100%;height:auto;mix-blend-mode:screen;filter:brightness(.6) contrast(1.05) grayscale(1)}
+@keyframes handdrift{from{transform:translateY(0) scale(1)}to{transform:translateY(-18px) scale(1.03)}}
+@media(max-width:900px){.homelayout{grid-template-columns:1fr!important}
+.handover{width:280px;left:-35px;bottom:-40px}}
 </style>
 {{- end }}
