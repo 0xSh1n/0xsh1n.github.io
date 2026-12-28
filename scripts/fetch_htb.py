@@ -22,6 +22,17 @@ def htb(path):
     with urllib.request.urlopen(req, timeout=25) as r:
         return json.load(r)
 
+def sec(name, resp, extract_rows):
+    try:
+        d = check(resp)
+        if "profile" in d and isinstance(d["profile"], dict):
+            d = d["profile"]
+        rows = extract_rows(d)
+        return {"label": name, "rows": rows} if rows else None
+    except Exception as e:
+        print(f"{name}: {e.__class__.__name__}: {e}", file=sys.stderr)
+        return None
+
 def check(resp):
     # labs api wraps: {status: true, data: {...}} or direct
     if isinstance(resp, dict) and "data" in resp and isinstance(resp["data"], dict):
@@ -30,41 +41,21 @@ def check(resp):
 
 sections = []
 
-# --- BOXES ---
-d = check(htb(f"user/profile/progress/machines/{HTB_USER_ID}"))
-if "profile" in d and isinstance(d["profile"], dict):
-    d = d["profile"]
-rows = []
-for m in (d.get("machine_difficulties") or []):
-    done, total = m.get("owned_machines", 0), m.get("total_machines", 0)
-    if total:
-        rows.append({"label": m["name"].lower(), "done": done, "total": total, "hot": done > 0})
-if rows:
-    sections.append({"label": "BOXES", "rows": rows})
+def _rows_diff(d, field):
+    return [{"label": m["name"].lower(), "done": m["owned_machines"], "total": m["total_machines"], "hot": m["owned_machines"] > 0}
+            for m in (d.get(field) or []) if m.get("total_machines")]
 
-# --- CHALLS ---
-d = check(htb(f"user/profile/progress/challenges/{HTB_USER_ID}"))
-if "profile" in d and isinstance(d["profile"], dict):
-    d = d["profile"]
-rows = []
-for c in (d.get("challenge_categories") or d.get("categories") or []):
-    done, total = c.get("owned_flags", 0), c.get("total_flags", 0)
-    if total:
-        rows.append({"label": c["name"].lower(), "done": done, "total": total, "hot": done > 0})
-if rows:
-    sections.append({"label": "CHALLS", "rows": rows})
+def _rows_flags(d, field):
+    return [{"label": c["name"].lower(), "done": c["owned_flags"], "total": c["total_flags"], "hot": c["owned_flags"] > 0}
+            for c in (d.get(field) or []) if c.get("total_flags")]
 
-# --- SHERLOCKS ---
-d = check(htb(f"user/profile/progress/sherlocks/{HTB_USER_ID}"))
-if "profile" in d and isinstance(d["profile"], dict):
-    d = d["profile"]
-rows = []
-for c in (d.get("sherlock_categories") or d.get("categories") or []):
-    done, total = c.get("owned_flags", 0), c.get("total_flags", 0)
-    if total:
-        rows.append({"label": c["name"].lower(), "done": done, "total": total, "hot": done > 0})
-if rows:
-    sections.append({"label": "SHERLOCKS", "rows": rows})
+sections.append(s := sec("BOXES", htb(f"user/profile/progress/machines/{HTB_USER_ID}"),
+                        lambda d: _rows_diff(d, "machine_difficulties")))
+sections = [x for x in sections if x]
+sections += [x for x in [sec("CHALLS", htb(f"user/profile/progress/challenges/{HTB_USER_ID}"),
+                             lambda d: _rows_flags(d, "challenge_categories") or _rows_flags(d, "categories"))] if x]
+sections += [x for x in [sec("SHERLOCKS", htb(f"user/profile/progress/sherlocks/{HTB_USER_ID}"),
+                             lambda d: _rows_flags(d, "sherlock_categories") or _rows_flags(d, "sherlocks_categories") or _rows_flags(d, "categories"))] if x]
 
 out = {"sections": sections}
 os.makedirs("data", exist_ok=True)
