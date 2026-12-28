@@ -28,7 +28,7 @@ herotitle = 'Yet Another <span class="grad">Cybersecurity Blog</span>.'
 herosub = "Welcome to my corner of the internet"
 herodescription = "Writeups, DFIR notes and broken experiments — Windows internals, malware analysis, memory forensics."
 currentstatus = "reverse engineering malware samples & chewing through the event log"
-heroimage = "assets/scene.jpg"
+heroimage = "scene.jpg"
 footersig = "probably mid-pcap right now."
 favicon = "favicon.ico"
 
