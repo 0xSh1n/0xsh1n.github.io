@@ -1,12 +1,12 @@
 {
- "kind": "last",
- "is_playing": false,
- "title": "Cam\u00e9l\u00e9on",
+ "kind": "now",
+ "is_playing": true,
+ "title": "Savage",
  "artist": "Tiakola",
  "album": "WpointM",
- "url": "https://open.spotify.com/track/2zi3rXvURh2kGUBKC3TBN0",
+ "url": "https://open.spotify.com/track/48clu1D6gw4RXtPDBXYPGj",
  "preview_url": null,
  "cover": "https://i.scdn.co/image/ab67616d0000b273df0dc3baa35a92fc787e6e33",
- "track_id": "2zi3rXvURh2kGUBKC3TBN0",
+ "track_id": "48clu1D6gw4RXtPDBXYPGj",
  "spotify_type": "album"
 }
