@@ -9,18 +9,17 @@ jobs:
           HTB_TOKEN: ${{ secrets.HTB_TOKEN }}
         run: |
           for ep in \
-            "users/profile/summary/1365506" \
-            "users/summary/1365506" \
-            "users/1365506" \
-            "profile/summary/1365506" \
-            "users/me" \
-            "me" ; do
+            "user/profile/progress/machines/1365506" \
+            "user/profile/progress/challenges/1365506" \
+            "user/profile/progress/sherlocks/1365506" \
+            "user/profile/basic/1365506" \
+            "user/profile/1365506" ; do
             echo "== $ep"
             code=$(curl -s -o /tmp/out.json -w "%{http_code}" \
               -H "Authorization: Bearer $HTB_TOKEN" \
               -H "Accept: application/json" \
               -H "User-Agent: sh1n-chronicles" \
-              "https://app.hackthebox.com/api/v4/$ep")
+              "https://labs.hackthebox.com/api/v4/$ep")
             echo "HTTP $code"
             head -c 300 /tmp/out.json; echo
           done
