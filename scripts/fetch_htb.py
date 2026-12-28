@@ -63,5 +63,5 @@ with open(OUT, "w") as f:
     json.dump(out, f, indent=1)
 msg = ", ".join(f"{s['label']}={len(s['rows'])}" for s in out["sections"]) if out["sections"] else "EMPTY — check keys"
 print(f"wrote {OUT}: {msg}")
-if not sections:
-    print(json.dumps(d)[:400])
+if not out["sections"]:
+    print("DEBUG keys:", [k for k in (d or {}).keys()])
