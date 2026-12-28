@@ -14,26 +14,31 @@
         <a class="more-link" href="{{ "/about/" | relURL }}">more about me</a>
       </section>
 
-      {{ with .Site.Params.spotifytrack }}
       <section class="card">
         <div class="chead"><span>DERNIERS SONS</span><span class="more">via Spotify</span></div>
-        <div style="padding:10px 13px 13px">
-          <iframe style="border-radius:8px" src="https://open.spotify.com/embed/{{ . }}" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-        </div>
+        {{- partial "now-playing.html" . }}
       </section>
-      {{ end }}
 
-      {{ if .Site.Params.htb }}
       <section class="card">
         <div class="chead"><span>HTB PROGRESSION</span></div>
-        {{ range .Site.Params.htb }}
+        {{- if and hugo.Data.htb (gt (len hugo.Data.htb.sections) 0) -}}
+        {{- range hugo.Data.htb.sections }}
         <div class="hsec">{{ .label }}</div>
-        {{ range .rows }}
-        <div class="hrow{{ if .hot }} hot{{ end }}"><span class="hl">{{ .label }}</span><span class="hc">{{ .done }}/{{ .total }}</span><span class="hbar"><i style="width:{{ div (mul .done 100) .total }}%"></i></span></div>
-        {{ end }}
-        {{ end }}
+        {{- range .rows }}
+        {{- $pct := math.Round (float (div (mul .done 100.0) .total)) -}}
+        <div class="hrow{{ if .hot }} hot{{ end }}"><span class="hl">{{ .label }}</span><span class="hc">{{ .done }}/{{ .total }}</span><span class="hbar"><i style="width:{{ $pct }}%"></i></span></div>
+        {{- end }}
+        {{- end }}
+        {{- else -}}
+        {{- range .Site.Params.htb }}
+        <div class="hsec">{{ .label }}</div>
+        {{- range .rows }}
+        {{- $pct := math.Round (float (div (mul .done 100.0) .total)) -}}
+        <div class="hrow{{ if .hot }} hot{{ end }}"><span class="hl">{{ .label }}</span><span class="hc">{{ .done }}/{{ .total }}</span><span class="hbar"><i style="width:{{ $pct }}%"></i></span></div>
+        {{- end }}
+        {{- end }}
+        {{- end }}
       </section>
-      {{ end }}
     </aside>
 
     <!-- main col -->

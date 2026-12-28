@@ -1,0 +1,42 @@
+{{/* Spotify now-playing / last-played renderer */}}
+<div id="nowPlaying" data-fallback-embed="{{ site.Params.spotifytrack }}"></div>
+<script>
+(function(){
+  'use strict';
+  var host = document.getElementById('nowPlaying');
+  if (!host) return;
+  var FB = host.getAttribute('data-fallback-embed');
+  fetch('/data/now-playing.json', {cache:'no-store'})
+    .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+    .then(function(d){
+      if (!d || !d.title) throw 0;
+      var label = (d.kind === 'now' && d.is_playing) ? 'NOW PLAYING' : 'LAST PLAYED';
+      var cover = d.cover ? ('<img src="' + d.cover + '" alt="" style="width:44px;height:44px;border-radius:4px;flex-shrink:0">') : '';
+      host.innerHTML =
+        '<div style="display:flex;align-items:center;gap:10px;padding:12px 13px 13px">' +
+          cover +
+          '<div style="min-width:0;flex:1">' +
+            '<div style="font-family:var(--fm);font-size:8.5px;letter-spacing:.18em;color:var(--faint);margin-bottom:3px">' + label + '</div>' +
+            '<div style="font-family:var(--fd);font-weight:600;font-size:13px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + d.title + '</div>' +
+            '<div style="font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + d.artist + '</div>' +
+          '</div>' +
+          (d.url ? '<a href="' + d.url + '" target="_blank" rel="noopener" style="font-family:var(--fm);font-size:9px;color:var(--gold);flex-shrink:0">open ↗</a>' : '') +
+        '</div>';
+      if (d.preview_url) {
+        var audio = new Audio(d.preview_url);
+        var btn = document.createElement('button');
+        btn.textContent = '▶';
+        btn.style.cssText = 'font-family:var(--fm);font-size:10px;color:var(--gold);border:1px solid rgba(217,166,33,.4);border-radius:4px;padding:3px 7px;cursor:pointer;flex-shrink:0';
+        btn.addEventListener('click', function(){
+          if (audio.paused){ audio.play(); btn.textContent='◼'; } else { audio.pause(); btn.textContent='▶'; }
+        });
+        host.lastElementChild.appendChild(btn);
+      }
+    })
+    .catch(function(){
+      if (FB) {
+        host.innerHTML = '<iframe style="border-radius:8px" src="https://open.spotify.com/embed/' + FB + '" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>';
+      }
+    });
+})();
+</script>

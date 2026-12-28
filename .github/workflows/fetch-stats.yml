@@ -1,0 +1,46 @@
+name: Fetch HTB + Spotify stats
+
+on:
+  schedule:
+    - cron: "0 3 * * *"     # HTB nightly
+    - cron: "*/5 * * * *"   # Spotify every 5 min
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fetch-stats
+  cancel-in-progress: false
+
+jobs:
+  htb:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch HTB profile stats
+        env:
+          HTB_TOKEN: ${{ secrets.HTB_TOKEN }}
+          HTB_USER_ID: ${{ secrets.HTB_USER_ID }}
+        run: python3 scripts/fetch_htb.py
+      - name: Commit if changed
+        run: |
+          git config user.name "stats-bot"
+          git config --local user.email "actions@github.com"
+          git add data/htb.json && git diff --cached --quiet || (git commit -m "chore: refresh HTB stats [skip ci]" && git push)
+
+  spotify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch Spotify now-playing
+        env:
+          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
+          SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
+          SPOTIFY_REFRESH_TOKEN: ${{ secrets.SPOTIFY_REFRESH_TOKEN }}
+        run: python3 scripts/fetch_spotify.py
+      - name: Commit if changed
+        run: |
+          git config user.name "stats-bot"
+          git config --local user.email "actions@github.com"
+          git add data/now-playing.json && git diff --cached --quiet || (git commit -m "chore: refresh now-playing [skip ci]" && git push)
