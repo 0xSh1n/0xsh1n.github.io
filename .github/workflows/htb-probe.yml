@@ -1,0 +1,14 @@
+name: htb-probe
+on: workflow_dispatch
+jobs:
+  debug:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: sherlocks payload
+        env:
+          HTB_TOKEN: ${{ secrets.HTB_TOKEN }}
+        run: |
+          curl -s -H "Authorization: Bearer $HTB_TOKEN" -H "Accept: application/json" \
+            "https://labs.hackthebox.com/api/v4/user/profile/progress/sherlocks/1365506" \
+            | python3 -c "import json,sys; d=json.load(sys.stdin); print(json.dumps(d, indent=1)[:2500])"
