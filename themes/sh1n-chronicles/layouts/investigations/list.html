@@ -40,20 +40,40 @@
   </div>
 
 
-  {{/* tag/category chips of the investigations section */}}
-  {{- $tagCounts := dict -}}
-  {{- range .Pages -}}
-    {{- range .Params.tags -}}
-      {{- $tagCounts = merge $tagCounts (dict . (add (index $tagCounts . | default 0) 1)) -}}
+  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px">
+    {{/* tag chips: whole-investigation-section, weighted by usage */}}
+    {{- $tagCounts := dict -}}
+    {{- range site.RegularPages -}}
+      {{- if eq .Section "investigations" -}}
+        {{- range .Params.tags -}}
+          {{- $tagCounts = merge $tagCounts (dict . (add (index $tagCounts . | default 0) 1)) -}}
+        {{- end -}}
+      {{- end -}}
     {{- end -}}
-  {{- end -}}
-  {{- if $tagCounts }}
-  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:20px">
     {{- range $tag, $cnt := $tagCounts }}
-    <a href="#" style="font-family:var(--fm);font-size:10.5px;letter-spacing:.08em;color:var(--muted);border:1px solid var(--line);padding:5px 12px;border-radius:20px;transition:.15s" onmouseover="this.style.color='var(--gold2)'" onmouseout="this.style.color='var(--muted)'">{{ $tag }} <span style="opacity:.6">{{ $cnt }}</span></a>
+    {{- $w := math.Round (math.Max 1.0 (math.Min 1.6 (add 1 (math.Div (mul $cnt 0.35) 2.0)))) -}}
+    <a href="#" style="font-family:var(--fm);font-size:calc(9.5px * {{ $w }});letter-spacing:.08em;color:{{ if gt $cnt 1 }}var(--gold2){{ else }}var(--muted){{ end }};border:1px solid var(--line);padding:5px 12px;border-radius:20px;transition:.15s" onmouseover="this.style.color='var(--gold2)'" onmouseout="this.style.color='var(--muted)'">{{ $tag }} <span style="opacity:.6">{{ $cnt }}</span></a>
+    {{- end }}
+    {{- with .Site.Params.investigationstatus }}
+    <span style="margin-left:auto">{{ . }}</span>
     {{- end }}
   </div>
-  {{- end }}
+
+  {{/* mini case stats row — fav the board breathe */}}
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px">
+    <div style="background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:13px 16px">
+      <div style="font-family:var(--fm);font-size:9px;letter-spacing:.16em;color:var(--faint);margin-bottom:6px">FICHE</div>
+      <div style="font-family:var(--fd);font-weight:700;font-size:19px;color:var(--ink)">{{ .Params.pinnote | default "— no active hint —" }}</div>
+    </div>
+    <div style="background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:13px 16px">
+      <div style="font-family:var(--fm);font-size:9px;letter-spacing:.16em;color:var(--faint);margin-bottom:6px">SUSPECTS</div>
+      <div style="font-family:var(--fd);font-weight:600;font-size:13px;color:var(--muted)">see board post-its</div>
+    </div>
+    <div style="background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:13px 16px">
+      <div style="font-family:var(--fm);font-size:9px;letter-spacing:.16em;color:var(--faint);margin-bottom:6px">THREADS</div>
+      <div style="font-family:var(--fd);font-weight:600;font-size:13px;color:var(--muted)">{{ len (first 10 .Pages) }} connected</div>
+    </div>
+  </div>
 
   <div class="boardrow" style="margin-top:4px">
     <section class="board" id="board" aria-label="Mur d'enquête des investigations">
