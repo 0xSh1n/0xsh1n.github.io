@@ -21,7 +21,7 @@ home = ["HTML", "RSS"]
 env = "production"
 description = "Research, Writeups & Incident Chronicles"
 keywords = ["cybersecurity", "forensics", "research", "writeups", "threat intelligence"]
-author = "Sh1n Chronicles"
+author = "Sh1n"
 profiletagline = "DFIR Analyst · Security Researcher · 23"
 profiledesc = "DFIR analyst in training. I break things in labs so I can put them back together in real cases. Welcome to the mess — writeups, pcap, real cases & windows internals."
 herotitle = 'Yet Another <span class="grad">Cybersecurity Blog</span>.'
