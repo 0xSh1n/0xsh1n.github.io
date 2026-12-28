@@ -1,138 +1,24 @@
 {
  "sections": [
   {
-   "label": "BOXES",
+   "label": "MACHINES",
    "rows": [
     {
-     "label": "easy",
-     "done": 37,
-     "total": 168,
+     "label": "global",
+     "done": 48,
+     "total": 567,
      "hot": true
-    },
-    {
-     "label": "medium",
-     "done": 11,
-     "total": 201,
-     "hot": true
-    },
-    {
-     "label": "hard",
-     "done": 0,
-     "total": 126,
-     "hot": false
-    },
-    {
-     "label": "insane",
-     "done": 0,
-     "total": 72,
-     "hot": false
     }
    ]
   },
   {
-   "label": "CHALLS",
+   "label": "CHALLENGES",
    "rows": [
     {
-     "label": "reversing",
-     "done": 1,
-     "total": 104,
+     "label": "global",
+     "done": 103,
+     "total": 869,
      "hot": true
-    },
-    {
-     "label": "crypto",
-     "done": 2,
-     "total": 134,
-     "hot": true
-    },
-    {
-     "label": "pwn",
-     "done": 0,
-     "total": 138,
-     "hot": false
-    },
-    {
-     "label": "web",
-     "done": 7,
-     "total": 175,
-     "hot": true
-    },
-    {
-     "label": "misc",
-     "done": 5,
-     "total": 61,
-     "hot": true
-    },
-    {
-     "label": "forensics",
-     "done": 75,
-     "total": 77,
-     "hot": true
-    },
-    {
-     "label": "mobile",
-     "done": 1,
-     "total": 25,
-     "hot": true
-    },
-    {
-     "label": "osint",
-     "done": 11,
-     "total": 11,
-     "hot": true
-    },
-    {
-     "label": "hardware",
-     "done": 1,
-     "total": 44,
-     "hot": true
-    },
-    {
-     "label": "gamepwn",
-     "done": 0,
-     "total": 13,
-     "hot": false
-    },
-    {
-     "label": "blockchain",
-     "done": 0,
-     "total": 17,
-     "hot": false
-    },
-    {
-     "label": "ai/ml",
-     "done": 0,
-     "total": 18,
-     "hot": false
-    },
-    {
-     "label": "coding",
-     "done": 0,
-     "total": 19,
-     "hot": false
-    },
-    {
-     "label": "secure coding",
-     "done": 0,
-     "total": 6,
-     "hot": false
-    },
-    {
-     "label": "ics",
-     "done": 0,
-     "total": 11,
-     "hot": false
-    },
-    {
-     "label": "quantum",
-     "done": 0,
-     "total": 7,
-     "hot": false
-    },
-    {
-     "label": "satellite",
-     "done": 0,
-     "total": 9,
-     "hot": false
     }
    ]
   },
@@ -140,36 +26,176 @@
    "label": "SHERLOCKS",
    "rows": [
     {
-     "label": "very easy",
-     "done": 15,
-     "total": 38,
+     "label": "global",
+     "done": 34,
+     "total": 344,
      "hot": true
-    },
-    {
-     "label": "easy",
-     "done": 14,
-     "total": 100,
-     "hot": true
-    },
-    {
-     "label": "medium",
-     "done": 3,
-     "total": 118,
-     "hot": true
-    },
-    {
-     "label": "hard",
-     "done": 2,
-     "total": 80,
-     "hot": true
-    },
-    {
-     "label": "insane",
-     "done": 0,
-     "total": 8,
-     "hot": false
     }
    ]
   }
- ]
+ ],
+ "details": {
+  "BOXES": [
+   {
+    "label": "easy",
+    "done": 37,
+    "total": 168,
+    "hot": true
+   },
+   {
+    "label": "medium",
+    "done": 11,
+    "total": 201,
+    "hot": true
+   },
+   {
+    "label": "hard",
+    "done": 0,
+    "total": 126,
+    "hot": false
+   },
+   {
+    "label": "insane",
+    "done": 0,
+    "total": 72,
+    "hot": false
+   }
+  ],
+  "CHALLS": [
+   {
+    "label": "reversing",
+    "done": 1,
+    "total": 104,
+    "hot": true
+   },
+   {
+    "label": "crypto",
+    "done": 2,
+    "total": 134,
+    "hot": true
+   },
+   {
+    "label": "pwn",
+    "done": 0,
+    "total": 138,
+    "hot": false
+   },
+   {
+    "label": "web",
+    "done": 7,
+    "total": 175,
+    "hot": true
+   },
+   {
+    "label": "misc",
+    "done": 5,
+    "total": 61,
+    "hot": true
+   },
+   {
+    "label": "forensics",
+    "done": 75,
+    "total": 77,
+    "hot": true
+   },
+   {
+    "label": "mobile",
+    "done": 1,
+    "total": 25,
+    "hot": true
+   },
+   {
+    "label": "osint",
+    "done": 11,
+    "total": 11,
+    "hot": true
+   },
+   {
+    "label": "hardware",
+    "done": 1,
+    "total": 44,
+    "hot": true
+   },
+   {
+    "label": "gamepwn",
+    "done": 0,
+    "total": 13,
+    "hot": false
+   },
+   {
+    "label": "blockchain",
+    "done": 0,
+    "total": 17,
+    "hot": false
+   },
+   {
+    "label": "ai/ml",
+    "done": 0,
+    "total": 18,
+    "hot": false
+   },
+   {
+    "label": "coding",
+    "done": 0,
+    "total": 19,
+    "hot": false
+   },
+   {
+    "label": "secure coding",
+    "done": 0,
+    "total": 6,
+    "hot": false
+   },
+   {
+    "label": "ics",
+    "done": 0,
+    "total": 11,
+    "hot": false
+   },
+   {
+    "label": "quantum",
+    "done": 0,
+    "total": 7,
+    "hot": false
+   },
+   {
+    "label": "satellite",
+    "done": 0,
+    "total": 9,
+    "hot": false
+   }
+  ],
+  "SHERLOCKS": [
+   {
+    "label": "very easy",
+    "done": 15,
+    "total": 38,
+    "hot": true
+   },
+   {
+    "label": "easy",
+    "done": 14,
+    "total": 100,
+    "hot": true
+   },
+   {
+    "label": "medium",
+    "done": 3,
+    "total": 118,
+    "hot": true
+   },
+   {
+    "label": "hard",
+    "done": 2,
+    "total": 80,
+    "hot": true
+   },
+   {
+    "label": "insane",
+    "done": 0,
+    "total": 8,
+    "hot": false
+   }
+  ]
+ }
 }
