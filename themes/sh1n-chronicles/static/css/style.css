@@ -241,3 +241,7 @@ footer a{color:var(--muted)} footer a:hover{color:var(--gold)}
 
 /* reduced motion */
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+
+.pindot{display:inline-block;width:13px;height:13px;border-radius:50%;flex-shrink:0;
+  background:radial-gradient(circle at 35% 28%,#ff9fb4,#d9546e 55%,#75172b);
+  box-shadow:0 2px 4px rgba(0,0,0,.5)}
