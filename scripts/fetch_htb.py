@@ -32,6 +32,8 @@ sections = []
 
 # --- BOXES ---
 d = check(htb(f"user/profile/progress/machines/{HTB_USER_ID}"))
+if "profile" in d and isinstance(d["profile"], dict):
+    d = d["profile"]
 rows = []
 for m in (d.get("machine_difficulties") or []):
     done, total = m.get("owned_machines", 0), m.get("total_machines", 0)
@@ -42,6 +44,8 @@ if rows:
 
 # --- CHALLS ---
 d = check(htb(f"user/profile/progress/challenges/{HTB_USER_ID}"))
+if "profile" in d and isinstance(d["profile"], dict):
+    d = d["profile"]
 rows = []
 for c in (d.get("challenge_categories") or d.get("categories") or []):
     done, total = c.get("owned_flags", 0), c.get("total_flags", 0)
@@ -52,6 +56,8 @@ if rows:
 
 # --- SHERLOCKS ---
 d = check(htb(f"user/profile/progress/sherlocks/{HTB_USER_ID}"))
+if "profile" in d and isinstance(d["profile"], dict):
+    d = d["profile"]
 rows = []
 for c in (d.get("sherlock_categories") or d.get("categories") or []):
     done, total = c.get("owned_flags", 0), c.get("total_flags", 0)
