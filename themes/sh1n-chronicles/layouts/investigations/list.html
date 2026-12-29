@@ -33,6 +33,21 @@
   .casestrip{grid-template-columns:1fr}
   .casestrip a{border-right:none;border-bottom:1px solid var(--line)}
 }
+/* board hologram: nova.jpg fused inside the board */
+.boardsky{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:10px}
+.boardsky img{position:absolute;right:-50px;bottom:-45px;width:560px;height:auto;max-width:none;
+  mix-blend-mode:screen;filter:brightness(.7) contrast(1.05) saturate(1.05);
+  -webkit-mask-image:radial-gradient(ellipse 62% 62% at 70% 84%, #000 30%, transparent 75%);
+  mask-image:radial-gradient(ellipse 62% 62% at 70% 84%, #000 30%, transparent 75%);
+  animation:holo-drift 16s ease-in-out infinite alternate}
+/* case header stats */
+.cstat{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:13px 16px}
+.cstat .cstat-k{font-family:var(--fm);font-size:9px;letter-spacing:.16em;color:var(--faint);margin-bottom:6px}
+.cstat .cstat-v{font-family:var(--fd);font-weight:700;font-size:19px;color:var(--ink)}
+/* tag chips */
+.tagchip{font-family:var(--fm);font-size:10px;letter-spacing:.08em;color:var(--muted);border:1px solid var(--line);padding:5px 12px;border-radius:20px;transition:.15s}
+.tagchip:hover{color:var(--gold2);border-color:var(--gold)}
+.tagchip .tc{opacity:.55;margin-left:5px;font-size:.85em}
 </style>
 <div class="wrap" style="padding-top:26px;position:relative">
   <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:20px">
@@ -51,37 +66,33 @@
       {{- end -}}
     {{- end -}}
     {{- range $tag, $cnt := $tagCounts }}
-    {{- $w := math.Round (math.Max 1.0 (math.Min 1.6 (add 1 (math.Div (mul $cnt 0.35) 2.0)))) -}}
-    <a href="#" style="font-family:var(--fm);font-size:calc(9.5px * {{ $w }});letter-spacing:.08em;color:{{ if gt $cnt 1 }}var(--gold2){{ else }}var(--muted){{ end }};border:1px solid var(--line);padding:5px 12px;border-radius:20px;transition:.15s" onmouseover="this.style.color='var(--gold2)'" onmouseout="this.style.color='var(--muted)'">{{ $tag }} <span style="opacity:.6">{{ $cnt }}</span></a>
-    {{- end }}
-    {{- with .Site.Params.investigationstatus }}
-    <span style="margin-left:auto">{{ . }}</span>
+    <a class="tagchip" href="/tags/{{ $tag }}/">{{ $tag }}<span class="tc">{{ $cnt }}</span></a>
     {{- end }}
   </div>
 
-  {{/* mini case stats row — fav the board breathe */}}
+  {{/* case header — real counts, no placeholder */}}
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px">
-    <div style="background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:13px 16px">
-      <div style="font-family:var(--fm);font-size:9px;letter-spacing:.16em;color:var(--faint);margin-bottom:6px">FICHE</div>
-      <div style="font-family:var(--fd);font-weight:700;font-size:19px;color:var(--ink)">{{ .Params.pinnote | default "— no active hint —" }}</div>
+    <div class="cstat">
+      <div class="cstat-k">FICHIERS (CAP 10)</div>
+      <div class="cstat-v">{{ printf "%d/%d" (len (first 10 .Pages)) 10 }}</div>
     </div>
-    <div style="background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:13px 16px">
-      <div style="font-family:var(--fm);font-size:9px;letter-spacing:.16em;color:var(--faint);margin-bottom:6px">SUSPECTS</div>
-      <div style="font-family:var(--fd);font-weight:600;font-size:13px;color:var(--muted)">see board post-its</div>
+    <div class="cstat">
+      <div class="cstat-k">TAGS</div>
+      <div class="cstat-v">{{ len $tagCounts }}</div>
     </div>
-    <div style="background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:13px 16px">
-      <div style="font-family:var(--fm);font-size:9px;letter-spacing:.16em;color:var(--faint);margin-bottom:6px">THREADS</div>
-      <div style="font-family:var(--fd);font-weight:600;font-size:13px;color:var(--muted)">{{ len (first 10 .Pages) }} connected</div>
+    <div class="cstat">
+      <div class="cstat-k">PENSÉES</div>
+      <div class="cstat-v">{{ with hugo.Data.investigations }}{{ len .pensees }}{{ else }}0{{ end }}</div>
     </div>
   </div>
 
   <div class="boardrow" style="margin-top:4px">
     <section class="board" id="board" aria-label="Mur d'enquête des investigations">
+      <div class="boardsky" aria-hidden="true"><img src="/nova.jpg" alt=""></div>
       <canvas id="stringCv" aria-hidden="true"></canvas>
       <div style="position:relative;z-index:3;display:flex;gap:10px;font-family:var(--type);font-size:9px;letter-spacing:.22em;color:rgba(220,215,240,.5);margin-bottom:14px">
-        <span>CASE BOARD — {{ len (first 10 .Pages) }} FILES</span>
-        <span style="margin-left:auto;color:rgba(232,90,70,.8)">DO NOT REMOVE EVIDENCE</span>
-      </div>
+        <span>DO NOT REMOVE EVIDENCE</span>
+        </div>
       <div id="items"></div>
     </section>
 
@@ -132,6 +143,8 @@
 ]
 </script>
 
+<script id="penseesData" type="application/json">{{ with hugo.Data.investigations }}{{ .pensees | jsonify }}{{ else }}[]{{ end }}</script>
+
 <script>
 (function(){
   'use strict';
@@ -144,12 +157,14 @@
   var TILTS = [-2.2,1.4,1.6,1.8,-1.6,-2.4,2.2,-1.1,2.6,1.2];
   var POSITIONS = [[2,6],[38,2],[70,8],[3,52],[70,46],[40,26],[6,20],[67,70],[38,70],[3,80]];
   var NOTECLS = ['y','c','p','y','c','p','y','c','p','y'];
-  var SC = {investigations:'#d9546e'};
 
-  /* fiches + polaroid draws from covers; sticky notes pulled from posts' pinnote fields */
-  var notes = POSTS.filter(function(p){ return p.eyebrow; });
-  var NCOUNT = Math.max(2, Math.min(3, notes.length));
-  var NOTEPOS = [[36,2,175],[22,26,180],[63,2,175]];
+  /* pensées from data/investigations.json — fills the wall regardless of post count */
+  var penseesRaw = document.getElementById('penseesData');
+  var PENSEES = [];
+  try { PENSEES = JSON.parse(penseesRaw.textContent); } catch(e) { PENSEES = []; }
+  var NOTES = PENSEES.length ? PENSEES : POSTS.filter(function(p){ return p.eyebrow; });
+  var NCOUNT = Math.max(3, Math.min(5, NOTES.length));
+  var NOTEPOS = [[34,2,175],[20,26,180],[60,2,175],[40,60,180],[70,58,175]];
 
   POSTS.forEach(function(p, idx){
     var box = document.createElement('div');
@@ -191,16 +206,18 @@
     host.appendChild(pb);
   }
 
-  /* sticky notes: posts' pinnote fields, up to 3 */
-  notes.slice(0, NCOUNT).forEach(function(n, i){
+  /* sticky notes: data-driven pensées */
+  NOTES.slice(0, NCOUNT).forEach(function(n, i){
     var nb = document.createElement('div');
     nb.className = 'item';
     nb.style.width = NOTEPOS[i][2] + 'px';
     nb.style.left = NOTEPOS[i][0] + '%';
     nb.style.top = NOTEPOS[i][1] + '%';
+    var txt = (typeof n === 'string') ? n : (n.text || n.eyebrow || '');
+    var cls = (n && n.cls) ? n.cls : NOTECLS[i % NOTECLS.length];
     nb.innerHTML =
-      '<div class="bnote ' + NOTECLS[i] + '" style="rotate:' + TILTS[(i+3) % TILTS.length] + 'deg">' +
-        '<div class="ntitle">PENSÉE</div>' + n.eyebrow +
+      '<div class="bnote ' + cls + '" style="rotate:' + TILTS[(i+3) % TILTS.length] + 'deg">' +
+        '<div class="ntitle">PENSÉE</div>' + txt +
       '</div>';
     wireHover(nb, TILTS[(i+3) % TILTS.length]);
     host.appendChild(nb);

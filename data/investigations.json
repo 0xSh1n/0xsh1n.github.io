@@ -1,0 +1,9 @@
+{
+  "pensees": [
+    { "text": "relire l'OID injecté dans les Event 4887 — template legacy", "cls": "y" },
+    { "text": "Volatility 3 — timelines vs plugins windows.*", "cls": "c" },
+    { "text": "pool tag !pdrvobj : qu'est-ce que ça traque, vraiment ?", "cls": "p" },
+    { "text": "AMSI patch @ 0x7ffa — re-dériver le hook", "cls": "y" },
+    { "text": "écrire la sigma rule 4887 qui aurait tout attrapé", "cls": "c" }
+  ]
+}
