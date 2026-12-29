@@ -1,141 +1,112 @@
 {{- define "main" }}
+{{- $posts := where site.RegularPages "Section" "eq" "investigations" -}}
 <style>
-/* investigations page skin */
+/* ===== Investigations — skin B + case board d'investigations ===== */
+.nova{position:fixed;inset:0;z-index:0;pointer-events:none}
+.nova img{position:absolute;left:50%;top:36%;transform:translate(-50%,-50%);width:1200px;max-width:none;height:auto;
+  mix-blend-mode:screen;opacity:.5;filter:brightness(.82) saturate(1.06);
+  -webkit-mask-image:radial-gradient(circle at 50% 50%, #000 22%, transparent 70%);
+  mask-image:radial-gradient(circle at 50% 50%, #000 22%, transparent 70%)}
+.nova .base{animation:nova-drift 18s ease-in-out infinite alternate}
+.nova .ng1{opacity:0;filter:brightness(.9) saturate(1.5) hue-rotate(-38deg);transform:translate(calc(-50% - 9px), calc(-50% + 3px));animation:g1 3.4s steps(1) infinite}
+.nova .ng2{opacity:0;filter:brightness(.9) saturate(1.5) hue-rotate(38deg);transform:translate(calc(-50% + 9px), calc(-50% - 3px));animation:g2 4.2s steps(1) infinite}
+@keyframes nova-drift{from{transform:translate(-50%,-50%) scale(1)}to{transform:translate(-50%,-53%) scale(1.05)}}
 
-.kn{font-family:var(--type);font-size:12px;letter-spacing:.16em;color:var(--gold2);display:inline-flex;align-items:center;gap:10px}
-.stat{display:inline-flex;align-items:center;gap:9px;font-family:var(--fm);font-size:11px;color:var(--gold2);
-  border:1px solid rgba(217,166,33,.35);background:rgba(217,166,33,.09);padding:7px 13px;border-radius:6px}
-.stat i{width:7px;height:7px;border-radius:50%;background:var(--gold2)}
-@keyframes novadrift{from{transform:translateY(0) scale(1)}to{transform:translateY(-24px) scale(1.04)}}
-/* board polish: larger items area, richer shadows */
-.board{min-height:640px;box-shadow:inset 0 0 0 1px var(--line), inset 0 4px 44px rgba(0,0,0,.55), 0 24px 60px -30px rgba(0,0,0,.7)}
-/* side archive: highlights */
-.sidearchive{position:relative;overflow:hidden}
-.sidearchive::before{content:'';position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(280px 140px at 88% -10%, rgba(217,166,33,.07), transparent 70%)}
-.sidearchive .rowhd{font-family:var(--fm);font-size:9px;letter-spacing:.14em;color:var(--faint);padding-bottom:8px;display:flex;justify-content:space-between}
-/* quick case strip */
-.casestrip{margin-top:26px;border:1px solid var(--line);border-radius:10px;background:var(--bg2);
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));overflow:hidden}
-.casestrip a{display:block;padding:16px 18px;border-right:1px solid var(--line);transition:background .15s;min-width:0}
-.casestrip a:last-child{border-right:none}
-.casestrip a:hover{background:var(--card)}
-.casestrip .n{font-family:var(--fm);font-size:9px;color:var(--faint);letter-spacing:.14em;margin-bottom:5px}
-.casestrip .t{font-family:var(--fd);font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.35}
-.casestrip a:hover .t{color:var(--gold2)}
-@media(max-width:740px){
-    .casestrip{grid-template-columns:1fr}
-  .casestrip a{border-right:none;border-bottom:1px solid var(--line)}
-}
-/* board hologram: nova.jpg fused inside the board */
-.boardsky{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:10px;z-index:0}
-.boardsky img{position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);width:640px;height:auto;max-width:none;opacity:.9;
-  mix-blend-mode:screen;filter:brightness(.8) contrast(1.02) saturate(1.04);
-  -webkit-mask-image:radial-gradient(ellipse 60% 64% at 50% 50%, #000 48%, transparent 80%);
-  mask-image:radial-gradient(ellipse 60% 64% at 50% 50%, #000 48%, transparent 80%);
-  animation:holo-drift 16s ease-in-out infinite alternate}
-/* case header stats */
-.cstat{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:13px 16px}
-.cstat .cstat-k{font-family:var(--fm);font-size:9px;letter-spacing:.16em;color:var(--faint);margin-bottom:6px}
-.cstat .cstat-v{font-family:var(--fd);font-weight:700;font-size:19px;color:var(--ink)}
-/* tag chips */
-.tagchip{font-family:var(--fm);font-size:10px;letter-spacing:.08em;color:var(--muted);border:1px solid var(--line);padding:5px 12px;border-radius:20px;transition:.15s}
-.tagchip:hover{color:var(--gold2);border-color:var(--gold)}
-.tagchip .tc{opacity:.55;margin-left:5px;font-size:.85em}
+/* intro */
+.intro{padding:46px 0 26px}
+.kick{font-family:var(--type);font-size:12px;letter-spacing:.22em;color:var(--gold2);display:flex;align-items:center;gap:10px}
+.intro h1{font-family:var(--fd);font-weight:700;font-size:clamp(30px,4.4vw,52px);letter-spacing:-.02em;line-height:1.02;margin-top:14px;color:var(--ink)}
+.intro h1 .grad{background:linear-gradient(100deg,var(--gold2),var(--gold) 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro .lede{max-width:60ch;color:var(--muted);font-size:15.5px;margin-top:16px;line-height:1.6}
+.intro .lede strong{color:var(--ink);font-weight:600}
+.intro .meta{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;flex-wrap:wrap;margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.stats{display:flex;gap:34px}
+.stats b{display:block;font-family:var(--fm);font-weight:500;font-size:24px;color:var(--gold2);line-height:1}
+.stats span{display:block;font-family:var(--type);font-size:9px;letter-spacing:.18em;color:var(--faint);margin-top:6px;text-transform:uppercase}
+.scope{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.scope .sl{font-family:var(--type);font-size:10px;color:var(--faint);letter-spacing:.2em;margin-right:6px}
+.scope .chip{font-family:var(--fm);font-size:11.5px;color:var(--ink);background:rgba(217,166,33,.07);border:1px solid rgba(217,166,33,.26);padding:4px 11px;border-radius:5px;transition:.18s}
+.scope .chip:hover{border-color:var(--gold);color:var(--gold2)}
+
+/* fiches : teinte de section sur la ligne cid */
+.bcard[data-sec="labs"] .cid{color:#a06a18}
+.bcard[data-sec="intel"] .cid{color:#2f6099}
+.bcard[data-sec="off-duty"] .cid{color:#1e8756}
+/* fiches plus compactes */
+.board .bcard{padding:11px 13px 10px}
+.board .bcard h3{font-size:14px}
+.board .bcard p{font-size:11px;line-height:1.5}
+
+
+@keyframes g1{0%,92%,100%{opacity:0}93%{opacity:.6}96%{opacity:.25}}
+@keyframes g2{0%,88%,100%{opacity:0}89%{opacity:.55}94%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.nova img{animation:none}}
 </style>
-<div class="wrap" style="padding-top:26px;position:relative">
-  <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:20px">
-    <span class="kn" style="margin-bottom:0">◆ INVESTIGATIONS — THE CASE BOARD</span>
-  </div>
 
+<div class="nova" aria-hidden="true">
+  <img class="base" src="/nova.jpg" alt="">
+  <img class="ng1" src="/nova.jpg" alt="">
+  <img class="ng2" src="/nova.jpg" alt="">
+</div>
 
-  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px">
-    {{/* tag chips: whole-investigation-section, weighted by usage */}}
-    {{- $tagCounts := dict -}}
-    {{- range site.RegularPages -}}
-      {{- if eq .Section "investigations" -}}
-        {{- range .Params.tags -}}
-          {{- $tagCounts = merge $tagCounts (dict . (add (index $tagCounts . | default 0) 1)) -}}
-        {{- end -}}
-      {{- end -}}
-    {{- end -}}
-    {{- range $tag, $cnt := $tagCounts }}
-    <a class="tagchip" href="/tags/{{ $tag }}/">{{ $tag }}<span class="tc">{{ $cnt }}</span></a>
-    {{- end }}
-  </div>
-
-  {{/* case header — real counts, no placeholder */}}
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px">
-    <div class="cstat">
-      <div class="cstat-k">FICHIERS (CAP 10)</div>
-      <div class="cstat-v">{{ printf "%d/%d" (len (first 10 .Pages)) 10 }}</div>
+<div class="wrap">
+  <section class="intro">
+    <div class="kick">◆ INVESTIGATIONS — THE CASE BOARD</div>
+    <h1>Investig<span class="grad">ations</span></h1>
+    <p class="lede">Memory forensics, early reverse engineering, and case notes. I'm <strong>still learning the low-level parts</strong> — this is where I pin what I've pulled apart, and what I haven't yet.</p>
+    <div class="meta">
+      <div class="stats">
+        <div><b>{{ len $posts }}</b><span>case files</span></div>
+        <div><b>4</b><span>sections</span></div>
+        <div><b>{{ with hugo.Data.investigations }}{{ len .pensees }}{{ else }}0{{ end }}</b><span>field notes</span></div>
+      </div>
+      <div class="scope">
+        <span class="sl">SCOPE</span>
+        <span class="chip">investigations</span>
+        <span class="chip">labs</span>
+        <span class="chip">intel</span>
+        <span class="chip">off-duty</span>
+      </div>
     </div>
-    <div class="cstat">
-      <div class="cstat-k">TAGS</div>
-      <div class="cstat-v">{{ len $tagCounts }}</div>
-    </div>
-    <div class="cstat">
-      <div class="cstat-k">PENSÉES</div>
-      <div class="cstat-v">{{ with hugo.Data.investigations }}{{ len .pensees }}{{ else }}0{{ end }}</div>
-    </div>
-  </div>
+  </section>
 
   <div class="boardrow" style="margin-top:4px">
     <section class="board" id="board" aria-label="Mur d'enquête des investigations">
-      <div class="boardsky" aria-hidden="true"><img src="/nova.jpg" alt=""></div>
       <canvas id="stringCv" aria-hidden="true"></canvas>
       <div style="position:relative;z-index:3;display:flex;gap:10px;font-family:var(--type);font-size:9px;letter-spacing:.22em;color:rgba(220,215,240,.5);margin-bottom:14px">
-        <span>DO NOT REMOVE EVIDENCE</span>
-        </div>
+        <span>CASE BOARD — {{ len $posts }} FILES</span>
+        <span style="margin-left:auto;color:rgba(232,90,70,.8)">DO NOT REMOVE EVIDENCE</span>
+      </div>
       <div id="items"></div>
     </section>
 
-    <aside class="sidearchive" aria-label="Archive des investigations">
-      <div class="slabel">OLDER CASE FILES</div>
-      <div class="stitle">Archive investigations</div>
-      {{- range after 10 .Pages }}
-      <a class="sidebarow" href="{{ .Permalink }}">
-        <span class="d">{{ .Date.Format "JAN 02" }} · {{ .Section | upper }}</span>
-        <span class="t">{{ .Title }}</span>
+    <aside class="sidearchive" aria-label="Archive complète">
+      <div class="slabel">COMPLETE ARCHIVE</div>
+      <div class="stitle">All case files</div>
+      {{- range $p := $posts.ByDate.Reverse }}
+      <a class="sidebarow" href="{{ $p.Permalink }}">
+        <span class="d">{{ $p.Date.Format "JAN 02" }} · {{ $p.Section | upper }}</span>
+        <span class="t">{{ $p.Title }}</span>
       </a>
       {{- end }}
-      {{ if not (after 10 .Pages) }}<span style="font-family:var(--fm);font-size:10px;color:var(--faint);padding:10px 0">— rien de plus ancien pour l'instant —</span>{{ end }}
-      <a class="sidelink" href="{{ "archives/" | relURL }}">voir tout le dossier →</a>
     </aside>
   </div>
-
-
-  {{ with after 10 .Pages }}
-  <section style="margin-top:26px">
-    <div style="font-family:var(--fm);font-size:10px;letter-spacing:.16em;color:var(--gold);margin-bottom:12px">OLDER INVESTIGATIONS</div>
-    <div class="casestrip">
-      {{- range first 4 . }}
-      <a href="{{ .Permalink }}">
-        <div class="n">{{ .Date.Format "JAN 02" }} · INVEST</div>
-        <div class="t">{{ .Title }}</div>
-      </a>
-      {{- end }}
-    </div>
-  </section>
-  {{ end }}
 </div>
 
-{{/* board data → JS */}}
 <script id="boardData" type="application/json">
 [
-{{- $posts := first 10 .Pages -}}
-{{- range $i, $p := $posts -}}
+{{- range $i, $p := first 5 $posts.ByDate.Reverse -}}
 {{ if $i }},{{ end }}
 {{- $desc := $p.Description -}}
 {{- if not $desc -}}{{- $desc = $p.Summary | truncate 110 -}}{{- end -}}
 {{- $badge := "" -}}
 {{- with $p.Params.badge -}}{{- $badge = printf "%s" (upper .) -}}{{- end -}}
-{"title":{{ $p.Title | jsonify }},"desc":{{ $desc | jsonify }},"date":{{ $p.Date.Format "JAN 02" | jsonify }},"badge":{{ $badge | jsonify }},"section":{{ $p.Section | jsonify }},"slug":{{ $p.RelPermalink | jsonify }},"cover":{{ with $p.Params.cover }}{{ . | jsonify }}{{ else }}""{{ end }},"eyebrow":{{ with $p.Params.pinnote }}{{ . | jsonify }}{{ else }}""{{ end }}}
+{"title":{{ $p.Title | jsonify | safeJS }},"desc":{{ $desc | jsonify | safeJS }},"date":{{ $p.Date.Format "JAN 02" | jsonify | safeJS }},"badge":{{ $badge | jsonify | safeJS }},"section":{{ $p.Section | jsonify | safeJS }},"slug":{{ $p.RelPermalink | jsonify | safeJS }},"cover":{{ with $p.Params.cover }}{{ . | jsonify | safeJS }}{{ else }}""{{ end }}}
 {{- end }}
 ]
 </script>
 
-<script id="penseesData" type="application/json">{{ with hugo.Data.investigations }}{{ .pensees | jsonify }}{{ else }}[]{{ end }}</script>
+<script id="penseesData" type="application/json">{{ with hugo.Data.investigations }}{{ .pensees | jsonify | safeJS }}{{ else }}[]{{ end }}</script>
 
 <script>
 (function(){
@@ -148,48 +119,29 @@
   var host = document.getElementById('items');
   var TILTS = [-2.2,1.4,1.6,1.8,-1.6,-2.4,2.2,-1.1,2.6,1.2];
   var POSITIONS = [[2,6],[38,2],[70,8],[3,52],[70,46],[40,26],[6,20],[67,70],[38,70],[3,80]];
-  var NOTECLS = ['y','c','p','y','c','p','y','c','p','y'];
+  var NOTECLS = ['y','c','p','y','c'];
 
-  /* pensées from data/investigations.json — fills the wall regardless of post count */
   var penseesRaw = document.getElementById('penseesData');
   var PENSEES = [];
   try { PENSEES = JSON.parse(penseesRaw.textContent); } catch(e) { PENSEES = []; }
-  var NOTES = PENSEES.length ? PENSEES : POSTS.filter(function(p){ return p.eyebrow; });
-  var NCOUNT = Math.max(3, Math.min(5, NOTES.length));
-  var NOTEPOS = [[34,2,175],[20,26,180],[60,2,175],[40,60,180],[70,58,175]];
-
-  /* placeholder "EN COURS" fiche when the wall has fewer than 3 real cases */
-  if (POSTS.length < 3){
-    var ph = document.createElement('div');
-    ph.className = 'item';
-    ph.style.left = '38%'; ph.style.top = '26%'; ph.style.width = '250px';
-    ph.innerHTML =
-      '<span class="pin"></span>' +
-      '<div class="bcard" style="rotate:-1.2deg;background:#ded5ba">' +
-        '<span class="cid">EN COURS · INVESTIGATION</span>' +
-        '<h3 style="opacity:.75">Next case — under intake</h3>' +
-        '<p style="opacity:.65">A new investigation is being untangled. The fiche lands here once the writeup exists.</p>' +
-        '<div class="foot"><span style="letter-spacing:.14em;color:#b0503a">PLACEHOLDER</span><span>—</span></div>' +
-      '</div>';
-    wireHover(ph, -1.2);
-    wireDrag(ph);
-    host.appendChild(ph);
-  }
+  var NOTES = PENSEES;
+  var NCOUNT = Math.min(5, NOTES.length);
+  var NOTEPOS = [[34,4,175],[20,28,180],[60,4,175],[40,62,180],[70,60,175]];
 
   POSTS.forEach(function(p, idx){
     var box = document.createElement('div');
     box.className = 'item';
     box.style.left = POSITIONS[idx % POSITIONS.length][0] + '%';
     box.style.top = POSITIONS[idx % POSITIONS.length][1] + '%';
-    box.style.width = '272px';
+    box.style.width = '230px';
     var tilt = TILTS[idx % TILTS.length];
     box.innerHTML =
       '<span class="pin"></span>' +
-      '<a class="bcard" href="' + p.slug + '" style="rotate:' + tilt + 'deg">' +
-        '<span class="cid">' + (p.badge || '').toUpperCase() + ' · ' + p.date + '</span>' +
+      '<a class="bcard" data-sec="' + p.section + '" href="' + p.slug + '" style="rotate:' + tilt + 'deg">' +
+        '<span class="cid">' + (p.badge || 'FILE') + ' · ' + p.date + '</span>' +
         '<h3>' + p.title + '</h3>' +
         '<p>' + (p.desc || '') + '</p>' +
-        '<div class="foot"><span>' + p.date + '</span><span style="letter-spacing:.1em">' + (p.badge || '').toUpperCase() + '</span></div>' +
+        '<div class="foot"><span>' + (p.section || '').toUpperCase() + '</span><span>' + (p.badge || '') + '</span></div>' +
       '</a>';
     wireHover(box, tilt);
     wireDrag(box);
@@ -216,20 +168,21 @@
     host.appendChild(pb);
   }
 
-  /* sticky notes: data-driven pensées */
+  /* post-its : pensées */
   NOTES.slice(0, NCOUNT).forEach(function(n, i){
     var nb = document.createElement('div');
     nb.className = 'item';
     nb.style.width = NOTEPOS[i][2] + 'px';
     nb.style.left = NOTEPOS[i][0] + '%';
     nb.style.top = NOTEPOS[i][1] + '%';
-    var txt = (typeof n === 'string') ? n : (n.text || n.eyebrow || '');
+    var txt = (typeof n === 'string') ? n : (n.text || '');
     var cls = (n && n.cls) ? n.cls : NOTECLS[i % NOTECLS.length];
     nb.innerHTML =
       '<div class="bnote ' + cls + '" style="rotate:' + TILTS[(i+3) % TILTS.length] + 'deg">' +
         '<div class="ntitle">PENSÉE</div>' + txt +
       '</div>';
     wireHover(nb, TILTS[(i+3) % TILTS.length]);
+    wireDrag(nb);
     host.appendChild(nb);
   });
 
@@ -256,7 +209,6 @@
       var pt = e.touches ? e.touches[0] : e;
       var wantX = pt.clientX - startX + ox;
       var wantY = pt.clientY - startY + oy;
-      item.style.translate = wantX + 'px ' + wantY + 'px';
       var ir = item.getBoundingClientRect(), br = document.getElementById('board').getBoundingClientRect();
       var pad = 8, w = ir.width, h = ir.height;
       var minTx = (br.left + pad) - ir.left, maxTx = (br.right - pad - w) - ir.left;
@@ -276,7 +228,7 @@
     item.addEventListener('mousedown', down);
     item.addEventListener('touchstart', down, {passive:false});
   }
-  /* drop-in */
+
   var items = Array.prototype.slice.call(document.querySelectorAll('#items .item'));
   var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   items.forEach(function(el, i){
@@ -284,12 +236,11 @@
     else setTimeout(function(){ el.classList.add('landed'); }, 220 + i*120);
   });
 
-  /* living red string between related posts (data: threads) */
+  /* ficelle rouge vivante : chaîne des fiches + éventail vers les pensées */
   var cv = document.getElementById('stringCv');
   var board = document.getElementById('board');
   var ctx = cv.getContext('2d');
   var t = 0, lift = 22, liftTarget = 22;
-  var THREADS = JSON.parse(document.querySelector('[data-threads]') ? document.querySelector('[data-threads]').dataset.threads : 'null') || [];
 
   function pinOf(box){
     var r = board.getBoundingClientRect(), b = box.getBoundingClientRect();
@@ -298,7 +249,7 @@
       var pr = pin.getBoundingClientRect();
       return { x: pr.left - r.left + pr.width/2, y: pr.top - r.top + pr.height/2 };
     }
-    return { x: b.left - r.left + b.width/2, y: b.top - r.top + 8 };
+    return { x: b.left - r.left + b.width/2, y: b.top - r.top + 6 };
   }
   function draw(){
     var dpr = Math.min(devicePixelRatio||1, 2);
@@ -307,23 +258,28 @@
     if (cv.width !== W*dpr){ cv.width = W*dpr; cv.height = H*dpr; }
     ctx.setTransform(dpr,0,0,dpr,0,0);
     ctx.clearRect(0,0,W,H);
-    var pinned = Array.prototype.slice.call(document.querySelectorAll('#items .item')).filter(function(b){ return b.querySelector('.pin'); });
-    if (pinned.length < 2 || !THREADS.length) return;
-    var pts = pinned.map(pinOf);
+    var all = Array.prototype.slice.call(document.querySelectorAll('#items .item'));
+    var fiches = all.filter(function(b){ return b.querySelector('.bcard'); });
+    var notes  = all.filter(function(b){ return b.querySelector('.bnote'); });
+    var pairs = [];
+    for (var i=0;i<fiches.length-1;i++){ pairs.push([fiches[i], fiches[i+1]]); }
+    if (fiches.length && notes.length){ notes.slice(0, 2).forEach(function(n){ pairs.push([fiches[0], n]); }); }
+    if (!pairs.length) return;
     ctx.lineWidth = 1.5; ctx.lineCap = 'round';
     ctx.strokeStyle = 'rgba(194,46,34,.78)';
     ctx.shadowColor = 'rgba(194,46,34,.35)'; ctx.shadowBlur = 5;
-    THREADS.forEach(function(pair, pi){
-      var a = pts[pair[0]], b = pts[pair[1]];
+    pairs.forEach(function(pair, pi){
+      var a = pinOf(pair[0]), b = pinOf(pair[1]);
       if (!a || !b) return;
       var sag = lift + Math.sin(t*1.3 + pi)*3;
       var mx = (a.x+b.x)/2, my = Math.max(a.y,b.y) + sag;
       ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.quadraticCurveTo(mx, my, b.x, b.y); ctx.stroke();
-      [a,b].forEach(function(p2){
-        ctx.beginPath(); ctx.arc(p2.x, p2.y, 2.6, 0, 7);
-        ctx.fillStyle = '#a81f15'; ctx.fill();
-      });
+      ctx.beginPath(); ctx.arc(b.x, b.y, 2.6, 0, 7); ctx.fillStyle = '#a81f15'; ctx.fill();
     });
+    if (fiches.length){
+      var a = pinOf(fiches[0]);
+      ctx.beginPath(); ctx.arc(a.x, a.y, 2.6, 0, 7); ctx.fillStyle = '#a81f15'; ctx.fill();
+    }
     ctx.shadowBlur = 0;
   }
   var reduced2 = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -336,7 +292,7 @@
   }
   if (!reduced2){ requestAnimationFrame(tick); } else { draw(); }
   addEventListener('resize', draw);
-  setTimeout(draw, 400);
+  setTimeout(draw, 500);
 })();
 </script>
 {{- end }}
