@@ -6,11 +6,6 @@
 .stat{display:inline-flex;align-items:center;gap:9px;font-family:var(--fm);font-size:11px;color:var(--gold2);
   border:1px solid rgba(217,166,33,.35);background:rgba(217,166,33,.09);padding:7px 13px;border-radius:6px}
 .stat i{width:7px;height:7px;border-radius:50%;background:var(--gold2)}
-.novacorner{position:fixed;left:-40px;bottom:-30px;width:430px;height:auto;pointer-events:none;transform:scaleX(-1);visibility:visible;opacity:.85;
-  -webkit-mask-image:radial-gradient(ellipse 50% 55% at 50% 50%, #000 34%, transparent 72%);
-  mask-image:radial-gradient(ellipse 50% 55% at 50% 50%, #000 34%, transparent 72%);
-  animation:novadrift 18s ease-in-out infinite alternate}
-.novacorner img{width:100%;height:auto;mix-blend-mode:screen;filter:brightness(.72) saturate(1.05)}
 @keyframes novadrift{from{transform:translateY(0) scale(1)}to{transform:translateY(-24px) scale(1.04)}}
 /* board polish: larger items area, richer shadows */
 .board{min-height:640px;box-shadow:inset 0 0 0 1px var(--line), inset 0 4px 44px rgba(0,0,0,.55), 0 24px 60px -30px rgba(0,0,0,.7)}
@@ -29,16 +24,15 @@
 .casestrip .t{font-family:var(--fd);font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.35}
 .casestrip a:hover .t{color:var(--gold2)}
 @media(max-width:740px){
-  .novacorner{width:270px;left:-25%}
-  .casestrip{grid-template-columns:1fr}
+    .casestrip{grid-template-columns:1fr}
   .casestrip a{border-right:none;border-bottom:1px solid var(--line)}
 }
 /* board hologram: nova.jpg fused inside the board */
-.boardsky{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:10px}
-.boardsky img{position:absolute;right:-50px;bottom:-45px;width:560px;height:auto;max-width:none;
-  mix-blend-mode:screen;filter:brightness(.7) contrast(1.05) saturate(1.05);
-  -webkit-mask-image:radial-gradient(ellipse 62% 62% at 70% 84%, #000 30%, transparent 75%);
-  mask-image:radial-gradient(ellipse 62% 62% at 70% 84%, #000 30%, transparent 75%);
+.boardsky{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:10px;z-index:0}
+.boardsky img{position:absolute;right:-120px;top:-80px;width:600px;height:auto;max-width:none;opacity:.55;
+  mix-blend-mode:screen;filter:brightness(.55) contrast(1.04) saturate(1.02);
+  -webkit-mask-image:radial-gradient(ellipse 55% 60% at 62% 30%, #000 28%, transparent 72%);
+  mask-image:radial-gradient(ellipse 55% 60% at 62% 30%, #000 28%, transparent 72%);
   animation:holo-drift 16s ease-in-out infinite alternate}
 /* case header stats */
 .cstat{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:13px 16px}
@@ -110,8 +104,6 @@
     </aside>
   </div>
 
-  <!-- nova corner ambience -->
-  <div class="novacorner" aria-hidden="true"><img src="/nova.jpg" alt=""></div>
 
   {{ with after 10 .Pages }}
   <section style="margin-top:26px">
@@ -165,6 +157,24 @@
   var NOTES = PENSEES.length ? PENSEES : POSTS.filter(function(p){ return p.eyebrow; });
   var NCOUNT = Math.max(3, Math.min(5, NOTES.length));
   var NOTEPOS = [[34,2,175],[20,26,180],[60,2,175],[40,60,180],[70,58,175]];
+
+  /* placeholder "EN COURS" fiche when the wall has fewer than 3 real cases */
+  if (POSTS.length < 3){
+    var ph = document.createElement('div');
+    ph.className = 'item';
+    ph.style.left = '38%'; ph.style.top = '26%'; ph.style.width = '250px';
+    ph.innerHTML =
+      '<span class="pin"></span>' +
+      '<div class="bcard" style="rotate:-1.2deg;background:#ded5ba">' +
+        '<span class="cid">EN COURS · INVESTIGATION</span>' +
+        '<h3 style="opacity:.75">Next case — under intake</h3>' +
+        '<p style="opacity:.65">A new investigation is being untangled. The fiche lands here once the writeup exists.</p>' +
+        '<div class="foot"><span style="letter-spacing:.14em;color:#b0503a">PLACEHOLDER</span><span>—</span></div>' +
+      '</div>';
+    wireHover(ph, -1.2);
+    wireDrag(ph);
+    host.appendChild(ph);
+  }
 
   POSTS.forEach(function(p, idx){
     var box = document.createElement('div');
