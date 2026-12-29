@@ -141,7 +141,15 @@
 
   var host = document.getElementById('items');
   var TILTS = [-2.2,1.4,1.6,1.8,-1.6,-2.4,2.2,-1.1,2.6,1.2];
-  var POSITIONS = [[2,6],[38,2],[70,8],[3,52],[70,46],[40,26],[6,20],[67,70],[38,70],[3,80]];
+  /* random scatter per reload: grid slots shuffled + jitter */
+  function scatter(n, cols, rand){
+    var slots = [];
+    for (var c=0;c<cols;c++) for (var r=0;r<Math.ceil(n/cols)+1;r++) slots.push([c,r]);
+    /* Fisher-Yates with provided rand */
+    for (var i=slots.length-1;i>0;i--){ var j=Math.floor(rand()* (i+1)); var tmp=slots[i]; slots[i]=slots[j]; slots[j]=tmp; }
+    return slots.slice(0, n);
+  }
+  var POSITIONS = scatter(10, 3, Math.random).map(function(s){ return [s[0], s[1]]; });
   var NOTECLS = ['y','c','p','y','c'];
 
   var penseesRaw = document.getElementById('penseesData');
@@ -149,13 +157,14 @@
   try { PENSEES = JSON.parse(penseesRaw.textContent); } catch(e) { PENSEES = []; }
   var NOTES = PENSEES;
   var NCOUNT = Math.min(5, NOTES.length);
-  var NOTEPOS = [[34,4,175],[20,28,180],[60,4,175],[40,62,180],[70,60,175]];
+  var NOTEPOS = scatter(5, 4, Math.random).map(function(s){ return [5 + s[0]*24 + Math.random()*6, 3 + s[1]*19 + Math.random()*8, 175]; });
 
   POSTS.forEach(function(p, idx){
     var box = document.createElement('div');
     box.className = 'item';
-    box.style.left = POSITIONS[idx % POSITIONS.length][0] + '%';
-    box.style.top = POSITIONS[idx % POSITIONS.length][1] + '%';
+    var sv = POSITIONS[idx % POSITIONS.length];
+    box.style.left = (6 + sv[0] * 30 + Math.random() * 7) + '%';   /* 6-75% */
+    box.style.top  = (4 + sv[1] * 21 + Math.random() * 8) + '%';   /* 4-70% */
     box.style.width = '230px';
     var tilt = TILTS[idx % TILTS.length];
     box.innerHTML =
