@@ -29,10 +29,10 @@
 }
 /* board hologram: nova.jpg fused inside the board */
 .boardsky{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:10px;z-index:0}
-.boardsky img{position:absolute;right:-60px;top:-30px;width:620px;height:auto;max-width:none;opacity:.9;
+.boardsky img{position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);width:640px;height:auto;max-width:none;opacity:.9;
   mix-blend-mode:screen;filter:brightness(.8) contrast(1.02) saturate(1.04);
-  -webkit-mask-image:radial-gradient(ellipse 58% 62% at 60% 35%, #000 52%, transparent 82%);
-  mask-image:radial-gradient(ellipse 58% 62% at 60% 35%, #000 52%, transparent 82%);
+  -webkit-mask-image:radial-gradient(ellipse 60% 64% at 50% 50%, #000 48%, transparent 80%);
+  mask-image:radial-gradient(ellipse 60% 64% at 50% 50%, #000 48%, transparent 80%);
   animation:holo-drift 16s ease-in-out infinite alternate}
 /* case header stats */
 .cstat{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:13px 16px}
