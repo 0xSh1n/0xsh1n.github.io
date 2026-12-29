@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Investigations — Sh1n Chronicles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Caveat:wght@500;600;700&family=Special+Elite&display=swap">
+<style>
+:root{
+  color-scheme:dark;
+  --gold:#d9a621; --gold-light:#f3cf5f;
+  --blood:#c62b38; --green:#45c07a; --red:#e5484d; --teal:#3fa0a8;
+  --bg:#05070c; --panel:#0a0e18; --card:#0f1524;
+  --line:#1a2236; --line-2:#28324e;
+  --ink:#e2e9f4; --muted:#8792a8; --faint:#57627a;
+  --fd:'Space Grotesk',sans-serif; --fb:'Inter',sans-serif;
+  --fm:'JetBrains Mono',monospace; --hand:'Caveat',cursive; --type:'Special Elite',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  min-height:100svh;
+  background:
+    radial-gradient(1000px 540px at 50% -140px, rgba(217,166,33,.16), transparent 70%),
+    radial-gradient(800px 480px at 100% 110%, rgba(198,43,56,.12), transparent 62%),
+    var(--bg);
+  color:var(--ink); font-family:var(--fb); line-height:1.55;
+  overflow-x:clip;
+}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--gold);color:#0a0e18}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* ——— holographic backdrop ——— */
+.quasar-img,.quasar-core,.stars{pointer-events:none;position:fixed;inset:0;z-index:0}
+.quasar-img{
+  inset:-12%;
+  background:url('nova.jpg') no-repeat center 30% / 1150px auto;
+  mix-blend-mode:screen; opacity:.5;
+  -webkit-mask-image:radial-gradient(circle at 50% 36%, #000 18%, transparent 66%);
+  mask-image:radial-gradient(circle at 50% 36%, #000 18%, transparent 66%);
+  animation:drift 32s ease-in-out infinite alternate;
+}
+@keyframes drift{from{transform:translate3d(-1.5%,-1%,0) scale(1)}to{transform:translate3d(1.5%,1.5%,0) scale(1.04)}}
+.quasar-core{
+  left:50%;top:36%;inset:auto;width:9px;height:9px;transform:translate(-50%,-50%);
+  border-radius:50%;background:var(--gold-light);
+  box-shadow:0 0 28px 8px rgba(243,207,95,.5),0 0 110px 46px rgba(217,166,33,.16);
+  animation:core 4.2s ease-in-out infinite;
+}
+@keyframes core{0%,100%{opacity:.65}50%{opacity:1}}
+.stars i{position:absolute;border-radius:50%;background:var(--gold-light);opacity:0;
+  animation:twinkle var(--d) linear infinite;animation-delay:var(--dl)}
+.stars i.white{background:#cfe0ff}
+@keyframes twinkle{0%,100%{opacity:0}50%{opacity:.85}}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px;position:relative;z-index:2}
+
+/* ——— header ——— */
+header{position:sticky;top:0;z-index:40;background:rgba(6,8,14,.82);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;height:56px;gap:16px}
+.logo{font-family:var(--fm);font-weight:700;font-size:14px;color:var(--ink)}
+.logo em{font-style:normal;color:var(--gold-light)}
+.navr{margin-left:auto;display:flex;gap:4px;font-family:var(--fm);font-size:12.5px}
+.navr a{color:var(--muted);padding:6px 11px;border-radius:5px;transition:.15s}
+.navr a:hover{color:var(--ink);background:var(--card)}
+
+/* ——— intro ——— */
+.intro{padding:56px 0 8px}
+.kick{font-family:var(--type);font-size:12px;letter-spacing:.22em;color:var(--gold-light)}
+h1{font-family:var(--fd);font-weight:700;font-size:clamp(34px,5vw,54px);letter-spacing:-.02em;line-height:1.02;
+  margin-top:14px;color:var(--ink)}
+h1 .grad{background:linear-gradient(100deg,var(--gold-light),var(--gold) 70%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{max-width:62ch;color:var(--muted);font-size:15.5px;margin-top:18px}
+.lede strong{color:var(--ink);font-weight:600}
+.meta{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;flex-wrap:wrap;
+  margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}
+.stats{display:flex;gap:34px}
+.stat b{display:block;font-family:var(--fm);font-weight:500;font-size:24px;color:var(--gold-light);line-height:1}
+.stat span{display:block;font-family:var(--type);font-size:9px;letter-spacing:.18em;color:var(--faint);margin-top:6px;text-transform:uppercase}
+.scope{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.scope .kick{font-family:var(--type);font-size:10px;color:var(--faint);letter-spacing:.2em;margin-right:6px}
+.chip{font-family:var(--fm);font-size:11px;letter-spacing:.04em;color:var(--ink);background:rgba(217,166,33,.07);
+  border:1px solid rgba(217,166,33,.22);padding:4px 11px;border-radius:5px;transition:.18s}
+.chip:hover{border-color:var(--gold);color:var(--gold-light)}
+
+/* ——— section + badge colors ——— */
+.s-investigations{color:var(--blood)} .s-labs{color:var(--gold)} .s-intel{color:var(--teal)} .s-off-duty{color:var(--green)}
+.b-critical{background:var(--red)} .b-high{background:var(--blood)} .b-medium{background:var(--gold)} .b-result{background:var(--green)}
+
+/* ——— board ——— */
+.board{position:relative;margin-top:34px;border-radius:14px;overflow:hidden;border:1px solid var(--line);
+  background:
+    radial-gradient(640px 280px at 50% -40px, rgba(217,166,33,.07), transparent 65%),
+    linear-gradient(180deg, rgba(10,14,24,.55), rgba(5,7,12,.2)), #070b14;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.03), inset 0 0 70px rgba(0,0,0,.5),
+    0 0 0 1px rgba(217,166,33,.06), 0 36px 90px -44px rgba(0,0,0,.9)}
+.board::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(40,50,78,.20) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(40,50,78,.20) 1px,transparent 1px);
+  background-size:44px 44px;
+  -webkit-mask-image:radial-gradient(120% 92% at 50% 40%,#000 32%,transparent 82%);
+  mask-image:radial-gradient(120% 92% at 50% 40%,#000 32%,transparent 82%)}
+.board.live{min-height:1420px}
+.board-stamp{position:relative;z-index:6;display:flex;justify-content:space-between;align-items:center;
+  gap:12px;padding:16px 20px 6px;font-family:var(--type);font-size:9px;letter-spacing:.22em;
+  color:var(--faint);flex-wrap:wrap}
+.board-stamp .on{color:var(--gold-light)}
+.board-stamp .hint{font-family:var(--fm);font-size:9.5px;letter-spacing:.12em;color:var(--faint)}
+
+.scan{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.scan::before{content:'';position:absolute;left:0;right:0;height:130px;top:-130px;
+  background:linear-gradient(180deg,transparent,rgba(217,166,33,.055),transparent);
+  animation:scan 8s linear infinite}
+@keyframes scan{to{top:100%}}
+
+#thread{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
+
+/* ——— evidence panel ——— */
+.card,.note{cursor:grab;user-select:none}
+.board.live .card,.board.live .note{position:absolute;touch-action:none}
+.card{width:300px;background:var(--card);border:1px solid var(--line-2);border-radius:10px;
+  padding:16px 18px 16px;box-shadow:0 1px 2px rgba(0,0,0,.4),0 18px 40px -20px rgba(0,0,0,.8);
+  transition:box-shadow .28s,border-color .28s,scale .28s}
+.card::before{content:'';position:absolute;inset:0;border-radius:10px;pointer-events:none;
+  background:
+    linear-gradient(var(--gold),var(--gold)) 0 0/13px 1px,
+    linear-gradient(var(--gold),var(--gold)) 0 0/1px 13px,
+    linear-gradient(var(--gold),var(--gold)) 100% 0/13px 1px,
+    linear-gradient(var(--gold),var(--gold)) 100% 0/1px 13px,
+    linear-gradient(var(--gold),var(--gold)) 0 100%/13px 1px,
+    linear-gradient(var(--gold),var(--gold)) 0 100%/1px 13px,
+    linear-gradient(var(--gold),var(--gold)) 100% 100%/13px 1px,
+    linear-gradient(var(--gold),var(--gold)) 100% 100%/1px 13px;
+  background-repeat:no-repeat;opacity:.5}
+.card:hover{border-color:rgba(217,166,33,.55);
+  box-shadow:0 0 0 1px rgba(217,166,33,.28),0 0 40px -8px rgba(217,166,33,.32),
+    0 22px 50px -22px rgba(0,0,0,.85);scale:1.015}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cid{font-family:var(--type);font-size:9.5px;letter-spacing:.14em}
+.badge{font-family:var(--fm);font-size:9px;font-weight:700;letter-spacing:.12em;color:#fff;
+  padding:3px 9px;border-radius:3px;box-shadow:0 0 16px -5px rgba(0,0,0,.6)}
+.card h2{font-family:var(--fd);font-weight:600;font-size:17px;letter-spacing:-.01em;line-height:1.25;
+  color:var(--ink);margin:12px 0 10px;text-wrap:balance}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:11px}
+.tags span{font-family:var(--fm);font-size:9.5px;letter-spacing:.04em;color:var(--gold-light);
+  border:1px solid rgba(217,166,33,.26);background:rgba(217,166,33,.06);padding:2px 8px;border-radius:4px}
+.card .desc{color:var(--muted);font-size:12.5px;line-height:1.58}
+.card-foot{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);
+  font-family:var(--fm);font-size:9px;letter-spacing:.12em;color:var(--faint);
+  display:flex;justify-content:space-between;align-items:center}
+.card-foot .sect{color:var(--muted)}
+
+/* ——— pins ——— */
+.pin{position:absolute;top:-9px;left:50%;width:16px;height:16px;transform:translateX(-50%);z-index:6;border-radius:50%;
+  background:radial-gradient(circle at 35% 28%,#ffdf96,#cf9833 55%,#7a5514);
+  box-shadow:0 2px 4px rgba(0,0,0,.55),0 0 12px rgba(217,166,33,.45)}
+.note .pin{background:radial-gradient(circle at 35% 28%,#eef3ff,#8f9cb8 55%,#3e4860);
+  box-shadow:0 2px 4px rgba(0,0,0,.55)}
+.pin.s-inv{background:radial-gradient(circle at 35% 28%,#ff9fb4,#d9546e 55%,#75172b)}
+.pin.s-lab{background:radial-gradient(circle at 35% 28%,#ffdf96,#cf9833 55%,#7a5514)}
+.pin.s-int{background:radial-gradient(circle at 35% 28%,#8fd8dc,#3f9aa0 55%,#145056)}
+.pin.s-off{background:radial-gradient(circle at 35% 28%,#8df2b6,#3fae6e 55%,#14522e)}
+
+/* ——— post-its ——— */
+.note{width:206px;padding:15px 16px 24px;border-radius:3px;
+  font-family:var(--hand);font-size:17.5px;font-weight:600;line-height:1.35;
+  box-shadow:0 2px 5px rgba(0,0,0,.4),0 18px 28px -14px rgba(0,0,0,.7);
+  transition:box-shadow .28s,scale .28s}
+.note::after{content:'';position:absolute;right:0;bottom:0;width:24px;height:22px;
+  background:linear-gradient(315deg,rgba(0,0,0,.22),transparent 60%)}
+.note .nnum{position:absolute;top:9px;right:11px;font-family:var(--fm);font-size:9px;
+  letter-spacing:.1em;opacity:.55;font-weight:400}
+.note code{font-family:var(--fm);font-size:.78em;font-weight:500;padding:1px 4px;border-radius:3px;
+  background:rgba(0,0,0,.10);letter-spacing:-.01em}
+.note.y{background:linear-gradient(165deg,#f7d557,#efbf2e);color:#3a2c05;--glow:rgba(243,207,95,.5)}
+.note.b{background:linear-gradient(165deg,#5fb0f2,#3f88d6);color:#082743;--glow:rgba(95,170,238,.5)}
+.note.p{background:linear-gradient(165deg,#f587b0,#e65c8f);color:#46102c;--glow:rgba(242,123,165,.5)}
+.note:hover{box-shadow:0 0 0 1px rgba(255,255,255,.22),0 0 30px -4px var(--glow),
+  0 20px 36px -14px rgba(0,0,0,.75);scale:1.05}
+
+.card.dragging,.note.dragging{z-index:60;cursor:grabbing}
+
+/* ——— archive ——— */
+.archive{margin-top:74px;padding-top:34px;border-top:1px solid var(--line)}
+.archive-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.archive-head h2{font-family:var(--fd);font-size:26px;font-weight:600;letter-spacing:-.01em;color:var(--ink);margin-top:8px}
+.archive-head .count{font-family:var(--fm);font-size:11px;color:var(--faint);letter-spacing:.1em}
+.files{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel);
+  box-shadow:0 0 0 1px rgba(217,166,33,.05),0 30px 70px -50px rgba(0,0,0,.9)}
+.file{position:relative;display:flex;align-items:center;gap:20px;padding:16px 24px;
+  border-bottom:1px solid var(--line);transition:background .16s}
+.file:last-child{border-bottom:none}
+.file::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:transparent;transition:.18s}
+.file:hover{background:#10192b}
+.file:hover::before{background:var(--gold)}
+.file .fnum{font-family:var(--fm);font-size:11px;color:var(--faint);min-width:46px;letter-spacing:.08em;flex:none}
+.fmain{min-width:0;flex:1}
+.ftitle{font-family:var(--fd);font-size:16px;font-weight:600;color:var(--ink);line-height:1.35}
+.file:hover .ftitle{color:var(--gold-light)}
+.fsub{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:7px;font-family:var(--fm);font-size:10px}
+.fsect{letter-spacing:.12em;font-weight:700}
+.fbadge{letter-spacing:.12em;font-weight:700;padding:2px 7px;border-radius:3px;color:#fff}
+.fdate{color:var(--faint);letter-spacing:.1em}
+.ftags{color:var(--muted)}
+
+/* ——— footer ——— */
+footer{margin-top:70px;border-top:1px solid var(--line);background:#080d18;padding:30px 0 44px}
+.frow{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  font-family:var(--fm);font-size:11px;color:var(--faint)}
+.frow .ok{color:var(--green)}
+.links{display:flex;gap:16px}.links a{color:var(--muted)}.links a:hover{color:var(--gold)}
+
+/* ——— responsive + reduced motion ——— */
+@media(max-width:759px),(hover:none){
+  .card,.note{position:static!important;width:100%!important;left:auto!important;top:auto!important;
+    rotate:0deg!important;margin-bottom:18px}
+  .board.live{min-height:0}
+  .board{padding:20px 16px}
+  .board-stamp{padding:2px 2px 14px}
+  #thread{display:none}
+  .meta{align-items:flex-start;flex-direction:column;gap:20px}
+  .stats{gap:24px}
+  .file{gap:12px;padding:14px 16px}
+  .file .fnum{min-width:32px}
+}
+@media(prefers-reduced-motion:reduce){
+  .quasar-img,.quasar-core{animation:none}
+  .stars i{animation:none;opacity:.35}
+  .scan::before{animation:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="quasar-img" aria-hidden="true"></div>
+<div class="quasar-core" aria-hidden="true"></div>
+<div class="stars" id="stars" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#">sh1n<em>/</em>chronicles</a>
+    <nav class="navr"><a href="#archive">archive</a><a href="#">about</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <div class="kick">◆ DFIR / MEMORY FORENSICS</div>
+    <h1>Investig<span class="grad">ations</span></h1>
+    <p class="lede">
+      Memory forensics and early reverse engineering. I'm <strong>still learning the low-level parts</strong> — this board is where I pin what I've pulled apart, and what I haven't yet.
+    </p>
+    <div class="meta">
+      <div class="stats">
+        <div class="stat"><b>7</b><span>case files</span></div>
+        <div class="stat"><b>16</b><span>tags</span></div>
+        <div class="stat"><b>5</b><span>field notes</span></div>
+      </div>
+      <div class="scope">
+        <span class="kick">SECTIONS</span>
+        <span class="chip s-investigations">investigations</span>
+        <span class="chip s-labs">labs</span>
+        <span class="chip s-intel">intel</span>
+        <span class="chip s-off-duty">off-duty</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="board" id="board" aria-label="Investigation evidence board">
+    <div class="board-stamp">
+      <span class="on">◆ INVESTIGATION BOARD — 7 PANELS</span>
+      <span class="hint">drag a panel — the thread follows</span>
+    </div>
+    <div class="scan" aria-hidden="true"></div>
+    <canvas id="thread" aria-hidden="true"></canvas>
+    <div id="items"></div>
+  </section>
+
+  <section class="archive" id="archive">
+    <div class="archive-head">
+      <div>
+        <div class="kick">◆ CASE FILES</div>
+        <h2>Complete Archive</h2>
+      </div>
+      <span class="count">7 FILES · OLDEST FIRST BELOW</span>
+    </div>
+    <div class="files" id="files"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap frow">
+    <span><span class="ok">●</span> sh1n chronicles — DFIR analyst, reverse engineering beginner, writing in public.</span>
+    <div class="links"><a href="#">rss</a><a href="#">github</a><a href="#">x</a><a href="#">mail</a></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  var SECT = { investigations:'INVESTIGATIONS', labs:'LABS', intel:'INTEL', 'off-duty':'OFF-DUTY' };
+  var PIN = { investigations:'s-inv', labs:'s-lab', intel:'s-int', 'off-duty':'s-off' };
+
+  var PANELS = [
+    {id:'p1', section:'off-duty', badge:'result', date:'JUL 03', tags:['anime','manga','review'],
+     title:'One Piece: A Retrospective on Ambition and Execution',
+     desc:"Finishing One Piece after 25+ years of serialization. What this series taught me about long-form storytelling, character arcs, and why pacing matters more than you think.",
+     fx:0.50, fy:0.015, tilt:0},
+    {id:'p2', section:'labs', badge:'critical', date:'JUL 02', tags:['malware','windows','loader'],
+     title:'Reflective PE Loaders: Same Trick, Five Disguises',
+     desc:"Four droppers, one shellcode stager, and the same PEB-walking trick wearing different clothes. A side-by-side breakdown of what actually changes between samples — and what doesn't.",
+     fx:0.24, fy:0.16, tilt:-1.4},
+    {id:'p3', section:'investigations', badge:'high', date:'JUL 01', tags:['dfir','memory','windows'],
+     title:'Memory Forensics: Kernel Object Tracking',
+     desc:'Extracting every artifact from kernel memory. Handle tables, process structures, and what persists after a process dies.',
+     fx:0.76, fy:0.18, tilt:1.6},
+    {id:'p4', section:'intel', badge:'high', date:'JUN 26', tags:['intel','threat'],
+     title:'Threat Intelligence: TTPs vs Indicators',
+     desc:'Building actionable intelligence from raw indicators. Structuring data that survives evasion and pays off in detection.',
+     fx:0.24, fy:0.40, tilt:1.2},
+    {id:'p5', section:'labs', badge:'high', date:'JUN 24', tags:['dfir','active-directory','adcs'],
+     title:'ESC15 in the Wild: Walking an ADCS Template to Domain Admin',
+     desc:'Abusing a vulnerable certificate template to escalate from domain user to Domain Admin — and the exact log artifacts that would have caught it.',
+     fx:0.76, fy:0.44, tilt:-1.8},
+    {id:'p6', section:'labs', badge:'high', date:'JUN 15', tags:['malware','c2','network'],
+     title:'Havoc C2: Decrypting the Wire Format From a Cold PCAP',
+     desc:'Recovering the full C2 traffic structure from a cold capture with no memory dump and no key on disk. The wire format, byte by byte.',
+     fx:0.24, fy:0.64, tilt:1.6},
+    {id:'p7', section:'labs', badge:'medium', date:'JUN 06', tags:['ctf','writeup'],
+     title:'Building NeuralDump: Designing a Box Around a Real Memory Leak',
+     desc:'Notes from turning a real-world memory disclosure bug into a Proving Grounds machine — including the three exploit chains I built and threw away.',
+     fx:0.76, fy:0.68, tilt:-1.2}
+  ];
+
+  var NOTES = [
+    {id:'n1', cls:'y', body:"relire l'OID injecté dans les <code>Event 4887</code> — template legacy", fx:0.48, fy:0.30, tilt:-2.6},
+    {id:'n2', cls:'b', body:"<code>Volatility 3</code> — timelines vs plugins <code>windows.*</code>", fx:0.93, fy:0.06, tilt:2.4},
+    {id:'n3', cls:'p', body:"pool tag <code>!pdrvobj</code> : qu'est-ce que ça traque, vraiment ?", fx:0.52, fy:0.19, tilt:-2},
+    {id:'n4', cls:'y', body:"<code>AMSI</code> patch @ <code>0x7ffa</code> — re-dériver le hook", fx:0.07, fy:0.06, tilt:2.8},
+    {id:'n5', cls:'b', body:"écrire la sigma rule <code>4887</code> qui aurait tout attrapé", fx:0.50, fy:0.60, tilt:-1.6}
+  ];
+
+  var THREADS = [
+    ['p1','p2'],['p2','p3'],['p3','p4'],['p4','p5'],['p5','p6'],['p6','p7'],
+    ['n1','p5'],['n2','p3'],['n3','p3'],['n4','p2'],['n5','p5']
+  ];
+
+  var board = document.getElementById('board');
+  var itemsHost = document.getElementById('items');
+  var filesHost = document.getElementById('files');
+  var cv = document.getElementById('thread');
+  var ctx = cv.getContext('2d');
+  var stars = document.getElementById('stars');
+
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = matchMedia('(pointer: fine)').matches;
+  var wide = matchMedia('(min-width: 760px)').matches;
+  var interactive = fine && wide;
+
+  /* particles */
+  for (var pi = 0; pi < 62; pi++){
+    var s = document.createElement('i');
+    var sz = (Math.random()*2 + 0.6).toFixed(1);
+    s.style.width = sz + 'px';
+    s.style.height = sz + 'px';
+    s.style.left = (Math.random()*100).toFixed(2) + '%';
+    s.style.top = (Math.random()*100).toFixed(2) + '%';
+    s.style.setProperty('--d', (Math.random()*6 + 3).toFixed(2) + 's');
+    s.style.setProperty('--dl', (Math.random()*6).toFixed(2) + 's');
+    if (Math.random() < 0.3) s.className = 'white';
+    stars.appendChild(s);
+  }
+
+  /* render panels */
+  function pad3(n){ return ('00' + n).slice(-3); }
+
+  PANELS.forEach(function(p, i){
+    var num = pad3(i + 1);
+    var el = document.createElement('article');
+    el.className = 'card draggable';
+    el.id = p.id;
+    el.dataset.fx = p.fx; el.dataset.fy = p.fy;
+    el.style.rotate = p.tilt + 'deg';
+    el.innerHTML =
+      '<span class="pin ' + PIN[p.section] + '"></span>' +
+      '<div class="card-top">' +
+        '<span class="cid ' + 's-' + p.section + '">' + SECT[p.section] + ' · ' + num + '</span>' +
+        '<span class="badge ' + 'b-' + p.badge + '">' + p.badge.toUpperCase() + '</span>' +
+      '</div>' +
+      '<h2>' + p.title + '</h2>' +
+      '<div class="tags">' + p.tags.map(function(t){ return '<span>' + t + '</span>'; }).join('') + '</div>' +
+      '<p class="desc">' + p.desc + '</p>' +
+      '<div class="card-foot"><span>' + p.date + '</span><span class="sect">' + SECT[p.section] + '</span></div>';
+    itemsHost.appendChild(el);
+  });
+
+  /* render notes */
+  NOTES.forEach(function(n, i){
+    var el = document.createElement('div');
+    el.className = 'note draggable ' + n.cls;
+    el.id = n.id;
+    el.dataset.fx = n.fx; el.dataset.fy = n.fy;
+    el.style.rotate = n.tilt + 'deg';
+    el.innerHTML = '<span class="pin"></span><span class="nnum">' + pad3(i + 1) + '</span>' + n.body;
+    itemsHost.appendChild(el);
+  });
+
+  /* render archive */
+  PANELS.forEach(function(p, i){
+    var row = document.createElement('div');
+    row.className = 'file';
+    row.innerHTML =
+      '<span class="fnum">' + pad3(i + 1) + '</span>' +
+      '<div class="fmain">' +
+        '<div class="ftitle">' + p.title + '</div>' +
+        '<div class="fsub">' +
+          '<span class="fsect ' + 's-' + p.section + '">' + SECT[p.section] + '</span>' +
+          '<span class="fbadge ' + 'b-' + p.badge + '">' + p.badge.toUpperCase() + '</span>' +
+          '<span class="fdate">' + p.date + '</span>' +
+          '<span class="ftags">' + p.tags.join(' · ') + '</span>' +
+        '</div>' +
+      '</div>';
+    filesHost.appendChild(row);
+  });
+
+  var draggables = Array.prototype.slice.call(document.querySelectorAll('.draggable'));
+  var state = {};
+  var W = 0, H = 0;
+
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+
+  function layout(){
+    W = board.clientWidth; H = board.clientHeight;
+    draggables.forEach(function(el){
+      var fx = parseFloat(el.dataset.fx), fy = parseFloat(el.dataset.fy);
+      var w = el.offsetWidth, h = el.offsetHeight;
+      var x = clamp(fx*W - w/2, 10, W - w - 10);
+      var y = clamp(fy*H, 10, H - h - 10);
+      state[el.id] = { x: x, y: y };
+      el.style.left = x + 'px';
+      el.style.top = y + 'px';
+    });
+  }
+
+  function resize(){
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = board.clientWidth; H = board.clientHeight;
+    cv.width = W*dpr; cv.height = H*dpr;
+    cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function pinOf(id){
+    var el = document.getElementById(id);
+    var st = state[id];
+    if (!el || !st) return null;
+    return { x: st.x + el.offsetWidth/2, y: st.y };
+  }
+
+  function quad(p0, c, p1, t){
+    var mt = 1 - t;
+    return {
+      x: mt*mt*p0.x + 2*mt*t*c.x + t*t*p1.x,
+      y: mt*mt*p0.y + 2*mt*t*c.y + t*t*p1.y
+    };
+  }
+
+  function draw(t){
+    ctx.clearRect(0, 0, W, H);
+    THREADS.forEach(function(pair, i){
+      var a = pinOf(pair[0]), b = pinOf(pair[1]);
+      if (a && b) drawThread(a, b, i, t);
+    });
+  }
+
+  function drawThread(a, b, idx, t){
+    var dx = b.x - a.x, dy = b.y - a.y;
+    var len = Math.sqrt(dx*dx + dy*dy) || 1;
+    var sag = Math.min(50, len*0.16);
+    var mx = (a.x + b.x)/2, my = (a.y + b.y)/2;
+    var cx = mx - dy/len*sag, cy = my + dx/len*sag;
+
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(a.x, a.y);
+    ctx.quadraticCurveTo(cx, cy, b.x, b.y);
+    ctx.strokeStyle = 'rgba(198,43,56,0.42)';
+    ctx.lineWidth = 1.6;
+    ctx.shadowColor = 'rgba(229,72,77,0.55)';
+    ctx.shadowBlur = 13;
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(243,86,92,0.9)';
+    ctx.lineWidth = 0.8;
+    ctx.shadowBlur = 5;
+    ctx.stroke();
+    ctx.restore();
+
+    [a, b].forEach(function(p){
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 2.6, 0, Math.PI*2);
+      ctx.fillStyle = 'rgba(255,140,140,0.9)';
+      ctx.shadowColor = '#ff5a5f';
+      ctx.shadowBlur = 9;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+    });
+
+    if (!reduced){
+      var tt = (t*0.3 + idx*0.23) % 1;
+      var q = quad(a, {x:cx, y:cy}, b, tt);
+      ctx.beginPath();
+      ctx.arc(q.x, q.y, 2.2, 0, Math.PI*2);
+      ctx.fillStyle = '#ffd7d7';
+      ctx.shadowColor = '#ff5a5f';
+      ctx.shadowBlur = 12;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+    }
+  }
+
+  var drag = null;
+  draggables.forEach(function(el){
+    el.addEventListener('pointerdown', function(e){
+      if (!interactive) return;
+      e.preventDefault();
+      drag = { id: el.id, px: e.clientX, py: e.clientY, sx: state[el.id].x, sy: state[el.id].y };
+      el.setPointerCapture(e.pointerId);
+      el.classList.add('dragging');
+    });
+    el.addEventListener('pointermove', function(e){
+      if (!drag || drag.id !== el.id) return;
+      var x = clamp(drag.sx + (e.clientX - drag.px), 10, W - el.offsetWidth - 10);
+      var y = clamp(drag.sy + (e.clientY - drag.py), 10, H - el.offsetHeight - 10);
+      state[el.id] = { x: x, y: y };
+      el.style.left = x + 'px';
+      el.style.top = y + 'px';
+    });
+    function release(e){
+      if (drag && drag.id === el.id){ drag = null; el.classList.remove('dragging'); }
+    }
+    el.addEventListener('pointerup', release);
+    el.addEventListener('pointercancel', release);
+  });
+
+  function tick(now){ draw(now/1000); requestAnimationFrame(tick); }
+
+  function start(){
+    if (interactive){
+      board.classList.add('live');
+      layout();
+      resize();
+      if (!reduced){ requestAnimationFrame(tick); } else { draw(0); }
+    } else {
+      board.classList.remove('live');
+    }
+  }
+
+  window.addEventListener('resize', function(){
+    if (interactive){ layout(); resize(); }
+  });
+  start();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Investigations — Sh1n Chronicles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Caveat:wght@500;600;700&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gold:#d9a621; --gold-l:#f3cf5f; --blood:#c62b38; --green:#45c07a; --red:#e5484d; --teal:#3fa0a8;
+    --bg:#05070c; --panel:#0a0e18; --card:#0f1524; --border:#1a2236; --border-l:#28324e;
+    --ink:#e2e9f4; --muted:#8792a8; --faint:#57627a;
+    --paper:#f4ecda; --paper-edge:#e9ddc2;
+    --ink-paper:#241a0a; --ink-paper-2:#4a3c22; --ink-paper-3:#7a6847;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    background:
+      radial-gradient(120% 80% at 50% -10%, #0b101d 0%, var(--bg) 55%),
+      var(--bg);
+    color:var(--ink);
+    font-family:'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    min-height:100vh;
+  }
+  .mono{ font-family:'JetBrains Mono', monospace; }
+  .micro{ font-family:'Special Elite', monospace; letter-spacing:.12em; text-transform:uppercase; }
+
+  /* ============ HEADER ============ */
+  header.site{ max-width:1240px; margin:0 auto; padding:30px 32px 6px; position:relative; }
+  .topbar{ display:flex; align-items:center; justify-content:space-between; gap:16px; }
+  .brand{
+    font-family:'JetBrains Mono', monospace; font-weight:600; font-size:14px;
+    color:var(--ink); text-decoration:none; display:flex; align-items:center; gap:10px; letter-spacing:.02em;
+  }
+  .brand .mark{
+    width:26px; height:26px; border-radius:5px; display:inline-flex; align-items:center; justify-content:center;
+    background:linear-gradient(135deg, var(--gold-l), var(--gold));
+    color:#05070c; font-weight:700; font-size:15px; box-shadow:0 2px 6px rgba(217,166,33,.35);
+  }
+  .topbar-tag{
+    font-family:'Special Elite', monospace; font-size:11px; color:var(--muted); letter-spacing:.14em;
+    text-transform:uppercase; border:1px solid var(--border-l); padding:5px 10px; border-radius:4px; white-space:nowrap;
+  }
+  .hero{ padding:44px 0 18px; }
+  .hero-label{ color:var(--gold); font-size:11px; margin-bottom:14px; }
+  .hero-label::before{ content:'— '; color:var(--faint); }
+  h1.title{
+    font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:clamp(44px, 8vw, 86px);
+    line-height:.95; margin:0; letter-spacing:-.02em; color:var(--ink);
+  }
+  h1.title .dot{ color:var(--gold); }
+  .lede{
+    max-width:600px; color:var(--muted); font-size:16px; line-height:1.6; margin:22px 0 26px;
+  }
+  .lede em{ color:var(--ink); font-style:normal; }
+  .stats{ display:flex; gap:0; }
+  .stat{ padding-right:34px; margin-right:34px; border-right:1px solid var(--border); }
+  .stat:last-child{ border-right:0; }
+  .stat .num{
+    display:block; font-family:'JetBrains Mono', monospace; font-weight:700; font-size:30px; color:var(--gold-l);
+    line-height:1;
+  }
+  .stat .lbl{
+    display:block; font-family:'Special Elite', monospace; font-size:10px; color:var(--faint);
+    letter-spacing:.14em; text-transform:uppercase; margin-top:7px;
+  }
+
+  /* ============ BOARD ============ */
+  .board-wrap{ max-width:1240px; margin:0 auto; padding:20px 32px 40px; }
+  .board{
+    position:relative;
+    min-height:clamp(1500px, 175vh, 2600px);
+    border:1px solid var(--border);
+    border-radius:14px;
+    background:
+      radial-gradient(circle at 1.5px 1.5px, rgba(255,255,255,.028) 1px, transparent 1.4px) 0 0/10px 10px,
+      radial-gradient(circle at 5px 7px, rgba(0,0,0,.22) 1px, transparent 1.6px) 4px 3px/15px 15px,
+      radial-gradient(circle at 3px 2px, rgba(217,166,33,.05) 1px, transparent 1.4px) 2px 5px/23px 23px,
+      linear-gradient(180deg, #090d17 0%, #05070c 70%, #04060b 100%);
+    box-shadow:
+      inset 0 0 90px rgba(0,0,0,.65),
+      inset 0 1px 0 rgba(255,255,255,.03),
+      0 40px 80px rgba(0,0,0,.55);
+    overflow:hidden;
+  }
+  .board::after{
+    content:''; position:absolute; inset:0; pointer-events:none; border-radius:14px;
+    background:radial-gradient(130% 100% at 50% 0%, transparent 55%, rgba(0,0,0,.5) 100%);
+  }
+
+  /* nova halo */
+  .nova{
+    position:absolute; top:-60px; left:50%; transform:translateX(-50%);
+    width:min(900px, 82%); opacity:.22; mix-blend-mode:screen; pointer-events:none; z-index:1;
+    -webkit-mask-image:radial-gradient(ellipse 58% 58% at 50% 42%, #000 30%, transparent 74%);
+            mask-image:radial-gradient(ellipse 58% 58% at 50% 42%, #000 30%, transparent 74%);
+  }
+  @media (prefers-reduced-motion: no-preference){
+    .nova{ animation:novaDrift 16s ease-in-out infinite alternate; }
+  }
+  @keyframes novaDrift{
+    from{ transform:translateX(-50%) translateY(0) scale(1); }
+    to{ transform:translateX(-50%) translateY(-16px) scale(1.04); }
+  }
+
+  canvas#string{ position:absolute; top:0; left:0; z-index:2; pointer-events:none; }
+
+  /* ============ ITEMS ============ */
+  .item{ position:absolute; z-index:3; cursor:grab; touch-action:none; user-select:none; }
+  .item.dragging{ cursor:grabbing; }
+  .item-inner{ position:relative; }
+  .item .pin{
+    position:absolute; top:-14px; left:50%; transform:translateX(-50%);
+    width:17px; height:17px; border-radius:50%; z-index:6;
+    background:radial-gradient(circle at 34% 28%, #fff0b0 0%, var(--gold-l) 34%, var(--gold) 60%, #7c5f0e 100%);
+    box-shadow:0 3px 5px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.35);
+  }
+  .item .pin::after{
+    content:''; position:absolute; left:50%; top:100%; transform:translateX(-50%);
+    width:8px; height:5px; margin-top:1px; border-radius:50%;
+    background:rgba(0,0,0,.5); filter:blur(1px);
+  }
+
+  /* Card (paper) */
+  .item.card .item-inner{
+    width:clamp(250px, 25%, 315px);
+    padding:30px 26px 26px;
+    border-radius:3px;
+    background:
+      radial-gradient(circle at 84% 108%, rgba(140,105,45,.12), transparent 40%),
+      repeating-linear-gradient(0deg, rgba(0,0,0,.012) 0 1px, transparent 1px 3px),
+      linear-gradient(180deg, #f7f0e2 0%, var(--paper) 55%, var(--paper-edge) 100%);
+    color:var(--ink-paper);
+    box-shadow:
+      0 1px 2px rgba(0,0,0,.45),
+      0 12px 26px rgba(0,0,0,.5),
+      0 30px 60px rgba(0,0,0,.5);
+    transform:rotate(-.5deg);
+  }
+  .item.card.dragging .item-inner{ box-shadow:0 20px 40px rgba(0,0,0,.6), 0 50px 90px rgba(0,0,0,.55); }
+  .item.card .tape{
+    position:absolute; top:-15px; height:30px; width:108px;
+    background:linear-gradient(180deg, rgba(255,255,255,.16), transparent 42%), rgba(217,166,33,.82);
+    clip-path:polygon(0 0, 100% 3%, 98% 100%, 3% 96%);
+    box-shadow:0 1px 2px rgba(0,0,0,.28);
+  }
+  .item.card .tape.t1{ left:-10px; transform:rotate(-7deg); }
+  .item.card .tape.t2{ right:-10px; transform:rotate(6deg); }
+  .card-head{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; }
+  .badge{
+    font-family:'JetBrains Mono', monospace; font-weight:700; font-size:11px; letter-spacing:.14em; text-transform:uppercase;
+    padding:4px 10px 3px; border-radius:3px; box-shadow:inset 0 -2px 0 rgba(0,0,0,.22);
+  }
+  .badge.b-critical{ background:var(--red); color:#fff; }
+  .badge.b-high{ background:var(--blood); color:#fff; }
+  .badge.b-medium{ background:var(--gold); color:#1a1206; }
+  .badge.b-result{ background:var(--green); color:#0a1a10; }
+
+  .sec{
+    font-family:'Special Elite', monospace; font-size:10px; letter-spacing:.14em; text-transform:uppercase;
+    padding:2px 7px; border-radius:3px; border:1px solid currentColor; white-space:nowrap;
+  }
+  .sec.s-investigations{ color:#c62b38; }
+  .sec.s-labs{ color:#a9831a; }
+  .sec.s-intel{ color:#3fa0a8; }
+  .sec.s-offduty{ color:#2f8f5b; }
+
+  .card-date{ font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:.08em; color:var(--ink-paper-3); margin-bottom:8px; }
+  .card-title{
+    font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:22px; line-height:1.14;
+    letter-spacing:-.01em; margin:0 0 11px; color:var(--ink-paper);
+  }
+  .card-desc{ font-size:13.5px; line-height:1.58; color:var(--ink-paper-2); margin:0 0 18px; }
+  .card-tags{ display:flex; flex-wrap:wrap; gap:7px; }
+  .card-tags span{
+    font-family:'JetBrains Mono', monospace; font-size:10.5px; color:var(--ink-paper-2);
+    border:1px solid rgba(122,104,71,.4); border-radius:4px; padding:3px 7px; background:rgba(255,255,255,.25);
+  }
+
+  /* Post-its */
+  .item.postit .item-inner{
+    padding:14px 16px 20px;
+    border-radius:2px;
+    box-shadow:0 2px 5px rgba(0,0,0,.4), 0 14px 26px rgba(0,0,0,.45);
+  }
+  .item.postit .item-inner::after{
+    content:''; position:absolute; right:0; bottom:0;
+    border-width:0 0 20px 20px; border-style:solid;
+    border-color:transparent transparent rgba(0,0,0,.14) transparent;
+  }
+  .note-text{
+    font-family:'Caveat', cursive; font-weight:600; font-size:22px; line-height:1.1; margin:14px 0 0;
+  }
+  .postit.yellow .item-inner{
+    background:repeating-linear-gradient(0deg, rgba(0,0,0,.012) 0 1px, transparent 1px 3px),
+               linear-gradient(180deg, #f6dd88, #f1d273);
+    color:#3a2f10;
+  }
+  .postit.blue .item-inner{
+    background:repeating-linear-gradient(0deg, rgba(0,0,0,.012) 0 1px, transparent 1px 3px),
+               linear-gradient(180deg, #93b6d2, #85aac8);
+    color:#1c2a3a;
+  }
+  .postit.pink .item-inner{
+    background:repeating-linear-gradient(0deg, rgba(0,0,0,.012) 0 1px, transparent 1px 3px),
+               linear-gradient(180deg, #eba7b5, #e69aa9);
+    color:#3a1822;
+  }
+
+  /* Index card (chrome) */
+  .item.chrome .item-inner{
+    width:206px; padding:16px 16px 18px; border-radius:6px;
+    background:var(--card); border:1px solid var(--border-l); color:var(--ink);
+    box-shadow:0 6px 16px rgba(0,0,0,.5), 0 18px 36px rgba(0,0,0,.45);
+    transform:rotate(.8deg);
+  }
+  .chrome-label{ color:var(--gold); font-size:10px; margin:8px 0 12px; }
+  .chips{ display:flex; flex-wrap:wrap; gap:7px; }
+  .chip{
+    font-family:'JetBrains Mono', monospace; font-size:11px;
+    border:1px solid var(--border-l); border-radius:4px; padding:3px 8px; background:rgba(255,255,255,.02);
+  }
+  .chip.c-investigations{ color:#e5484d; border-color:#5a2a2d; }
+  .chip.c-labs{ color:#f3cf5f; border-color:#5a4a1a; }
+  .chip.c-intel{ color:#6cc7cf; border-color:#2a5257; }
+  .chip.c-offduty{ color:#45c07a; border-color:#23523a; }
+
+  /* Layout positions (desktop) */
+  #card1 { left:3%;  top:2%; }  #card2 { left:40%; top:3%; }  #index { left:73%; top:2%; }
+  #card4 { left:4%;  top:27%; } #card3 { left:38%; top:30%; } #card5 { left:72%; top:29%; }
+  #card7 { left:4%;  top:55%; } #card6 { left:38%; top:58%; }
+
+  #note1 { left:71%; top:57%; } #note2 { left:6%; top:79%; } #note3 { left:27%; top:81%; }
+  #note4 { left:50%; top:79%; } #note5 { left:70%; top:82%; }
+
+  #card1 .item-inner{ transform:rotate(-.6deg); }
+  #card2 .item-inner{ transform:rotate(.8deg); }
+  #card3 .item-inner{ transform:rotate(-.5deg); }
+  #card4 .item-inner{ transform:rotate(.5deg); }
+  #card5 .item-inner{ transform:rotate(.7deg); }
+  #card6 .item-inner{ transform:rotate(.6deg); }
+  #card7 .item-inner{ transform:rotate(-.8deg); }
+
+  #note1 .item-inner{ width:200px; transform:rotate(2.2deg); }
+  #note2 .item-inner{ width:190px; transform:rotate(-2.8deg); }
+  #note3 .item-inner{ width:200px; transform:rotate(2.8deg); }
+  #note4 .item-inner{ width:200px; transform:rotate(-2deg); }
+  #note5 .item-inner{ width:215px; transform:rotate(2deg); }
+
+  /* hover + reduced-motion gates */
+  @media (prefers-reduced-motion: no-preference){
+    .item-inner{ transition:transform .25s ease, box-shadow .25s ease; }
+    .item:hover .item-inner{ transform:translateY(-3px); box-shadow:0 20px 40px rgba(0,0,0,.55); }
+    .item.dragging .item-inner{ transition:none; }
+  }
+
+  /* ============ ARCHIVE ============ */
+  .archive{ max-width:1240px; margin:0 auto; padding:10px 32px 110px; }
+  .archive-panel{
+    background:var(--panel); border:1px solid var(--border); border-radius:12px; overflow:hidden;
+  }
+  .archive-head{
+    display:flex; align-items:baseline; justify-content:space-between; gap:16px;
+    padding:22px 24px 16px; border-bottom:1px solid var(--border);
+  }
+  .archive-label{ color:var(--gold); font-size:12px; }
+  .archive-sub{ color:var(--faint); font-size:11px; font-family:'JetBrains Mono', monospace; letter-spacing:.08em; }
+  .archive-cols, .archive-row{
+    display:grid; grid-template-columns:72px 1fr auto; gap:18px; align-items:center;
+    padding:13px 24px;
+  }
+  .archive-cols{
+    font-family:'Special Elite', monospace; font-size:9px; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--faint); border-bottom:1px solid var(--border); padding-top:14px; padding-bottom:10px;
+  }
+  .archive-row{ border-bottom:1px solid var(--border); }
+  .archive-row:last-child{ border-bottom:0; }
+  .archive-row:hover{ background:rgba(255,255,255,.025); }
+  .ar-date{ font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--muted); letter-spacing:.05em; }
+  .ar-title{
+    font-family:'Space Grotesk', sans-serif; font-weight:500; font-size:15.5px; color:var(--ink); line-height:1.3;
+  }
+  .archive-row:hover .ar-title{ color:var(--gold-l); }
+  .ar-meta{ display:flex; align-items:center; gap:10px; justify-content:flex-end; }
+  .badge-mini{
+    font-family:'JetBrains Mono', monospace; font-size:10px; letter-spacing:.1em; text-transform:uppercase;
+    padding:3px 7px; border-radius:3px; white-space:nowrap;
+  }
+  .badge-mini.b-critical{ background:var(--red); color:#fff; }
+  .badge-mini.b-high{ background:var(--blood); color:#fff; }
+  .badge-mini.b-medium{ background:var(--gold); color:#1a1206; }
+  .badge-mini.b-result{ background:var(--green); color:#0a1a10; }
+
+  /* ============ MOBILE ============ */
+  @media (max-width: 1023px){
+    header.site{ padding:22px 20px 0; }
+    .hero{ padding:34px 0 8px; }
+    .stats{ flex-wrap:wrap; }
+    .stat{ padding-right:24px; margin-right:24px; }
+    .board-wrap{ padding:14px 16px 20px; }
+    .board{
+      display:flex; flex-direction:column; gap:26px; align-items:center;
+      min-height:0; padding:30px 18px 40px; overflow:visible; border-radius:10px;
+    }
+    .nova{ position:absolute; top:-40px; left:50%; width:120%; }
+    canvas#string{ display:none; }
+    .item{ position:relative !important; left:auto !important; top:auto !important; width:100% !important; max-width:420px; cursor:default; touch-action:auto; }
+    .item-inner{ transform:none !important; }
+    .item.card .item-inner{ width:100%; }
+    #note1 .item-inner, #note2 .item-inner, #note3 .item-inner, #note4 .item-inner, #note5 .item-inner,
+    .item.chrome .item-inner{ width:100%; }
+    .item .pin{ top:-10px; }
+    .archive{ padding:10px 16px 80px; }
+    .archive-cols{ display:none; }
+    .archive-row{ grid-template-columns:1fr; gap:8px; padding:16px 18px; }
+    .ar-meta{ justify-content:flex-start; flex-wrap:wrap; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="topbar">
+    <a class="brand" href="#"><span class="mark">S</span> Sh1n Chronicles</a>
+    <span class="topbar-tag">DFIR · Rev (learning)</span>
+  </div>
+  <div class="hero">
+    <div class="hero-label micro">case board · all files</div>
+    <h1 class="title">Investigations<span class="dot">.</span></h1>
+    <p class="lede">Every case pinned to the wall, newest first. Reverse engineering is still new to me, so a lot of these are me working things out in the open.</p>
+    <div class="stats">
+      <div class="stat"><span class="num">07</span><span class="lbl">case files</span></div>
+      <div class="stat"><span class="num">04</span><span class="lbl">sections</span></div>
+      <div class="stat"><span class="num">05</span><span class="lbl">notes</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="board-wrap">
+  <div class="board" id="board">
+    <img class="nova" src="nova.jpg" alt="" aria-hidden="true">
+    <canvas id="string"></canvas>
+
+    <article class="item card" id="card1">
+      <div class="item-inner">
+        <span class="pin"></span><span class="tape t1"></span><span class="tape t2"></span>
+        <div class="card-head"><span class="badge b-result">result</span><span class="sec s-offduty">off-duty</span></div>
+        <div class="card-date">JUL 03</div>
+        <h2 class="card-title">One Piece: A Retrospective on Ambition and Execution</h2>
+        <p class="card-desc">Finishing One Piece after 25+ years of serialization. What this series taught me about long-form storytelling, character arcs, and why pacing matters more than you think.</p>
+        <div class="card-tags"><span>anime</span><span>manga</span><span>review</span></div>
+      </div>
+    </article>
+
+    <article class="item card" id="card2">
+      <div class="item-inner">
+        <span class="pin"></span><span class="tape t1"></span><span class="tape t2"></span>
+        <div class="card-head"><span class="badge b-critical">critical</span><span class="sec s-labs">labs</span></div>
+        <div class="card-date">JUL 02</div>
+        <h2 class="card-title">Reflective PE Loaders: Same Trick, Five Disguises</h2>
+        <p class="card-desc">Four droppers, one shellcode stager, and the same PEB-walking trick wearing different clothes. A side-by-side breakdown of what actually changes between samples — and what doesn't.</p>
+        <div class="card-tags"><span>malware</span><span>windows</span><span>loader</span></div>
+      </div>
+    </article>
+
+    <article class="item card" id="card3">
+      <div class="item-inner">
+        <span class="pin"></span><span class="tape t1"></span><span class="tape t2"></span>
+        <div class="card-head"><span class="badge b-high">high</span><span class="sec s-investigations">investigations</span></div>
+        <div class="card-date">JUL 01</div>
+        <h2 class="card-title">Memory Forensics: Kernel Object Tracking</h2>
+        <p class="card-desc">Extracting every artifact from kernel memory. Handle tables, process structures, and what persists after a process dies.</p>
+        <div class="card-tags"><span>dfir</span><span>memory</span><span>windows</span></div>
+      </div>
+    </article>
+
+    <article class="item card" id="card4">
+      <div class="item-inner">
+        <span class="pin"></span><span class="tape t1"></span><span class="tape t2"></span>
+        <div class="card-head"><span class="badge b-high">high</span><span class="sec s-intel">intel</span></div>
+        <div class="card-date">JUN 26</div>
+        <h2 class="card-title">Threat Intelligence: TTPs vs Indicators</h2>
+        <p class="card-desc">Building actionable intelligence from raw indicators. Structuring data that survives evasion and pays off in detection.</p>
+        <div class="card-tags"><span>intel</span><span>threat</span></div>
+      </div>
+    </article>
+
+    <article class="item card" id="card5">
+      <div class="item-inner">
+        <span class="pin"></span><span class="tape t1"></span><span class="tape t2"></span>
+        <div class="card-head"><span class="badge b-high">high</span><span class="sec s-labs">labs</span></div>
+        <div class="card-date">JUN 24</div>
+        <h2 class="card-title">ESC15 in the Wild: Walking an ADCS Template to Domain Admin</h2>
+        <p class="card-desc">Abusing a vulnerable certificate template to escalate from domain user to Domain Admin — and the exact log artifacts that would have caught it.</p>
+        <div class="card-tags"><span>dfir</span><span>active-directory</span><span>adcs</span></div>
+      </div>
+    </article>
+
+    <article class="item card" id="card6">
+      <div class="item-inner">
+        <span class="pin"></span><span class="tape t1"></span><span class="tape t2"></span>
+        <div class="card-head"><span class="badge b-high">high</span><span class="sec s-labs">labs</span></div>
+        <div class="card-date">JUN 15</div>
+        <h2 class="card-title">Havoc C2: Decrypting the Wire Format From a Cold PCAP</h2>
+        <p class="card-desc">Recovering the full C2 traffic structure from a cold capture with no memory dump and no key on disk. The wire format, byte by byte.</p>
+        <div class="card-tags"><span>malware</span><span>c2</span><span>network</span></div>
+      </div>
+    </article>
+
+    <article class="item card" id="card7">
+      <div class="item-inner">
+        <span class="pin"></span><span class="tape t1"></span><span class="tape t2"></span>
+        <div class="card-head"><span class="badge b-medium">medium</span><span class="sec s-labs">labs</span></div>
+        <div class="card-date">JUN 06</div>
+        <h2 class="card-title">Building NeuralDump: Designing a Box Around a Real Memory Leak</h2>
+        <p class="card-desc">Notes from turning a real-world memory disclosure bug into a Proving Grounds machine — including the three exploit chains I built and threw away.</p>
+        <div class="card-tags"><span>ctf</span><span>writeup</span></div>
+      </div>
+    </article>
+
+    <div class="item postit yellow" id="note1">
+      <div class="item-inner"><span class="pin"></span><p class="note-text">relire l’OID injecté dans les Event 4887 — template legacy</p></div>
+    </div>
+    <div class="item postit blue" id="note2">
+      <div class="item-inner"><span class="pin"></span><p class="note-text">Volatility 3 — timelines vs plugins windows.*</p></div>
+    </div>
+    <div class="item postit pink" id="note3">
+      <div class="item-inner"><span class="pin"></span><p class="note-text">pool tag !pdrvobj : qu’est-ce que ça traque, vraiment ?</p></div>
+    </div>
+    <div class="item postit yellow" id="note4">
+      <div class="item-inner"><span class="pin"></span><p class="note-text">AMSI patch @ 0x7ffa — re-dériver le hook</p></div>
+    </div>
+    <div class="item postit blue" id="note5">
+      <div class="item-inner"><span class="pin"></span><p class="note-text">écrire la sigma rule 4887 qui aurait tout attrapé</p></div>
+    </div>
+
+    <div class="item chrome" id="index">
+      <div class="item-inner">
+        <span class="pin"></span>
+        <div class="chrome-label micro">sections</div>
+        <div class="chips">
+          <span class="chip c-investigations">investigations</span>
+          <span class="chip c-labs">labs</span>
+          <span class="chip c-intel">intel</span>
+          <span class="chip c-offduty">off-duty</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="archive">
+  <div class="archive-panel">
+    <div class="archive-head">
+      <div class="archive-label micro">complete archive</div>
+      <div class="archive-sub">07 files · newest first</div>
+    </div>
+    <div class="archive-cols"><span>date</span><span>title</span><span>section / severity</span></div>
+    <ul style="list-style:none; margin:0; padding:0;">
+      <li class="archive-row">
+        <span class="ar-date">JUL 03</span>
+        <span class="ar-title">One Piece: A Retrospective on Ambition and Execution</span>
+        <span class="ar-meta"><span class="sec s-offduty">off-duty</span><span class="badge-mini b-result">result</span></span>
+      </li>
+      <li class="archive-row">
+        <span class="ar-date">JUL 02</span>
+        <span class="ar-title">Reflective PE Loaders: Same Trick, Five Disguises</span>
+        <span class="ar-meta"><span class="sec s-labs">labs</span><span class="badge-mini b-critical">critical</span></span>
+      </li>
+      <li class="archive-row">
+        <span class="ar-date">JUL 01</span>
+        <span class="ar-title">Memory Forensics: Kernel Object Tracking</span>
+        <span class="ar-meta"><span class="sec s-investigations">investigations</span><span class="badge-mini b-high">high</span></span>
+      </li>
+      <li class="archive-row">
+        <span class="ar-date">JUN 26</span>
+        <span class="ar-title">Threat Intelligence: TTPs vs Indicators</span>
+        <span class="ar-meta"><span class="sec s-intel">intel</span><span class="badge-mini b-high">high</span></span>
+      </li>
+      <li class="archive-row">
+        <span class="ar-date">JUN 24</span>
+        <span class="ar-title">ESC15 in the Wild: Walking an ADCS Template to Domain Admin</span>
+        <span class="ar-meta"><span class="sec s-labs">labs</span><span class="badge-mini b-high">high</span></span>
+      </li>
+      <li class="archive-row">
+        <span class="ar-date">JUN 15</span>
+        <span class="ar-title">Havoc C2: Decrypting the Wire Format From a Cold PCAP</span>
+        <span class="ar-meta"><span class="sec s-labs">labs</span><span class="badge-mini b-high">high</span></span>
+      </li>
+      <li class="archive-row">
+        <span class="ar-date">JUN 06</span>
+        <span class="ar-title">Building NeuralDump: Designing a Box Around a Real Memory Leak</span>
+        <span class="ar-meta"><span class="sec s-labs">labs</span><span class="badge-mini b-medium">medium</span></span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<script>
+(function(){
+  const board = document.getElementById('board');
+  const canvas = document.getElementById('string');
+  const ctx = canvas.getContext('2d');
+  const items = Array.from(document.querySelectorAll('.item'));
+  const LINKS = [
+    ['card1','card2'], ['card2','card3'], ['card3','card4'], ['card4','card5'], ['card5','card6'], ['card6','card7'],
+    ['card3','note1'], ['card3','note2'], ['card3','note3'], ['card3','note4'], ['card3','note5'],
+    ['note1','note5'],
+    ['card3','index'],
+    ['card2','card6'], ['card3','card5']
+  ];
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let dpr = Math.max(1, window.devicePixelRatio || 1);
+  let nowT = 0;
+  let zTop = 10;
+
+  const isMobile = () => window.matchMedia('(max-width: 1023px)').matches;
+
+  function sizeCanvas(){
+    dpr = Math.max(1, window.devicePixelRatio || 1);
+    const w = board.clientWidth;
+    const h = board.clientHeight;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    canvas.style.width = w + 'px';
+    canvas.style.height = h + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function anchor(id){
+    const el = document.getElementById(id);
+    if(!el) return null;
+    const pin = el.querySelector('.pin') || el;
+    const b = board.getBoundingClientRect();
+    const r = pin.getBoundingClientRect();
+    return { x: r.left - b.left + r.width / 2, y: r.top - b.top + r.height / 2 };
+  }
+
+  function stroke(A, B, cx, cy, color, width, dyOff){
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.beginPath();
+    ctx.moveTo(A.x, A.y + dyOff);
+    ctx.quadraticCurveTo(cx, cy + dyOff, B.x, B.y + dyOff);
+    ctx.stroke();
+  }
+
+  function draw(){
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    LINKS.forEach(function(link, i){
+      const A = anchor(link[0]);
+      const B = anchor(link[1]);
+      if(!A || !B) return;
+      const dx = B.x - A.x;
+      const dy = B.y - A.y;
+      const dist = Math.hypot(dx, dy) || 1;
+      const nx = -dy / dist;
+      const ny = dx / dist;
+      let sag = Math.min(34, dist * 0.13);
+      if(!reduceMotion){
+        sag += Math.sin(nowT * 1.1 + i * 1.9) * 3;
+      }
+      let cx = (A.x + B.x) / 2 + nx * sag;
+      let cy = (A.y + B.y) / 2 + ny * sag;
+      if(cy < (A.y + B.y) / 2){
+        cx = (A.x + B.x) / 2 - nx * sag;
+        cy = (A.y + B.y) / 2 - ny * sag;
+      }
+      stroke(A, B, cx, cy, 'rgba(0,0,0,0.5)', 4.5, 3);
+      stroke(A, B, cx, cy, '#c62b38', 2, 0);
+      stroke(A, B, cx, cy, 'rgba(229,72,77,0.35)', 1, -1);
+    });
+  }
+
+  function loop(now){
+    nowT = now / 1000;
+    draw();
+    requestAnimationFrame(loop);
+  }
+
+  function enableDrag(el){
+    el.addEventListener('pointerdown', function(e){
+      if(isMobile()) return;
+      e.preventDefault();
+      const rect = el.getBoundingClientRect();
+      const b = board.getBoundingClientRect();
+      const startLeft = rect.left - b.left;
+      const startTop = rect.top - b.top;
+      const startX = e.clientX;
+      const startY = e.clientY;
+
+      el.style.left = startLeft + 'px';
+      el.style.top = startTop + 'px';
+      el.style.zIndex = ++zTop;
+      el.classList.add('dragging');
+      el.setPointerCapture(e.pointerId);
+
+      function move(ev){
+        let nx = startLeft + (ev.clientX - startX);
+        let ny = startTop + (ev.clientY - startY);
+        nx = Math.max(0, Math.min(nx, board.clientWidth - 60));
+        ny = Math.max(0, Math.min(ny, board.clientHeight - 40));
+        el.style.left = nx + 'px';
+        el.style.top = ny + 'px';
+        draw();
+      }
+      function up(){
+        el.classList.remove('dragging');
+        el.removeEventListener('pointermove', move);
+        el.removeEventListener('pointerup', up);
+        draw();
+      }
+      el.addEventListener('pointermove', move);
+      el.addEventListener('pointerup', up);
+    });
+  }
+
+  items.forEach(enableDrag);
+
+  window.addEventListener('resize', function(){
+    if(isMobile()){
+      items.forEach(function(el){
+        el.style.left = '';
+        el.style.top = '';
+        el.style.zIndex = '';
+      });
+    }
+    sizeCanvas();
+    draw();
+  });
+
+  sizeCanvas();
+  draw();
+  if(!reduceMotion){
+    requestAnimationFrame(loop);
+  }
+})();
+</script>
+</body>
+</html>
