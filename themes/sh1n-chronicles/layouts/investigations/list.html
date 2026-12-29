@@ -187,7 +187,7 @@
         '<div class="bpol" style="rotate:0;box-shadow:none;background:none;padding:0">' +
           (p.cover
             ? '<img src="' + p.cover + '" style="width:100%;height:104px;object-fit:cover;border-radius:1px;display:block;filter:brightness(.88) saturate(.95)">'
-            : '<img src="/preview' + POLY + '.jpg" style="width:100%;height:104px;object-fit:cover;border-radius:1px;display:block;filter:brightness(.88) saturate(.95)">') +
+            : '<img src="' + POLY + '" style="width:100%;height:104px;object-fit:cover;border-radius:1px;display:block;filter:brightness(.88) saturate(.95)">') +
           '<div class="cap">' + (p.title || '').slice(0, 40) + '</div>' +
         '</div>' +
       '</a>';
@@ -220,13 +220,20 @@
     box.addEventListener('mouseenter', function(){ face.style.rotate = '0deg'; box.style.zIndex = 20; });
     box.addEventListener('mouseleave', function(){ face.style.rotate = tilt + 'deg'; box.style.zIndex = ''; });
   }
+
   function wireDrag(item){
-    var startX=0, startY=0, ox=0, oy=0, curX=0, curY=0;
+    var startX=0, startY=0, baseX=0, baseY=0, dragged=false;
     function down(e){
+      if (e.button !== undefined && e.button !== 0) return;  /* left only */
       e.preventDefault();
       var pt = e.touches ? e.touches[0] : e;
       startX = pt.clientX; startY = pt.clientY;
-      ox = curX; oy = curY;
+      /* current absolute position within board, as percentages */
+      var br = document.getElementById('board').getBoundingClientRect();
+      var ir = item.getBoundingClientRect();
+      baseX = ir.left - br.left;
+      baseY = ir.top - br.top;
+      dragged = false;
       item.classList.add('dragging');
       window.addEventListener('mousemove', move);
       window.addEventListener('mouseup', up);
@@ -235,15 +242,16 @@
     }
     function move(e){
       var pt = e.touches ? e.touches[0] : e;
-      var wantX = pt.clientX - startX + ox;
-      var wantY = pt.clientY - startY + oy;
-      var ir = item.getBoundingClientRect(), br = document.getElementById('board').getBoundingClientRect();
-      var pad = 8, w = ir.width, h = ir.height;
-      var minTx = (br.left + pad) - ir.left, maxTx = (br.right - pad - w) - ir.left;
-      var minTy = (br.top + pad) - ir.top, maxTy = (br.bottom - pad - h) - ir.top;
-      curX = (minTx <= maxTx) ? Math.max(minTx, Math.min(maxTx, wantX)) : 0;
-      curY = (minTy <= maxTy) ? Math.max(minTy, Math.min(maxTy, wantY)) : 0;
-      item.style.translate = curX + 'px ' + curY + 'px';
+      var dx = pt.clientX - startX, dy = pt.clientY - startY;
+      if (Math.abs(dx) + Math.abs(dy) > 4) dragged = true;
+      if (!dragged) return;
+      var br = document.getElementById('board').getBoundingClientRect();
+      var w = item.offsetWidth, h = item.offsetHeight;
+      var pad = 8;
+      var nx = Math.max(pad, Math.min(br.width - w - pad, baseX + dx));
+      var ny = Math.max(pad, Math.min(br.height - h - pad, baseY + dy));
+      item.style.left = Math.round(nx / br.width * 100) + '%';
+      item.style.top = Math.round(ny) + 'px';
       if (e.preventDefault) e.preventDefault();
     }
     function up(){
@@ -253,6 +261,10 @@
       window.removeEventListener('touchmove', move);
       window.removeEventListener('touchend', up);
     }
+    /* click-suppression after a real drag */
+    item.addEventListener('click', function(e){
+      if (dragged){ e.preventDefault(); e.stopPropagation(); dragged = false; }
+    }, true);
     item.addEventListener('mousedown', down);
     item.addEventListener('touchstart', down, {passive:false});
   }
