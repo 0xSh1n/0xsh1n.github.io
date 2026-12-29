@@ -55,24 +55,24 @@
 
       <section class="card">
         <div class="chead"><span>DERNIERS POSTS</span><a class="more" href="{{ "investigations/" | relURL }}">tout → board</a></div>
-        {{- range first 3 (where site.RegularPages "Kind" "page").ByDate.Reverse }}
-        <a class="prow" href="{{ .Permalink }}">
-          <div class="pcover" style="--sec:{{ with .Params.badge }}var(--b-{{ . }}){{ else }}var(--gold){{ end }}">
-            {{- with .Params.cover }}
+        {{- range $i, $p := first 3 (where site.RegularPages "Kind" "page").ByDate.Reverse }}
+        <a class="prow" href="{{ $p.Permalink }}">
+          <div class="pcover" style="--sec:{{ with $p.Params.badge }}var(--b-{{ . }}){{ else }}var(--gold){{ end }}">
+            {{- with $p.Params.cover }}
             <img src="{{ . | relURL }}" alt="">
             {{- else }}
-            <div class="termfb"><span class="t1">$ tail -f {{ .File.BaseFileName }}.log</span><br><span class="t2">;; writeup en cours de relecture</span><br>date: {{ .Date.Format "2006.01.02" }}<br>category: {{ .Section }}<br>read…
-            <span class="cur"></span></div>
+            {{- $pool := slice "/preview.jpg" "/preview2.jpg" "/preview4.jpg" -}}
+            <img src="{{ index $pool (mod $i 3) }}" alt="">
             {{- end }}
           </div>
           <div class="pbody">
             <div class="meta">
-              {{- if .Params.badge }}<span class="badge b-{{ .Params.badge }}">{{ .Params.badge | upper }}</span>{{ end }}
-              <span class="cat c-inv" style="color:var(--c-lab)">{{ .Section | upper }}</span>
-              <span class="pd">{{ .Date.Format "JAN 02" }}</span>
+              {{- if $p.Params.badge }}<span class="badge b-{{ $p.Params.badge }}">{{ $p.Params.badge | upper }}</span>{{ end }}
+              <span class="cat c-inv" style="color:var(--c-lab)">{{ $p.Section | upper }}</span>
+              <span class="pd">{{ $p.Date.Format "JAN 02" }}</span>
             </div>
-            <div class="pt">{{ .Title }}</div>
-            <p class="pdesc">{{ with .Description }}{{ . }}{{ else }}{{ .Summary | truncate 140 }}{{ end }}</p>
+            <div class="pt">{{ $p.Title }}</div>
+            <p class="pdesc">{{ with $p.Description }}{{ . }}{{ else }}{{ $p.Summary | truncate 140 }}{{ end }}</p>
           </div>
         </a>
         {{- end }}
