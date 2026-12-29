@@ -1,5 +1,11 @@
 {{- define "main" }}
 {{- $posts := where site.RegularPages "Section" "eq" "investigations" -}}
+{{- $tagCounts := dict -}}
+{{- range $posts -}}
+  {{- range .Params.tags -}}
+    {{- $tagCounts = merge $tagCounts (dict . (add (index $tagCounts . | default 0) 1)) -}}
+  {{- end -}}
+{{- end -}}
 <style>
 /* ===== Investigations — skin B + case board d'investigations ===== */
 .nova{position:fixed;inset:0;z-index:0;pointer-events:none}
@@ -27,6 +33,7 @@
 .scope .sl{font-family:var(--type);font-size:10px;color:var(--faint);letter-spacing:.2em;margin-right:6px}
 .scope .chip{font-family:var(--fm);font-size:11.5px;color:var(--ink);background:rgba(217,166,33,.07);border:1px solid rgba(217,166,33,.26);padding:4px 11px;border-radius:5px;transition:.18s}
 .scope .chip:hover{border-color:var(--gold);color:var(--gold2)}
+.scope .chip .tc{opacity:.55;margin-left:4px;font-size:.85em}
 
 /* fiches : teinte de section sur la ligne cid */
 .bcard[data-sec="labs"] .cid{color:#a06a18}
@@ -36,6 +43,23 @@
 .board .bcard{padding:11px 13px 10px}
 .board .bcard h3{font-size:14px}
 .board .bcard p{font-size:11px;line-height:1.5}
+
+/* archive complète (skin B) */
+.archive{position:sticky;top:70px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 18px 14px}
+.archive .a-label{font-family:var(--fm);font-size:10px;letter-spacing:.16em;color:var(--gold);margin-bottom:8px}
+.archive .a-title{font-family:var(--fd);font-size:15px;font-weight:600;margin-bottom:6px}
+.a-row{display:block;padding:11px 2px;border-bottom:1px solid var(--line);transition:.15s}
+.a-row:last-child{border-bottom:none}
+.a-row:hover{background:rgba(217,166,33,.05)}
+.a-row .a-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.a-row .a-sec{font-family:var(--fm);font-size:9px;letter-spacing:.1em}
+.a-row .a-d{font-family:var(--fm);font-size:9px;color:var(--faint)}
+.a-row .a-t{font-family:var(--fd);font-size:13px;font-weight:600;line-height:1.4;margin-top:2px}
+.a-row:hover .a-t{color:var(--gold2)}
+.sec-investigations{color:#c62b38}
+.sec-labs{color:#d9a621}
+.sec-intel{color:#3fa0a8}
+.sec-off-duty{color:#45c07a}
 
 
 @keyframes g1{0%,92%,100%{opacity:0}93%{opacity:.6}96%{opacity:.25}}
@@ -57,15 +81,14 @@
     <div class="meta">
       <div class="stats">
         <div><b>{{ len $posts }}</b><span>case files</span></div>
-        <div><b>4</b><span>sections</span></div>
+        <div><b>{{ len $tagCounts }}</b><span>tags</span></div>
         <div><b>{{ with hugo.Data.investigations }}{{ len .pensees }}{{ else }}0{{ end }}</b><span>field notes</span></div>
       </div>
       <div class="scope">
-        <span class="sl">SCOPE</span>
-        <span class="chip">investigations</span>
-        <span class="chip">labs</span>
-        <span class="chip">intel</span>
-        <span class="chip">off-duty</span>
+        <span class="sl">TAGS</span>
+        {{- range $tag, $cnt := $tagCounts }}
+        <span class="chip">{{ $tag }}<span class="tc">{{ $cnt }}</span></span>
+        {{- end }}
       </div>
     </div>
   </section>
@@ -80,13 +103,13 @@
       <div id="items"></div>
     </section>
 
-    <aside class="sidearchive" aria-label="Archive complète">
-      <div class="slabel">COMPLETE ARCHIVE</div>
-      <div class="stitle">All case files</div>
+    <aside class="archive" aria-label="Archive complète">
+      <div class="a-label">COMPLETE ARCHIVE</div>
+      <div class="a-title">All case files</div>
       {{- range $p := $posts.ByDate.Reverse }}
-      <a class="sidebarow" href="{{ $p.Permalink }}">
-        <span class="d">{{ $p.Date.Format "JAN 02" }} · {{ $p.Section | upper }}</span>
-        <span class="t">{{ $p.Title }}</span>
+      <a class="a-row" href="{{ $p.Permalink }}">
+        <div class="a-top"><span class="a-sec sec-{{ $p.Section }}">{{ $p.Section | upper }}</span><span class="a-d">{{ $p.Date.Format "JAN 02" }}</span></div>
+        <div class="a-t">{{ $p.Title }}</div>
       </a>
       {{- end }}
     </aside>
