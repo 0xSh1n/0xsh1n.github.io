@@ -85,7 +85,7 @@ header{position:sticky;top:0;z-index:40;background:rgba(6,8,14,.94);backdrop-fil
 @keyframes sdpulse{0%{box-shadow:0 0 0 0 rgba(217,166,33,.5)}70%{box-shadow:0 0 0 6px rgba(217,166,33,0)}100%{box-shadow:0 0 0 0 rgba(217,166,33,0)}}
 .hero .statusline b{color:var(--ink);font-weight:500}
 
-.prow{display:flex;gap:16px;align-items:flex-start;padding:14px;border-top:1px solid var(--line);transition:.15s;display:grid;grid-template-columns:240px minmax(0,1fr)}
+.prow{display:flex;gap:16px;align-items:flex-start;padding:14px;border-top:1px solid var(--line);transition:.15s;display:grid;grid-template-columns:300px minmax(0,1fr)}
 .prow:first-of-type{border-top:none}
 .prow:hover{background:var(--card)}
 .pcover{width:100%;aspect-ratio:16/7;border-radius:6px;overflow:hidden;position:relative;border:1px solid var(--line2);background:var(--card)}
